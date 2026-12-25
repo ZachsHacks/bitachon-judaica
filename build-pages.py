@@ -15,7 +15,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=books-2">
+<link rel="stylesheet" href="/assets/site.css?v=collections-1">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261027-navy-search">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
@@ -274,7 +274,46 @@ page("index.html", "Home", home, full_title="Bitachon Judaica")
 
 # The old "made one piece at a time" line is gone on purpose: it is not true of the shirts,
 # sheitels, baby gifts, or anything ordered in, only of the clay work.
-shop = (grid(None)
+# Shopping shortcuts use the existing catalog without changing product records.
+shopping_groups = [
+    ("books", "Seforim &amp; Books"),
+    ("shabbos", "Shabbos &amp; Yom Tov"),
+    ("mezuzahs", "Mezuzahs"),
+    ("jewelry", "Jewelry"),
+    ("art", "Jewish Art"),
+    ("home", "Home Décor"),
+    ("clothing", "Clothing &amp; Accessories"),
+    ("sheitels", "Sheitels"),
+    ("children", "Children's Gifts"),
+    ("personalized", "Personalized Gifts"),
+    ("simchas", "Weddings &amp; Simchas"),
+    ("under25", "Gifts Under $25"),
+    ("luxury", "Luxury Gifts"),
+]
+shopping_links = ""
+for key, label in shopping_groups:
+    href = "/books.html" if key == "books" else f"/browse.html?group={key}"
+    shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
+
+page("browse.html", "Browse gifts", f"""
+<section class="wrap browse">
+  <a class="collection-link" href="/shop.html">All categories</a>
+  <h1 id="browse-title">Browse gifts</h1>
+  <template id="group-labels">{shopping_links}</template>
+  <div id="products" class="cats" aria-live="polite">Finding pieces...</div>
+  <nav class="catnav" id="pages" aria-label="Result pages"></nav>
+</section>
+<script src="/assets/store.js?v=20261022-compact"></script>
+<script src="/assets/browse.js"></script>
+""")
+directory = f"""
+<div class="wrap browse">
+  <h1>Shop by category</h1>
+  <nav class="shopping-groups" aria-label="Shop by category">{shopping_links}</nav>
+  <h2 class="catalog-group-title">Explore the full collection</h2>
+</div>
+"""
+shop = (directory + grid(None)
         + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote"))
 page("shop.html", "Shop", shop)
 
