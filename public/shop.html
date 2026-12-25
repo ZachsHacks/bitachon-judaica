@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261022-gifts-2">
+<link rel="stylesheet" href="/assets/site.css?v=collections-1">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261027-navy-search">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
@@ -30,22 +30,30 @@ window.BJ_API=/(^|\.)bitachonjudaica\.com$/.test(location.hostname)?"":"https://
   <div class="topbar">
     <a href="/" class="logo brand"><img class="logo-img" src="/assets/logo.png" alt="Bitachon Judaica"><span><span class="brand-text">Bitachon Judaica</span><span class="brand-destination">The Complete Jewish Shopping Destination</span><span class="brand-meaning" style="display:block;font-size:12px;line-height:1.5;margin-top:8px;color:#5a626d">Bitachon means trust in Hashem</span><span class="brand-promise">Know what you want but can't find it? Tell us.</span></span></a>
     <div class="header-links"><nav aria-label="Main navigation"><ul>
-      <li><a href="/shop.html">Shop</a></li>
       <li><a href="/about.html">About</a></li>
+      <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/books.html">Seforim &amp; Books</a></li>
+      <li class="menu-cart"><a class="icons cart-link" href="/cart.html">Cart (<span data-cart-count>0</span>)</a></li>
       <li><a href="/contact.html">Contact</a></li>
-    </ul></nav>
-    <a class="icons cart-link" href="/cart.html">Cart (<span data-cart-count>0</span>)</a></div>
+    </ul></nav></div>
   </div>
 </header>
 <main>
+
+<div class="wrap browse">
+  <h1>Shop by category</h1>
+  <nav class="shopping-groups" aria-label="Shop by category"><a href="/books.html" data-group="books">Seforim &amp; Books</a><a href="/browse.html?group=shabbos" data-group="shabbos">Shabbos &amp; Yom Tov</a><a href="/browse.html?group=mezuzahs" data-group="mezuzahs">Mezuzahs</a><a href="/browse.html?group=jewelry" data-group="jewelry">Jewelry</a><a href="/browse.html?group=art" data-group="art">Jewish Art</a><a href="/browse.html?group=home" data-group="home">Home Décor</a><a href="/browse.html?group=clothing" data-group="clothing">Clothing &amp; Accessories</a><a href="/browse.html?group=sheitels" data-group="sheitels">Sheitels</a><a href="/browse.html?group=children" data-group="children">Children's Gifts</a><a href="/browse.html?group=personalized" data-group="personalized">Personalized Gifts</a><a href="/browse.html?group=simchas" data-group="simchas">Weddings &amp; Simchas</a><a href="/browse.html?group=under25" data-group="under25">Gifts Under $25</a><a href="/browse.html?group=luxury" data-group="luxury">Luxury Gifts</a></nav>
+  <h2 class="catalog-group-title">Explore the full collection</h2>
+</div>
 <section><div class="wrap"><div id="search" class="searchwrap"></div><nav id="catnav" class="catnav"></nav><div id="products" class="cats"></div></div></section><script src="/assets/store.js?v=20261022-compact"></script><script>BJStore.renderSearch("search");BJStore.render("products", null);BJStore.renderCats("catnav", null)</script><div class="band"><div class="wrap"><span class="ey">For schools &amp; groups</span><h2>Bulk &amp; custom orders</h2><a href="/bulk.html">Request a quote</a></div></div></main>
 <footer>
   <div class="wrap shopping-signoff"><p>Enjoy shopping</p><a href="/shop.html">Explore the shop &rarr;</a></div>
   <div class="wrap frow">
     <div class="flogo">BITACHON JUDAICA</div>
     <nav><ul style="display:flex;gap:30px;list-style:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase">
-      <li><a href="/shop.html">Shop</a></li>
       <li><a href="/about.html">About</a></li>
+      <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/books.html">Seforim &amp; Books</a></li>
       <li><a href="/bulk.html">Bulk Orders</a></li>
       <li><a href="/shipping.html">Shipping</a></li>
       <li><a href="/contact.html">Contact</a></li>
