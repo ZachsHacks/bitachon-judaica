@@ -15,7 +15,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261022-gifts-2">
+<link rel="stylesheet" href="/assets/site.css?v=books-1">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261027-navy-search">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
@@ -35,6 +35,7 @@ window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https:
     <a href="/" class="logo brand"><img class="logo-img" src="/assets/logo.png" alt="Bitachon Judaica"><span><span class="brand-text">Bitachon Judaica</span><span class="brand-destination">The Complete Jewish Shopping Destination</span><span class="brand-meaning" style="display:block;font-size:12px;line-height:1.5;margin-top:8px;color:#5a626d">Bitachon means trust in Hashem</span><span class="brand-promise">Know what you want but can\'t find it? Tell us.</span></span></a>
     <div class="header-links"><nav aria-label="Main navigation"><ul>
       <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/books.html">Seforim &amp; Jewish Books</a></li>
       <li><a href="/about.html">About</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul></nav>
@@ -50,6 +51,7 @@ FOOT = """</main>
     <div class="flogo">BITACHON JUDAICA</div>
     <nav><ul style="display:flex;gap:30px;list-style:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase">
       <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/books.html">Seforim &amp; Jewish Books</a></li>
       <li><a href="/about.html">About</a></li>
       <li><a href="/bulk.html">Bulk Orders</a></li>
       <li><a href="/shipping.html">Shipping</a></li>
@@ -89,6 +91,25 @@ def grid(category):
             '<script src="/assets/store.js?v=20261022-compact"></script>'
             f'<script>BJStore.renderSearch("search");BJStore.render("products", {arg});'
             f'BJStore.renderCats("catnav", {arg})</script>')
+
+book_collections = [
+    ("Tanach", "Torah, Prophets, and Writings in one volume."),
+    ("Chumash", "The Five Books of the Torah for the weekly parashah."),
+    ("Tehillim", "Psalms for moments of gratitude, comfort, and prayer."),
+    ("Siddurim", "Prayer books for weekdays and Shabbos."),
+    ("Machzorim", "Prayers for the High Holidays and festivals."),
+    ("Children's Jewish Books", "Torah stories and picture books to read together."),
+    ("Jewish Thought &amp; Inspiration", "Books on faith, character, and daily Jewish life."),
+    ("Personalized Gift Editions", "Keepsake books for a simcha or special milestone."),
+]
+book_cards = "".join(
+    f'<li><h2>{label}</h2><p>{description}</p></li>'
+    for label, description in book_collections
+)
+books_title = "Seforim &amp; Jewish Books"
+page("books.html", books_title,
+     hero("Coming soon", books_title, "We’re gathering books for your home, your learning, and the people you love.") +
+     f'<div class="wrap"><ul class="book-collections">{book_cards}</ul></div>')
 
 def band(ey, h2, href, label):
     return f'<div class="band"><div class="wrap"><span class="ey">{ey}</span><h2>{h2}</h2><a href="{href}">{label}</a></div></div>'
