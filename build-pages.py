@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-14">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261027-navy-search">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261228-brand-header">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -32,7 +32,7 @@ window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https:
 </div>
 <header>
   <div class="topbar">
-    <a href="/" class="logo brand"><img class="logo-img" src="/assets/logo.png" alt="Bitachon Judaica"><span><span class="brand-text">Bitachon Judaica</span><span class="brand-destination">The Jewish Warehouse</span><span class="brand-descriptor" style="display:block;font-family:Jost,sans-serif;font-size:clamp(14px,1.55vw,20px);line-height:1.4;letter-spacing:.035em;color:#2B5C99;margin-top:8px;white-space:normal">(The Complete Jewish Shopping Destination)</span><span class="brand-meaning" style="display:block;font-size:12px;line-height:1.5;margin-top:8px;color:#5a626d">Bitachon means trust in Hashem</span><span class="brand-promise">Know what you want but can\'t find it? Tell us.</span></span></a>
+    <a href="/" class="logo brand"><img class="logo-img" src="/assets/logo.png" alt="Bitachon Judaica"><span><span class="brand-text">Bitachon Judaica</span><span class="brand-destination">The Jewish Warehouse</span><span class="brand-descriptor">(The Complete Jewish Shopping Destination)</span><span class="brand-definition"><strong>Bitachon:</strong> Trust that Hashem runs the world.</span><span class="brand-promise">Know what you want but can\'t find it? Tell us.</span></span></a>
     <div class="header-links"><nav aria-label="Main navigation"><ul>
       <li><a href="/about.html">About</a></li>
       <li><a href="/shop.html">Shop</a></li>
@@ -68,8 +68,6 @@ def page(filename, title, body, full_title=None):
     html = HEAD.format(title=title) + body + FOOT
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
-    if filename == "about.html":
-        html = html.replace('<span class="brand-destination">The Jewish Warehouse</span><span class="brand-descriptor" style="display:block;font-family:Jost,sans-serif;font-size:clamp(14px,1.55vw,20px);line-height:1.4;letter-spacing:.035em;color:#2B5C99;margin-top:8px;white-space:normal">(The Complete Jewish Shopping Destination)</span>', '<span class="brand-destination">The Jewish Warehouse</span><span class="brand-descriptor" style="display:block;font-family:Jost,sans-serif;font-size:clamp(14px,1.55vw,20px);line-height:1.4;letter-spacing:.035em;color:#2B5C99;margin-top:8px;white-space:normal">(The Complete Jewish Shopping Destination)</span><span style="display:block;font-family:Jost,sans-serif;font-size:14px;line-height:1.5;font-weight:400;letter-spacing:.08em;color:#B8923D;margin-top:10px">Trust in Hashem</span>', 1)
     if full_title:
         html = html.replace(f"<title>{title} | Bitachon Judaica</title>", f"<title>{full_title}</title>", 1)
     with open(os.path.join(OUT, filename), "w") as f:
