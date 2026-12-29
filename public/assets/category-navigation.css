@@ -3,7 +3,7 @@
 .site-content-shell main{min-width:0}
 .section-navigation{padding:0 14px 14px;min-width:0}
 .section-nav-details{background:#fffdf8;border:1px solid #d7c8a5;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px #203f690d}
-.section-nav-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#e4c777;color:#203f69;cursor:pointer;font:600 19px/1.3 Jost,Arial,sans-serif;min-height:48px}
+.section-nav-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#d8e9f4;color:#203f69;cursor:pointer;font:600 19px/1.3 Jost,Arial,sans-serif;min-height:48px}
 .section-nav-details summary::-webkit-details-marker{display:none}
 .section-nav-indicator:before{content:"+";font:600 22px/1 Jost,Arial,sans-serif;color:#203f69}
 .section-nav-details[open] .section-nav-indicator:before{content:"−"}
@@ -54,10 +54,10 @@
 /* Compact, low-distraction starting state. Expand one group only when needed. */
 .section-nav-primary{grid-template-columns:1fr;gap:7px;padding-bottom:10px}
 .section-nav-primary a{justify-content:flex-start;text-align:left;padding:10px 12px;font-size:17px}
-.section-nav-primary a:nth-child(1){background:#245642;color:#fff;border-color:#245642;text-align:center;justify-content:center;font-size:19px}
+.section-nav-primary a:nth-child(1){background:#496c90;color:#fff;border-color:#496c90;text-align:center;justify-content:center;font-size:19px}
 .section-nav-primary a:nth-child(2){background:#fff;color:#203f69;border-color:#d7c8a5}
 .section-nav-primary a:hover,.section-nav-primary a:focus-visible{background:#eef4fa;color:#203f69;border-color:#b8923d}
-.section-nav-primary a:first-child:hover,.section-nav-primary a:first-child:focus-visible{background:#193e2f;color:#fff;border-color:#193e2f;outline:2px solid #b8923d;outline-offset:2px}
+.section-nav-primary a:first-child:hover,.section-nav-primary a:first-child:focus-visible{background:#355575;color:#fff;border-color:#355575;outline:2px solid #b8923d;outline-offset:2px}
 .section-nav-search{padding:12px 0 9px;text-align:left}
 .section-nav-search label{display:block;margin:0 0 5px;color:#203f69;font:600 17px/1.35 Jost,Arial,sans-serif}
 .section-nav-search>div{display:flex;gap:5px}
