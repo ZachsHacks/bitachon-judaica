@@ -146,7 +146,59 @@ music_items = [
     direct_card("Naki Screen-Free Audio", "Jewish music, children's stories, Torah shiurim and screen-free listening devices.", "https://naki.audio/", "Naki"),
     direct_card("Spotify", "General streaming service, not exclusively Jewish. Search for your favorite Jewish artists and albums; subscriptions do not purchase individual recordings.", "https://www.spotify.com/us/premium/", "Spotify"),
 ]
-page("jewish-music.html","Jewish Music",hero("Listen and learn","Jewish Music","Music, stories and audio for the Jewish family.")+'<section class="wrap holiday-shop">'+dept_disclosure+dept_section("Buy Music &amp; Listening Devices", music_items[:4])+dept_section("Streaming Services &amp; Players", music_items[4:])+dept_end+'</section>')
+# Legal sheet music and instruction destinations only; no scores, lyrics, or recordings hosted.
+holiday_piano_books = [
+    direct_card("Easy Piano Jewish Holiday Song Classics", "Robert Schultz’s easy-piano collection for Shabbos and the Jewish holidays.", "https://www.alfred.com/products/easy-piano-jewish-holiday-song-classics-00-f3319p2x", "Alfred Music"),
+    direct_card("Top-Requested Jewish Holiday Songs", "Piano, vocal and guitar arrangements for family learning and holiday preparation.", "https://www.alfred.com/products/top-requested-jewish-holiday-songs-sheet-music-00-42662", "Alfred Music"),
+    direct_card("Jewish Songs for Children", "Sharon Kaplan’s piano book for learning songs of the Jewish year.", "https://www.alfred.com/products/jewish-songs-for-children-00-el9746", "Alfred Music"),
+    direct_card("Famous &amp; Fun Jewish Songs, Book 1", "Beginner-friendly piano arrangements including holiday favorites.", "https://www.alfred.com/products/famous-fun-jewish-songs-book-1-00-44759", "Alfred Music"),
+    direct_card("Jewish Folk and Holiday Songs — Easy Edition", "Piano arrangements designed for students in their first or second year of lessons.", "https://www.alfred.com/products/jewish-folk-and-holiday-songs-easy-edition-44-0946", "Alfred Music"),
+    direct_card("ChordTime Piano Jewish Favorites", "Faber Piano Adventures Level 2B holiday and traditional melody repertoire.", "https://pianoadventures.com/product/chordtime-piano-jewish-favorites/", "Faber Piano Adventures"),
+]
+prayer_piano_books = [
+    direct_card("The Big International Jewish Piano Book", "Voice and piano arrangements, with chords, including liturgical and traditional Jewish music.", "https://www.jwpepper.com/the-big-international-jewish-piano-book-10973419-593694/p", "J.W. Pepper"),
+    direct_card("Jewish Songs Old and New", "Piano, voice and guitar songbook with traditional synagogue melodies and other Jewish songs.", "https://www.halleonard.com/product/361535/jewish-songs-old-and-new", "Hal Leonard"),
+    direct_card("Simon Sargon — A Solo Collection, Volume II: Shabbat", "Piano and vocal arrangements of Shabbos settings for home study and weekday practice.", "https://www.halleonard.com/product/191035/simon-sargon-a-solo-collectionsimon-sargon-a-solo-collection", "Hal Leonard"),
+    direct_card("High Holy Days Anthology, Volume I", "Published Rosh Hashanah and Yom Kippur prayer-song settings for piano, voice, guitar and lead sheet study; follow your own community’s nusach.", "https://www.halleonard.com/product/363736/high-holy-days-anthology-volume-ihigh-holy-days-anthology-volume-i", "Hal Leonard"),
+    direct_card("The Ultimate Jewish Piano Book", "A broad piano/vocal collection spanning Jewish song traditions, including Shabbos melodies.", "https://www.jwpepper.com/ultimate-jewish-piano-book-5802095/p", "J.W. Pepper"),
+    direct_card("Peace for the Sabbath (Shalom Aleichem)", "Purchase this piano and vocal sheet-music arrangement for personal practice; check format and licensing.", "https://www.oysongs.com/products/sheetmusic.cfm?sheetmusic_id=7047", "oySongs"),
+]
+fake_books = [
+    direct_card("The Jewish Fake Book", "Velvel Pasternak’s broad collection of lead sheets for weddings, simchas, holidays and traditional Jewish music; useful for piano or guitar.", "https://www.jwpepper.com/jewish-fake-book-5626080/p", "J.W. Pepper"),
+    direct_card("The Complete Jewish Songbook", "A large lead-sheet collection with chord symbols for keyboard and guitar, including capo guidance.", "https://www.jwpepper.com/complete-jewish-songbook-5976058-1423162/p", "J.W. Pepper"),
+    direct_card("Play It Simple — Kumzitz Classics", "A Jewish songbook from the music retailer, intended for developing keyboard and other instrumental skills.", "https://www.nigunmusic.com/play-it-simple-kumzitz-classics-book.html", "Nigun Music"),
+    direct_card("Play It Simple — The Complete Note With Grace Collection", "A Jewish sheet-music collection including a keyboard chord chart. Check the edition and purchase authorized copies from the publisher.", "https://notewithgrace.com/collections/kumzitz-collections/products/play-it-simple-the-complete-note-with-grace-collection", "Note With Grace"),
+]
+jewish_piano_lessons = [
+    direct_card("Torah Live — How to Play Piano", "A beginner piano course taught by a music educator in a Jewish learning setting.", "https://torahlive.com/courses/piano", "Torah Live"),
+    direct_card("Five Weeks to Kumzits Piano", "Learn basic accompaniment and chords for Jewish music through a self-paced course aimed at teens and adults.", "https://playjewishmusic.com/5-weeks-to-kumzits-piano-course/", "Play Jewish Music"),
+    direct_card("Jewish Piano &amp; Guitar Lessons", "Explore one-on-one instruction for piano or guitar, music theory and accompaniment; check teacher availability.", "https://playjewishmusic.com/lessons/", "Play Jewish Music"),
+    direct_card("Simon Jewish Music Series", "Leveled piano books that build reading, keyboard skills and rhythm with Jewish repertoire.", "https://www.simonlandmusic.com/simon-jewish-music-series", "Simonland Music"),
+    direct_card("Shir Piano Studio", "Piano technique, sight reading and traditional Jewish music instruction; visit the teacher’s site for details.", "https://shirpiano.com/about/", "Shir Piano Studio"),
+    direct_card("Spicy Piano", "Intermediate accompaniment course for musicians who already know basic chords.", "https://playjewishmusic.com/spicy-piano/", "Play Jewish Music"),
+]
+music_reading = [
+    direct_card("Free Note Reading — Staff and Clefs", "Learn how notes relate to the treble and bass clefs and white keys on the piano.", "https://www.musictheory.net/lessons/10", "MusicTheory.net — general music education"),
+    direct_card("Free Rhythm &amp; Note Duration", "Learn to recognize common note lengths and practice simple rhythms.", "https://www.musictheory.net/lessons/11", "MusicTheory.net — general music education"),
+    direct_card("Music Theory Lessons", "Free lessons in reading, scales, intervals and chords, for piano or guitar students of all backgrounds.", "https://www.musictheory.net/lessons", "MusicTheory.net — general music education"),
+    direct_card("Simon Jewish Music — Student Lesson Book Level 1", "Start reading and practicing with Jewish repertoire in a structured keyboard method.", "https://www.simonlandmusic.com/product-page/student-lesson-book-level-1", "Simonland Music"),
+    direct_card("Learn to Play Piano Activity Kit", "A Jewish music learning kit including Level 1 material and practice activities.", "https://www.simonlandmusic.com/product-page/learn-to-play-piano-activity-kit", "Simonland Music"),
+    direct_card("Simon Jewish Music Levels 1–3", "Continue from first steps through progressively more challenging piano work.", "https://www.simonlandmusic.com/product-page/student-lesson-book-levels-1-2-and-3", "Simonland Music"),
+]
+def music_learning_section(anchor, title, items):
+    return f'<h2 class="observance-title" id="{anchor}">{title}</h2>' + shop_dept_cards(items)
+music_nav = """
+<nav class="gift-buttons" aria-label="Jewish music learning and shopping">
+  <a href="#holiday-piano">Jewish Piano Music for Holidays &rarr;</a>
+  <a href="#prayer-piano">Jewish Piano Music for Prayers &rarr;</a>
+  <a href="#fake-books">Jewish Fake Books for Piano &amp; Guitar &rarr;</a>
+  <a href="#play-jewish-music">How to Play Jewish Music on Piano &rarr;</a>
+  <a href="#read-play-music">Learning to Read &amp; Play Music in a Jewish Home &rarr;</a>
+  <a href="#music-listening">Buy &amp; Listen to Jewish Music &rarr;</a>
+</nav>
+"""
+music_learning_content = '<section class="wrap holiday-shop">' + '<p class="holiday-disclosure" style="text-align:center;font-size:18px"><strong>Make music a part of your Jewish home.</strong> Explore published sheet music, piano and guitar songbooks, lessons, and recordings. Practice instruments on weekdays and prepare melodies before Shabbos and Yom Tov. Follow your community’s halachic guidance.</p>' + music_nav + dept_disclosure + '<p class="holiday-disclosure">We link to publishers, music retailers, and independent instruction providers. Purchase or access materials through the provider and honor the applicable copyright and usage terms. No sheet music or recordings are hosted here. Direct retailer and learning links do not currently earn Bitachon Judaica a commission.</p>' + music_learning_section("holiday-piano","Jewish Piano Music for Holidays",holiday_piano_books) + music_learning_section("prayer-piano","Jewish Piano Music for Prayers",prayer_piano_books) + '<p class="holiday-disclosure">These are practice and study resources, not a recommendation to use instruments during Shabbos, Yom Tov or davening. Choose melodies and nusach consistent with your Rav and community.</p>' + music_learning_section("fake-books","Jewish Fake Books for Piano &amp; Guitar",fake_books) + '<p class="holiday-disclosure"><strong>What is a fake book?</strong> A lead-sheet collection that lists a song’s melody and chord symbols; a player reads the published melody and creates their own accompaniment. It is different from a fully arranged piano score.</p>' + music_learning_section("play-jewish-music","How to Play Jewish Music on Piano",jewish_piano_lessons) + '<h2 class="observance-title" id="read-play-music">Learning How to Read &amp; Play Music in a Jewish Home</h2><div style="max-width:860px;margin:0 auto 20px;padding:18px;border:1px solid #d6c8a6;border-radius:10px;background:#faf7ef;color:#203F69;font:400 17px/1.6 Jost,Arial,sans-serif;text-align:left"><strong>Start with four simple skills:</strong><ol style="margin:8px 0 0;padding-left:24px"><li>Identify the piano keys and learn the treble and bass clefs.</li><li>Count steady rhythms and practice simple note reading.</li><li>Learn basic major and minor chords, then try reading a lead sheet in a book you own.</li><li>Choose an age-appropriate lesson or music teacher and practice a little each weekday.</li></ol></div>' + shop_dept_cards(music_reading) + '<h2 class="observance-title" id="music-listening">Buy Music &amp; Listening Devices</h2>' + shop_dept_cards(music_items[:4]) + dept_section("Streaming Services &amp; Players", music_items[4:]) + dept_end + '</section>'
+page("jewish-music.html","Jewish Music",hero("Listen, play &amp; learn","Jewish Music","Piano and guitar music, Jewish songs, learning resources, and family listening.")+music_learning_content)
 
 education_letters = [
     mt_card("Magnetic Hebrew Alphabet Kit", "Practice letters and sounds; suitable for Hebrew learners of different ages.", "products/magnetic_hebrew_alphabet_kit"),
