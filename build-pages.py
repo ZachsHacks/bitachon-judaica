@@ -66,7 +66,7 @@ FOOT = """</main>
 def page(filename, title, body, full_title=None):
     html = HEAD.format(title=title) + body + FOOT
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=2">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=3">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -209,6 +209,49 @@ charity_content = """
 """
 page("tzedakah.html", "Tzedakah &amp; Maaser", hero("Giving back", "Tzedakah &amp; Maaser", "A directory of Jewish organizations you can support directly.") + charity_content)
 
+# Independent educational resources. None of these links earns a commission.
+def resource_grid(items, cta="Visit resource"):
+    return '<div class="charity-grid">' + "".join(
+        f'<article class="charity-card"><span class="charity-kind">{kind}</span><h2>{title}</h2><p>{description}</p><a href="{url.replace("&", "&amp;")}" target="_blank" rel="external noopener">{cta} &rarr;</a></article>'
+        for kind, title, description, url in items
+    ) + '</div>'
+
+tefillah_links = [
+    ("Daily tefillah", "Online Siddur — choose your nusach", "Choose your tradition, including Ashkenaz, Sefard, Edot HaMizrach and Chabad.", "https://www.sefaria.org/texts/Liturgy"),
+    ("Daily tefillah", "Weekday Siddur — Ashkenaz", "Shacharis, Mincha and Maariv in Hebrew and available translations.", "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday"),
+    ("Daily reading", "Today's Tehillim", "Read the current daily portion of Psalms through Chabad.org.", "https://www.chabad.org/dailystudy/tehillim.htm"),
+    ("Zmanim", "MyZmanim", "Enter your ZIP code or city to find local halachic times for prayer and observance.", "https://www.myzmanim.com/search.aspx?lang=en"),
+    ("Daily Torah", "Daily Torah Study", "Explore the daily Chumash, Tehillim, Tanya, Rambam and study schedule on Chabad.org.", "https://www.chabad.org/dailystudy/default_cdo/jewish/Daily-Study.htm"),
+    ("Daily Gemara", "All Daf — OU", "Find the Daf Yomi learning schedule and daily shiurim.", "https://alldaf.org/"),
+    ("Torah classes", "TorahAnytime", "Browse Torah shiurim, parsha talks, classes and live learning.", "https://torahanytime.com/"),
+    ("Torah classes", "OU Torah", "Learn parsha, halacha, mishnah, Gemara and more.", "https://outorah.org/"),
+]
+tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + resource_grid(tefillah_links) + '<p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
+page("tefillah-torah.html", "Tefillah &amp; Torah Learning", hero("Connect with Hashem", "Tefillah &amp; Torah Learning", "Daily prayer, Tehillim, Torah study and shiurim.") + tefillah_content)
+
+kosher_education = [
+    ("Start here", "What does kosher mean?", "Learn about kosher food, permitted ingredients and keeping meat and dairy separate from the Orthodox Union.", "https://oukosher.org/what-is-kosher/"),
+    ("Kosher kitchen", "Kashering your kitchen — cRc", "Read the Chicago Rabbinical Council's practical guidance on utensils and appliances. Consult your Rav before making changes.", "https://consumer.crckosher.org/consumer/kashering/"),
+    ("Consumer guides", "STAR-K consumer resources", "Kosher product information, alerts, appliances, educational articles and rabbinic guidance.", "https://www.star-k.org/consumers"),
+]
+kosher_symbols = [
+    ("Official visual directory", "cRc — Acceptable Kashrus Agencies", "See the Chicago Rabbinical Council’s current recommendations and actual certification symbols. Review any notes and restrictions.", "https://consumer.crckosher.org/acceptable-kashrus-agencies/"),
+    ("Official symbol guide", "OU — Orthodox Union", "View the OU certification marks and explanations for meat, dairy, pareve, fish and Pesach.", "https://oukosher.org/blog/industrial-kosher/all-ou-symbols-explained/"),
+    ("Official symbol guide", "OK Kosher", "See illustrated certification marks and their designations, including dairy equipment, Cholov Yisroel and Pas Yisroel.", "https://www.ok.org/consumers/kosher-basics/the-kosher-symbols-clarified/"),
+    ("Official product database", "OU Kosher Product Search", "Check specific products and current certification information before purchasing.", "https://oukosher.org/product-search/"),
+]
+kosher_food = [
+    ("Direct retailer — no commission", "Broadway Basketeers", "Explore kosher gift baskets and food gifts shipped directly by the retailer. Check certification and contents for each basket.", "https://www.broadwaybasketeers.com/products/kosher-gift-baskets"),
+    ("Direct retailer — no commission", "Kosherbyte", "Explore kosher food gifts, mishloach manot, Passover gifts, snacks and shelf-stable groceries.", "https://kosherbyte.com/"),
+    ("Direct retailer — no commission", "Kosherbyte Purim Gifts", "Browse mishloach manot gifts directly from the retailer. Verify the current certification of the contents.", "https://kosherbyte.com/Purim-Shalach-Manot_c_19.html"),
+    ("Direct retailer — no commission", "Kosherbyte Pesach Gifts", "Browse Passover gifts and confirm the specific Pesach certification before ordering.", "https://kosherbyte.com/Passover-Gifts_c_20.html"),
+    ("Direct retailer — no commission", "Capalbo’s Kosher Gifts", "Shop the retailer’s specifically designated kosher selection, checking each individual item’s certification.", "https://www.capalbosonline.com/kosher/"),
+    ("Direct retailer — no commission", "Kosher Values", "Browse packaged pantry foods, snacks, sauces and specialty groceries for delivery.", "https://koshervalues.com/"),
+    ("Direct retailer — no commission", "All Kosher", "Explore fresh and frozen kosher food delivery; check location, certification and shipping conditions.", "https://allkosher.com/how-it-works/"),
+]
+kosher_content = '<section class="wrap charity-directory"><p class="charity-intro">Whether you are learning how to keep kosher or looking for everyday kosher foods, start with reliable kashrus guidance and check each product’s actual packaging.</p><h2 class="observance-title">Learning How to Keep Kosher</h2>' + resource_grid(kosher_education) + '<h2 class="observance-title">Recognizing Kosher Symbols (Hechsherim)</h2><p class="charity-disclaimer">The official guides below display actual agency logos and explain the accompanying letters. Visit those guides to see the marks rather than relying on copied or recreated symbols. Check the exact product label, current certification and your own Rav’s standards. The appearance of a symbol on a website alone is not proof of certification.</p>' + resource_grid(kosher_symbols, "View official guides and symbols") + '<h2 class="observance-title">Kosher Food &amp; Gift Delivery</h2><p class="charity-disclaimer">Order directly from these independent retailers. Bitachon Judaica does not currently receive commission or fulfill food orders for these listings. Verify the hechsher and any dairy, meat, Pesach or other special requirements for each product. Retailers control their shipping, refunds and availability.</p>' + resource_grid(kosher_food, "Visit retailer") + '<p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
+page("keeping-kosher.html", "Keeping Kosher &amp; Kosher Food", hero("Kashrus in everyday life", "Keeping Kosher &amp; Kosher Food", "Learn the basics, recognize reliable certification marks and discover kosher food delivery.") + kosher_content)
+
 def band(ey, h2, href, label):
     return f'<div class="band"><div class="wrap"><span class="ey">{ey}</span><h2>{h2}</h2><a href="{href}">{label}</a></div></div>'
 
@@ -243,16 +286,22 @@ shopping_groups = [
     ("under25", "Gifts Under $25"),
     ("luxury", "Luxury Gifts"),
     ("tzedakah", "Tzedakah &amp; Maaser"),
+    ("tefillah-torah", "Tefillah &amp; Torah Learning"),
+    ("keeping-kosher", "Keeping Kosher &amp; Kosher Food"),
 ]
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
     sheet = index // 9 + 1
     tile = index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
-    shopping_picture_links += f'<a href="{href}" data-group="{key}"><span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheet-{sheet}.webp);background-position:{x}% {y}%"></span><span class="category-label">{label}</span></a>'
+    if key in ("tefillah-torah", "keeping-kosher"):
+        picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-{key}.webp);background-size:cover;background-position:center"></span>'
+    else:
+        picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheet-{sheet}.webp);background-position:{x}% {y}%"></span>'
+    shopping_picture_links += f'<a href="{href}" data-group="{key}">{picture}<span class="category-label">{label}</span></a>'
 
 
 # Seasonal partner collections use our registered affiliate referral ID.
