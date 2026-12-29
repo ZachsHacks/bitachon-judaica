@@ -165,3 +165,8 @@ footer .flogo{color:var(--navy)}footer nav ul{color:#5e6872}.fbtm{color:#68727e;
   line-height:1.55; color:#747B77; font-weight:400; white-space:normal;
 }
 .topbar .brand .brand-definition strong {font-weight:500;color:#2B5C99}
+
+/* Coming-soon partner cards are intentionally not links. */
+.gift-discovery .gift-buttons .partner-pending{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:64px;padding:14px 18px;border:1px solid #dce2e7;border-radius:9px;background:#f2f3f4;color:#526174;font-size:18px;line-height:1.35;text-align:left}
+.partner-pending .pending-label{display:block;color:#75613a;font-size:14px;font-weight:500}
+@media(max-width:720px){.gift-discovery .gift-buttons .partner-pending{min-height:52px;padding:12px;font-size:16px}}
