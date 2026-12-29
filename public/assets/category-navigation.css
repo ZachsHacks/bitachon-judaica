@@ -81,3 +81,9 @@
 #gift-search-more[hidden],#gift-search-results[hidden],#gift-catalog-default[hidden]{display:none}
 @media(max-width:1119px){.section-nav-primary{grid-template-columns:repeat(3,minmax(0,1fr))}.section-nav-primary a{justify-content:center;text-align:center}.section-nav-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
 @media(max-width:600px){.section-nav-primary,.section-nav-groups{display:flex;flex-direction:column}.gift-search-form{padding:12px}.gift-search-form>div{flex-direction:column}.gift-search-form button{min-height:44px}}
+
+/* Shop navigation on the left, information and account controls on the right. */
+@media(min-width:721px){
+ .topbar .header-links nav ul li:has(>a[href="/about.html"]){margin-left:auto}
+ .topbar .header-links nav .menu-cart{margin-left:0}
+}
