@@ -68,7 +68,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=8">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=9">\n</head>', 1)
     if filename in ("index.html", "jewish-listening.html", "jewish-flash-cards.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/jewish-learning-tools.css?v=1">\n</head>', 1)
     if filename == "index.html":
@@ -229,7 +229,7 @@ education_torah = [
     direct_card("Chumash with Rashi", "Compare Torah text and commentary editions for different levels of study.", "https://korenpub.com/collections/humash-rashi", "Koren Publishers"),
     direct_card("The Steinsaltz Chumash", "Hebrew and English Torah text and explanatory commentary.", "https://korenpub.com/collections/hebrew-english-humash/products/the-steinsaltz-humash-2nd-editionhardcoverlarge", "Koren Publishers"),
 ]
-page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+'<nav class="gift-buttons" aria-label="Learning tools"><a href="/jewish-listening.html#spoken-hebrew">Listen &amp; Learn Conversational Hebrew &rarr;</a><a href="/jewish-flash-cards.html">Free Jewish Flash Cards &rarr;</a><a href="/shop-flash-cards.html">Buy Jewish Flash Cards &rarr;</a></nav>'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">For Jewish schools and groups &rarr;</a></p>'+dept_end+'</section>')
+page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+'<nav class="gift-buttons" aria-label="Learning tools"><a href="/jewish-listening.html#spoken-hebrew">Listen &amp; Learn Conversational Hebrew &rarr;</a><a href="/jewish-flash-cards.html">Free Jewish Flash Cards &rarr;</a><a href="/shop-flash-cards.html">Buy Jewish Flash Cards &rarr;</a></nav>'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/jewish-schools.html">Jewish schools and teacher resources &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">Bulk orders for schools and groups &rarr;</a></p>'+dept_end+'</section>')
 
 
 # A community service, deliberately separate from the affiliate shopping program.
@@ -597,6 +597,7 @@ shopping_groups = [
     ("children", "Children's Gifts"),
     ("learning", "Jewish Learning &amp; Education"),
     ("flash-cards", "Buy Jewish Flash Cards"),
+    ("schools", "Jewish Schools &amp; Teachers"),
     ("music", "Jewish Music"),
     ("personalized", "Personalized Gifts"),
     ("simchas", "Weddings &amp; Simchas"),
@@ -611,14 +612,16 @@ shopping_groups = [
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
-    original_index = index - int(index > 12)
+    original_index = index - int(index > 12) - int(index > 13)
     sheet = original_index // 9 + 1
     tile = original_index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
     if key == "flash-cards":
         picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-flash-cards.svg);background-size:cover;background-position:center"></span>'
+    elif key == "schools":
+        picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-schools.svg);background-size:cover;background-position:center"></span>'
     elif key in ("tefillah-torah", "keeping-kosher", "shul-directory", "shabbos-appliances"):
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-{key}.webp);background-size:cover;background-position:center"></span>'
     else:
@@ -926,6 +929,7 @@ home = """
           <a href="/shul-directory.html">Donate or Add Your Favorite Shul <span aria-hidden="true">&rarr;</span></a>
           <a href="/gifts.html">Find Something Special — Gift Catalog <span aria-hidden="true">&rarr;</span></a>
           <a href="/shop.html">All Shopping Categories <span aria-hidden="true">&rarr;</span></a>
+          <a href="/jewish-schools.html">Jewish Schools &amp; Teachers <span aria-hidden="true">&rarr;</span></a>
           <a href="/bulk.html">Bulk &amp; Custom Orders for Schools, Shuls &amp; Groups <span aria-hidden="true">&rarr;</span></a>
           <a href="/contact.html">Looking for Something? Tell Us <span aria-hidden="true">&rarr;</span></a>
         </div>
@@ -1158,6 +1162,67 @@ document.getElementById("bulk-quote-form").addEventListener("submit",function(e)
 </script>
 """
 page("bulk.html", "Bulk &amp; Custom Orders", bulk)
+# Jewish schools: separate community giving, teacher resources and retailer shopping.
+school_giving = [
+    ("Chicago Torah education", "Kehillah Fund", "Support Torah education and tuition assistance in Chicago through the fund's own giving page.", "https://kehillahfund.org/donate-now/"),
+    ("Chicago area", "Hillel Torah North Suburban Day School", "Explore annual giving and learning sponsorships directly with the school.", "https://hilleltorah.org/support-ht/"),
+    ("Chicago area", "Akiba-Schechter Jewish Day School", "See ways to support the school and its educational programs.", "https://akibaschechter.org/support/"),
+    ("Chicago area", "Solomon Schechter Day School", "Support the school's annual fund and educational programs.", "https://schechter.org/support-our-annual-schechter-fund/"),
+    ("Inclusive education", "REACH Chicago", "Help expand access to Jewish education for children with diverse learning needs.", "https://www.reachchicago.org/donate/"),
+    ("Torah education", "Torah Umesorah", "Sponsor teacher training, educational resources and school programs directly.", "https://www.torahumesorah.org/dedications"),
+    ("Chicago Jewish education", "JUF Day School Endowments", "Learn about long-term support for participating Jewish day schools.", "https://www.juf.org/donate/juf-planned-giving/endowment-opportunities/day-school-endowments/"),
+]
+school_uniforms = [
+    direct_card("French Toast — Find Your School", "Search by school and shop approved uniforms if your school participates.", "https://www.frenchtoast.com/shop-by-school", "French Toast"),
+    direct_card("Lands' End School Uniforms", "Compare shirts, polos, skirts, pants, sweaters and footwear. Check school-specific uniform and modesty requirements.", "https://www.landsend.com/shop/school-uniform/S-ytp", "Lands' End"),
+]
+school_supplies = [
+    direct_card("School Supplies, Backpacks &amp; Notebooks", "Class supplies, writing materials, backpacks, folders and teacher packs.", "https://www.officedepot.com/l/school-supplies", "Office Depot"),
+    direct_card("Classroom Furniture &amp; Equipment", "Chairs, desks, cubbies, whiteboards and equipment for classroom spaces.", "https://www.schooloutfitters.com/products", "School Outfitters"),
+    direct_card("Classroom Supply Lists", "Compare everyday essentials by grade and follow your teacher's supply list.", "https://www.officedepot.com/l/back-to-school-supply-list", "Office Depot"),
+]
+teacher_ideas = [
+    ("Preschool through high school", "Walder Education", "Explore holiday lessons, study aids, projects and educator support from preschool through high school.", "https://waldereducation.org/"),
+    ("Preschool &amp; early grades", "PJ Library Educator Center", "Book-based learning, Jewish values activities and classroom ideas.", "https://pjlibrary.org/beyond-books/educators-center"),
+    ("All ages", "Jewish Holiday Teaching Ideas", "Discover activities and programs that teachers can adapt to different ages.", "https://pjlibrary.org/beyond-books/educators-center/holiday-programs"),
+    ("Elementary through high school", "Torah Umesorah Teacher Resources", "Find educational resource centers, teacher guides, curriculum and professional development.", "https://www.torahumesorah.org/services-teacher"),
+    ("Middle &amp; high school", "Teach with Sefaria", "Use the digital library and educator tools for source-based Torah learning and classroom discussion.", "https://www.sefaria.org/educators"),
+    ("All grades", "Walder Education Professional Development", "Explore educator workshops and support for reaching students with different learning needs.", "https://waldereducation.org/professional-development-2/"),
+]
+teacher_purchase = [
+    direct_card("Jewish School &amp; Yeshiva Supplies", "Classroom teaching aids, arts and crafts, stickers, games and Torah resources.", "https://yeshivasupplies.com/", "Yeshiva Supplies"),
+    direct_card("Alef-Beis &amp; Rashi Learning Materials", "Hebrew letters, script, nekudos, posters and practice tools.", "https://yeshivasupplies.com/aleph-bais-learning-materials/", "Yeshiva Supplies"),
+    direct_card("Brachos, Middos &amp; Mitzvos", "Cards, classroom tools and resources for teaching Jewish living.", "https://yeshivasupplies.com/brochos-middos-mitzvos/", "Yeshiva Supplies"),
+    direct_card("Jewish Holidays Classroom Supplies", "Shabbos and Yom Tov crafts, teaching aids and classroom displays.", "https://yeshivasupplies.com/shabbos-holidays/", "Yeshiva Supplies"),
+    direct_card("Jewish Classroom Posters", "Find classroom charts and educational posters for Hebrew and Jewish topics.", "https://www.tjssc.com/jewish-israeli-classroom-posters/", "Benny's Educational Toys"),
+    direct_card("Teacher Classroom Supplies &amp; Learning Aids", "Classroom organization, manipulatives, display stands and other teacher materials.", "https://www.schooloutfitters.com/products/c/teacher-classroom-supplies", "School Outfitters"),
+    direct_card("Chumash with Rashi", "Choose grade-appropriate editions for older students or classroom libraries.", "https://korenpub.com/collections/humash-rashi", "Koren Publishers"),
+    mt_card("Jewish Books for Children &amp; Families", "Explore age-appropriate books for read-alouds and classroom libraries.", "collections/jewish-books"),
+    mt_card("Jewish Toys, Games &amp; Crafts", "Explore hands-on learning and activities for younger students.", "collections/toys-and-crafts"),
+]
+schools_body = """<section class="wrap charity-directory"><p class="charity-intro">A resource for Jewish schools, teachers, administrators and parents, from preschool through high school and beyond.</p>
+<nav class="gift-buttons" aria-label="School and teacher sections"><a href="#school-giving">Donate to Jewish Schools</a><a href="#school-uniforms">School Uniforms</a><a href="#school-supplies">School Supplies</a><a href="#teacher-ideas">Teacher Ideas &amp; Lesson Resources</a><a href="#teacher-shop">Buy Teaching Materials</a><a href="/bulk.html">Bulk &amp; Custom School Orders</a></nav>
+<h2 id="school-giving" class="observance-title">Support Jewish Schools &amp; Torah Education</h2>
+<p class="charity-disclaimer">Give directly through the organizations' own official pages. Bitachon Judaica does not collect donations, receive a commission, or imply that these schools endorse us. Consult your Rav about maaser and the recipient about any tax receipt.</p>
+""" + resource_grid(school_giving, "Visit official giving page") + """
+<p><a class="collection-link" href="/contact.html">Suggest a Jewish school for this directory &rarr;</a></p>
+<h2 id="school-uniforms" class="observance-title">School Uniforms &amp; Dress Codes</h2>
+<p class="charity-intro">Choose the right uniform for your school's particular requirements, including length, neckline, color and logo. External retailer sites may display models; follow your own shmiras einayim standards.</p>
+""" + dept_disclosure + shop_dept_cards(school_uniforms) + """
+<p><a class="collection-link" href="/bulk.html#bulk-quote">Request a group uniform or custom school-logo quote &rarr;</a></p>
+<h2 id="school-supplies" class="observance-title">School Supplies, Equipment &amp; Classroom Essentials</h2>
+""" + shop_dept_cards(school_supplies) + """
+<h2 id="teacher-ideas" class="observance-title">Teacher Ideas &amp; Lesson Resources</h2>
+<div class="charity-disclaimer" style="text-align:left;max-width:900px"><strong>Ideas by age and grade:</strong><ul style="padding-left:24px;font-size:17px;line-height:1.6;margin:8px 0 0"><li><strong>Preschool:</strong> story time, Alef-Beis letter recognition, songs, sensory activities and kindness charts.</li><li><strong>Grades K–2:</strong> Hebrew flash cards, brachos matching, Shabbos and Yom Tov role-play, illustrated Torah stories.</li><li><strong>Grades 3–5:</strong> Chumash vocabulary, holiday timelines, mitzvah journals and group projects.</li><li><strong>Grades 6–8:</strong> guided text studies, middos discussion, Hebrew conversation, source-based activities and research.</li><li><strong>Grades 9–12:</strong> Tanach and Gemara study, Jewish thought, halacha cases, thoughtful debate and independent projects.</li><li><strong>Adult &amp; special learning:</strong> adapt materials to ability, language, sensory needs and learning goals. Collaborate with educators and specialists.</li></ul></div>
+""" + resource_grid(teacher_ideas, "Explore teaching resources") + """
+<p class="charity-disclaimer">Independent educator resources; use each provider's own website and permissions. Choose materials consistent with your school's curriculum and hashkafa.</p>
+<h2 id="teacher-shop" class="observance-title">Teachers: Buy Teaching Materials for All Ages</h2>
+<nav class="gift-buttons" aria-label="Learning and classroom tools"><a href="/shop-flash-cards.html">Buy Jewish Flash Cards</a><a href="/jewish-learning.html">Jewish Educational Materials</a><a href="/books.html">Seforim &amp; Jewish Books</a><a href="/jewish-flash-cards.html">Free Interactive Flash Cards</a><a href="/jewish-listening.html">Listen &amp; Learn Hebrew &amp; Prayers</a><a href="/bulk.html#bulk-quote">Request a Classroom or School Quote</a></nav>
+""" + dept_disclosure + shop_dept_cards(teacher_purchase) + """
+<p class="charity-disclaimer">For special school orders, the supplier must confirm quantity, customization, payment, shipment and returns. No inventory or manual fulfillment is offered by Bitachon Judaica.</p>
+<p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>"""
+page("jewish-schools.html", "Jewish Schools &amp; Teachers", hero("For educators, families and schools", "Jewish Schools &amp; Teachers", "Donate, find school uniforms and supplies, explore lesson ideas and shop teaching materials for all ages.") + schools_body)
+
 
 # ---- Shipping ----
 ship = hero("Help", "Shipping &amp; Returns") + """
