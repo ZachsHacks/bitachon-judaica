@@ -5,7 +5,7 @@
   dialog.setAttribute('aria-labelledby', 'external-warning-title');
   dialog.setAttribute('aria-describedby', 'external-warning-body');
   dialog.innerHTML = `<h2 id="external-warning-title">You're leaving Bitachon Judaica</h2>
-    <p id="external-warning-body">The website you're about to visit may contain pritzus or other inappropriate content. Bitachon Judaica does not control the content on external websites.</p>
+    <p id="external-warning-body">For visitors who observe <strong>shmiras einayim</strong> (guarding one's eyes): outside stores and platforms, including TikTok, may display photos or videos of women or other imagery that does not meet your personal Torah standards. Bitachon Judaica does not control external content. If this is a concern for you, please choose Stay here.</p>
     <div class="external-warning-actions"><button type="button" autofocus>Stay here</button><a class="external-continue" rel="noopener noreferrer">Continue to website</a></div>`;
   document.body.appendChild(dialog);
   const stay = dialog.querySelector('button');
