@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261229-charity-directory">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-all-holiday-shopping">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -26,7 +26,7 @@ window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https:
 <script src="/assets/external-links.js" defer></script>
 </head>
 <body>\n
-<div class="shabbos-notice" data-persistent-notice role="note" aria-label="Shabbos and Yom Tov observance">OUR SHOP IS CLOSED FOR SHABBOS AND YOM TOV. PLEASE VISIT US AGAIN AFTERWARD.</div>
+<div class="shabbos-notice" data-persistent-notice role="note" aria-label="Shabbos and Yom Tov observance">OUR SHOP IS CLOSED ON SHABBOS AND YOM TOV. PLEASE VISIT US AGAIN AFTERWARD.</div>
 <div class="local-zmanim-notice" role="region" aria-label="Local Shabbos and Yom Tov times" style="padding:9px 16px;background:#eef4fb;color:#26303C;font-family:Jost,sans-serif;font-size:clamp(18px,2vw,21px);line-height:1.5;text-align:center;border-bottom:1px solid #B8923D">
   <span>Enter your ZIP code or city at <a href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="noopener" style="color:#203F69;font-weight:600;text-decoration:underline;text-underline-offset:3px">MyZmanim.com</a> for Shabbos and Yom Tov times.</span>
 </div>
@@ -89,25 +89,18 @@ def grid(category):
             f'<script>BJStore.renderSearch("search");BJStore.render("products", {arg});'
             f'BJStore.renderCats("catnav", {arg})</script>')
 
-book_collections = [
-    ("Tanach", "Torah, Prophets, and Writings in one volume."),
-    ("Chumash", "The Five Books of the Torah for the weekly parashah."),
-    ("Tehillim", "Psalms for moments of gratitude, comfort, and prayer."),
-    ("Siddurim", "Prayer books for weekdays and Shabbos."),
-    ("Machzorim", "Prayers for the High Holidays and festivals."),
-    ("Children's Jewish Books", "Torah stories and picture books to read together."),
-    ("Jewish Thought &amp; Inspiration", "Books on faith, character, and daily Jewish life."),
-    ("Personalized Gift Editions", "Keepsake books for a simcha or special milestone."),
-]
-book_cards = "".join(
-    f'<li><h2>{label}</h2><p>{description}</p></li>'
-    for label, description in book_collections
-)
 books_title = "Seforim &amp; Jewish Books"
-page("books.html", books_title,
-     hero("Coming soon", books_title, "We’re gathering books for your home, your learning, and the people you love.") +
-     f'<div class="wrap"><ul class="book-collections">{book_cards}</ul></div>')
-
+book_options = [
+    ("Jewish Books", "collections/jewish-books"),
+    ("Haggadahs &amp; Passover Books", "collections/haggadahs"),
+    ("Jewish Holiday Book", "products/jewish-holiday-book"),
+    ("My Family Haggadah", "products/my-family-haggadah-board-book"),
+    ("Shabbos Shalom Board Book", "products/shabbat-shalom-lets-rest-and-reset-board-book"),
+    ("Express Haggadah Set of Ten", "products/express-haggadah-set-of-10"),
+]
+book_cards = ''.join(f'<a href="https://moderntribe.com/{path}?aff=324" target="_blank" rel="sponsored nofollow external noopener">{name}</a>' for name,path in book_options)
+page("books.html", books_title, hero("Jewish learning", books_title, "Explore books for Jewish life, children and Yom Tov.") +
+    '<section class="gift-discovery"><div class="wrap"><p class="holiday-disclosure">These books are affiliate recommendations. Check the retailer for edition, current price, and availability. Bitachon Judaica may earn a commission on qualifying purchases.</p><nav class="gift-buttons" aria-label="Jewish books">'+book_cards+'</nav><p><a class="collection-link" href="/contact.html">Looking for a particular sefer? Tell us.</a></p></div></section>')
 
 # A community service, deliberately separate from the affiliate shopping program.
 charities = [
@@ -153,6 +146,7 @@ SURI_AMAZON_RECOMMENDATION = """
 shopping_groups = [
     ("books", "Seforim &amp; Jewish Books"),
     ("shabbos", "Shabbos &amp; Yom Tov"),
+    ("holidays", "Jewish Holidays"),
     ("mezuzahs", "Mezuzahs"),
     ("jewelry", "Jewelry"),
     ("art", "Jewish Art"),
@@ -169,8 +163,131 @@ shopping_groups = [
 ]
 shopping_links = ""
 for key, label in shopping_groups:
-    href = {"books": "/books.html", "tzedakah": "/tzedakah.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
+
+# Seasonal partner collections use our registered affiliate referral ID.
+# Prices and availability are intentionally checked at the retailer rather than cached here.
+holiday_collections = [
+    {
+        "slug": "purim", "title": "Purim", "sub": "Festive gifts, costumes, and activities",
+        "collection": "purim",
+        "items": [
+            ("Rainbow Hamantaschen Pin", "rainbow-hamantaschen-pin", "A colorful little Purim gift."),
+            ("Purim Painting Set", "purim-plaster-painting-set-for-kids", "A holiday craft for children."),
+            ("Happy Purim Balloons", "happy-purim-balloon-banner", "Festive decoration for the celebration."),
+            ("Purim Baby Onesie", "purim-costume-baby-oneise", "A playful outfit for the youngest guests."),
+            ("Purim Youth T-Shirt", "purim-costume-youth-short-sleeve-t-shirt", "A fun holiday outfit for children."),
+            ("Jewish Holiday Book", "jewish-holiday-book", "An activity book for family learning."),
+            ("Reusable Gift Bags", "moderntribe-gift-bags-set-of-four", "Dress up a thoughtful mishloach manot gift."),
+            ("Jewish Foods Kitchen Towel", "jewish-foods-kitchen-towel", "A practical gift for a host."),
+        ],
+    },
+    {
+        "slug": "passover", "title": "Passover (Pesach)", "sub": "Seder essentials, gifts, and family activities",
+        "collection": "passover",
+        "items": [
+            ("Seder Traditions Melamine Plate", "seder-traditions-melamine-seder-plate", "A practical centerpiece for the Seder table."),
+            ("Soft Blue Porcelain Matzah Plate", "handmade-porcelain-matzah-plate", "A serving piece for the matzah."),
+            ("Express Haggadah", "express-haggadah-1", "Review the edition and format on the retailer’s page."),
+            ("Express Haggadah Set of 10", "express-haggadah-set-of-10", "A multipack for groups; review the edition."),
+            ("Acrylic Matzah Box", "acrylic-passover-matzah-box-by-sketch-blue-studio", "An acrylic container for your Seder table."),
+            ("10 Plagues Coasters", "10-plagues-passover-coasters-set-of-11", "A conversation starter at the Seder."),
+            ("Matzah Blanket", "matzah-blanket", "A cozy, playful Passover-themed gift."),
+            ("Matzah Ballers Jersey", "matzah-ballers-unisex-sports-jersey", "A lighthearted holiday outfit."),
+            ("Spode Seder Plate", "spode-seder-plate", "A traditional table gift."),
+            ("Gold and Blue Glass Seder Plate", "24k-gold-blue-seder-plate-by-israel-museum", "A decorative special-occasion gift."),
+            ("Wicked Afikomen Bag", "wicked-afikomen-bag", "A playful accessory for the Seder."),
+            ("Value Seder Plates — Case of 24", "melamine_seder_plate", "A multipack for school and community events."),
+
+        ],
+    },
+    {
+        "slug": "sukkos", "title": "Sukkos", "sub": "Sukkah décor, table gifts, and holiday essentials",
+        "collection": "sukkot",
+        "items": [
+            ("Premium Esrog & Lulav Set", "etrog-lulav-set", "Check the retailer for seasonal availability."),
+            ("Standard Esrog & Lulav Set", "etrog-lulav-set-from-israel", "Check current availability and shipping."),
+            ("Jewish Blessing Hamsa Garland", "jewish-blessing-hamsa-garland", "A decorative garland for the holiday."),
+            ("Star of David Tealight Holder", "star-shaped-tealight-candle-holder", "A decorative piece for the table."),
+            ("Blue Hamsa Serving Set", "bohemian-blue-hamsa-dipping-and-serving-set", "A shared serving piece for a holiday meal."),
+            ("Blue Marble Challah Board", "blue-marble-glass-challah-board", "A table accessory for Yom Tov."),
+            ("Floral Challah Cover", "embroidered-floral-and-birds-challah-cover-by-yair-emanuel-gold", "An embroidered table accessory."),
+            ("Star of David Serving Platter", "spode-oval-star-of-david-platter", "A serving piece for a festive meal."),
+        ],
+    },
+    {
+        "slug": "shabbos", "title": "Shabbos", "sub": "Candles, Kiddush cups, challah boards, and more",
+        "collection": "shabbat",
+        "items": [
+            ("Personalized Wood Challah Board", "tri-color-wood-challah-board-mixed-wood", "Explore engraving and wood options."),
+            ("Woman of Valor Candle Holders", "women-of-valor-candleholders-gold", "An elegant gift for the Shabbos table."),
+            ("Hammered Shabbos Candlesticks", "medium-silver-nickel-hammered-candlesticks-by-yair-emanuel", "A classic pair of candle holders."),
+            ("Hand-Painted Shabbos Candles", "hand-painted-sunset-shabbat-candles-pack-of-4", "A colorful set of candles."),
+            ("Glass Kiddush Cup & Candlestick Set", "shabbat-set", "Explore the coordinated glass pieces."),
+            ("Embroidered Floral Challah Cover", "embroidered-floral-and-birds-challah-cover-by-yair-emanuel-gold", "An embroidered cover for the table."),
+            ("Pink Oak Street Kiddush Cup", "pink-oak-street-kiddush-cup-by-kate-spade-new-york", "A modern Kiddush cup for the Shabbos table."),
+            ("Ocean Waves Shabbos Candles", "ocean-waves-shabbat-candles-12-pack-12-pack", "A decorative candle set."),
+        ],
+    },
+]
+
+def moderntribe_link(path):
+    return "https://moderntribe.com/" + path + "?aff=324"
+
+def holiday_home_links():
+    return '<div class="season-links">' + ''.join(
+        f'<a class="season-card" href="/{h["slug"]}.html"><strong>{h["title"]}</strong><span>{h["sub"]}</span><span class="season-action">Explore collection &rarr;</span></a>'
+        for h in holiday_collections
+    ) + '</div>'
+
+season_section = '<section class="season-section"><div class="wrap"><h2>Shop Shabbos &amp; Yom Tov</h2>' + holiday_home_links() + '</div></section>'
+
+for h in holiday_collections:
+    cards = ''.join(f'<article class="holiday-item"><h2>{label}</h2><p>{desc}</p><a href="{moderntribe_link("products/"+slug)}" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by ModernTribe</small></article>' for label, slug, desc in h["items"])
+    full_collection = f'<a class="holiday-all" href="{moderntribe_link("collections/"+h["collection"])}" target="_blank" rel="sponsored nofollow external noopener">Browse all {h["title"]} products at ModernTribe &rarr;</a>'
+    extra = ''
+    if h["slug"] == "shabbos":
+        extra = '<div class="holiday-grid"><article class="holiday-item"><h2>KosherLamp® 360</h2><p>Compact Shabbos lamp with color options.</p><a href="https://kosher-innovations.com/kosherlamp360/?wpam_id=8" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by Kosher Innovations</small></article><article class="holiday-item"><h2>Shabbos Toothbrush</h2><p>See the manufacturer’s product details and options.</p><a href="https://kosher-innovations.com/toothbrush/?wpam_id=8" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by Kosher Innovations</small></article></div>'
+    page(h["slug"]+".html", h["title"], hero("Holiday shopping", h["title"], h["sub"]) + '<section class="wrap holiday-shop"><p class="holiday-disclosure">These are affiliate recommendations. Bitachon Judaica may earn a commission on qualifying purchases. The retailer provides current prices, checkout, shipping and returns. Please confirm availability and suitability with the retailer before ordering.</p>' + full_collection + '<div class="holiday-grid">' + cards + '</div>' + extra + '<a class="holiday-all" href="/shop.html">Continue shopping at Bitachon Judaica &rarr;</a></section>')
+
+
+# More holiday collections from the same approved affiliate partner.
+extra_holidays = [
+    ("rosh-hashanah", "Rosh Hashanah", "Honey dishes, apple-themed gifts and tableware", "rosh-hashanah"),
+    ("chanukah", "Chanukah", "Menorahs, dreidels and gifts", "hanukkah"),
+    ("tu-bshevat", "Tu B'Shevat", "Tree of life and nature-inspired Jewish gifts", "tu-bshevat"),
+    ("shavuos", "Shavuos", "Holiday table decorations and gifts", "shavuot"),
+    ("tu-bav", "Tu B'Av", "Thoughtful gifts for loved ones", "love-gifts"),
+]
+calendar_resources = [
+    ("Yom Kippur", "The Day of Atonement"),
+    ("Shemini Atzeres", "A day of assembly and prayer"),
+    ("Simchas Torah", "Celebrate the Torah"),
+    ("Hoshanah Rabbah", "The final day of Sukkos"),
+    ("Lag BaOmer", "A special day during Sefiras HaOmer"),
+    ("Pesach Sheni", "Second Passover"),
+    ("Sefiras HaOmer", "Counting the Omer"),
+    ("Rosh Chodesh", "The new Jewish month"),
+    ("Elul", "Preparation for the High Holidays"),
+    ("Ta'anis Esther", "Fast of Esther before Purim"),
+    ("Shushan Purim", "Purim in walled cities"),
+    ("Shivah Asar B'Tammuz", "Fast of the 17th of Tammuz"),
+    ("The Three Weeks &amp; Tisha B'Av", "Days of mourning and remembrance"),
+    ("Tzom Gedaliah", "Fast of Gedaliah"),
+    ("Asarah B'Teves", "Fast of the tenth of Teves"),
+]
+calendar_url = "https://www.chabad.org/holidays/default_cdo/jewish/holidays.htm"
+def resource_cards():
+    return ''.join(f'<article class="season-card resource-card"><strong>{name}</strong><span>{desc}</span><a class="season-action" href="{calendar_url}" target="_blank" rel="external noopener">Jewish holiday information &rarr;</a></article>' for name,desc in calendar_resources)
+
+all_holiday_shopping = holiday_home_links() + '<div class="season-links extra-season-links">' + ''.join(
+    f'<a class="season-card" href="{moderntribe_link("collections/"+collection)}" target="_blank" rel="sponsored nofollow external noopener"><strong>{title}</strong><span>{sub}</span><span class="season-action">Explore at ModernTribe &rarr;</span></a>'
+    for _,title,sub,collection in extra_holidays
+) + '</div>'
+page("holidays.html", "Jewish Holidays", hero("The Jewish calendar", "Jewish Holidays &amp; Observances", "Explore Shabbos and Yom Tov throughout the year.") + '<section class="wrap holiday-shop"><p class="holiday-disclosure">Shop through our affiliate partner ModernTribe, or explore the Jewish calendar and resources below. We may earn a commission on qualifying affiliate purchases. Educational and charitable links are not affiliate links.</p>' + all_holiday_shopping + '<h2 class="observance-title">Other Holidays &amp; Observances</h2><div class="season-links">' + resource_cards() + '</div><p><a class="holiday-all" href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="external noopener">Find local Shabbos &amp; Yom Tov times &rarr;</a></p><p><a class="collection-link" href="/tzedakah.html">Tzedakah &amp; Maaser</a> · <a class="collection-link" href="/shop.html">Return to shopping</a></p></section>')
+# Feature four useful shopping collections and give visitors a complete calendar directory.
+season_section = '<section class="season-section"><div class="wrap"><h2>Shabbos &amp; Jewish Holidays</h2>' + holiday_home_links() + '<p class="season-more"><a class="holiday-all" href="/holidays.html">Explore all Jewish Holidays &amp; Observances &rarr;</a></p></div></section>'
 
 home = """
 <div class="home-hero">
@@ -183,26 +300,22 @@ home = """
   </div>
 </div>
 
-<section class="gift-discovery" aria-label="Explore gifts on Amazon and Etsy">
+""" + season_section + """
+<section class="gift-discovery" aria-label="Explore gifts from our partners">
   <div class="wrap">
-    <nav class="gift-buttons" aria-label="Explore gifts on Amazon">
-      <div class="partner-pending"><span>Unique Gifts Under $25</span><span class="pending-label">Coming soon</span></div>
-      <div class="partner-pending"><span>Personalized Gifts</span><span class="pending-label">Coming soon</span></div>
-      <div class="partner-pending"><span>Jewish Gifts</span><span class="pending-label">Coming soon</span></div>
+    <h2>Discover Jewish Gifts</h2>
+    <p class="gift-shopping-note">Shop directly with ModernTribe. Bitachon Judaica may earn a commission on qualifying purchases. The retailer provides checkout, shipping, returns and current prices.</p>
+    <nav class="gift-buttons" aria-label="Shop gift collections through ModernTribe">
+      <a href="https://moderntribe.com/collections/jewish-gift-ideas?aff=324" target="_blank" rel="sponsored nofollow external noopener">Jewish Gifts <span aria-hidden="true">&#8599;</span></a>
+      <a href="https://moderntribe.com/collections/under-25?aff=324" target="_blank" rel="sponsored nofollow external noopener">Gifts Under $25 <span aria-hidden="true">&#8599;</span></a>
+      <a href="https://moderntribe.com/collections/personalized-gifts?aff=324" target="_blank" rel="sponsored nofollow external noopener">Personalized Gifts <span aria-hidden="true">&#8599;</span></a>
+      <a href="https://moderntribe.com/collections/jewish_jewelry?aff=324" target="_blank" rel="sponsored nofollow external noopener">Jewish Jewelry <span aria-hidden="true">&#8599;</span></a>
+      <a href="https://moderntribe.com/collections/jewish-wedding-gifts?aff=324" target="_blank" rel="sponsored nofollow external noopener">Wedding Gifts <span aria-hidden="true">&#8599;</span></a>
+      <a href="https://moderntribe.com/collections/over-100?aff=324" target="_blank" rel="sponsored nofollow external noopener">Luxury Gifts <span aria-hidden="true">&#8599;</span></a>
     </nav>
-    <h3 class="gift-retailer-heading">Amazon gifts · Coming soon</h3>
-
-
-
-    <nav class="gift-buttons" aria-label="Explore gifts on Etsy">
-      <div class="partner-pending"><span>Unique Gifts Under $25</span><span class="pending-label">Coming soon</span></div>
-      <div class="partner-pending"><span>Personalized Gifts</span><span class="pending-label">Coming soon</span></div>
-      <div class="partner-pending"><span>Jewish Gifts</span><span class="pending-label">Coming soon</span></div>
-    </nav>
-    <h3 class="gift-retailer-heading">Etsy gifts · Coming soon</h3>
-\n    <p class="gift-shopping-note">We are verifying shopping links and partner accounts. Categories marked Coming soon are not yet available through Bitachon Judaica.</p>
+    <p class="gift-shopping-note">Price limits are before shipping, taxes and personalization. View actual prices and availability at the retailer.</p>
     <div class="more-gift-shops">
-      <h3>More Jewish Gift Shops</h3>
+      <h3>Featured Gift Partners</h3>
       <style>
         .moderntribe-discovery{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:24px;align-items:start}
         .moderntribe-banner{width:120px;max-width:100%;margin:12px auto 24px;text-align:center}
@@ -260,18 +373,8 @@ home = """
         </div>
       </article>
       <div class="moderntribe-discovery">
-      <nav class="gift-buttons" aria-label="More Jewish gift shops">
-        <div class="partner-pending"><span>Judaica WebStore</span><span class="pending-label">Coming soon</span></div>
-
-        <div class="partner-pending"><span>Israel Center of Judaica</span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span><span>Judaica.city<small style="display:block;font-size:12px;line-height:1.5;margin-top:4px">Custom kippahs, challah covers, and Kiddush essentials</small></span></span><span class="pending-label">Coming soon</span></div>
-
-        <div class="partner-pending"><span>Israel-Catalog</span><span class="pending-label">Coming soon</span></div>
-
-        <div class="partner-pending"><span><span>Judaica.com<small style="display:block;font-size:12px;line-height:1.5;margin-top:4px">Jewish gifts, Shabbat essentials, and home decor</small></span></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span><span>Kosher Innovations<small style="display:block;font-size:12px;line-height:1.5;margin-top:4px">Practical Shabbos products for the Jewish home</small></span></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span><span>Judaica Mall<small style="display:block;font-size:12px;line-height:1.5;margin-top:4px">Judaica and Jewish gifts for celebrations and the home</small></span></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span><span>ahuva<small style="display:block;font-size:12px;line-height:1.5;margin-top:4px">Judaica, Jewish gifts, holiday treasures, and home decor</small></span></span><span class="pending-label">Coming soon</span></div>
+      <nav class="gift-buttons" aria-label="Shop ModernTribe">
+        <a href="https://moderntribe.com?aff=324" target="_blank" rel="sponsored nofollow external noopener">Browse ModernTribe's full shop <span aria-hidden="true">&#8599;</span></a>
       </nav>
       <figure class="moderntribe-banner">
         <a href="https://moderntribe.com?aff=324" target="_blank" rel="sponsored nofollow external noopener" aria-label="Shop Jewish gifts at ModernTribe (affiliate link)">
@@ -280,24 +383,7 @@ home = """
         <figcaption>Affiliate link. We may earn a commission on qualifying purchases.</figcaption>
       </figure>
       </div>
-      <h3>Luxury Gifts</h3>
-      <nav class="gift-buttons luxury-gift-buttons" aria-label="Explore luxury gifts and jewelry">
-        <div class="partner-pending"><span>Silver Menorahs <small>Judaica WebStore</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Silver Candelabras <small>Israel Center of Judaica</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Brilliant Earth <small>Beverly Hills luxury jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Ashley Zhang Jewelry <small>Manhattan Diamond District fine jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Amcor Design <small>Diamond District engagement rings and wedding bands</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>The M Jewelers <small>New York personalized gold and silver jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Jennifer Fisher <small>Beverly Hills fine jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Goldpoint Jewelry <small>Greenpoint, Brooklyn fine jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Azra Mehdi Jewelry <small>Beverly Hills fine jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>FYB Jewelry <small>Brooklyn gold-plated demi-fine jewelry</small></span><span class="pending-label">Coming soon</span></div>
-
-        <div class="partner-pending"><span>Perry Gargano / 242 Grand Jewelry <small>Distinctive jewelry from Williamsburg, Brooklyn</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Jewelry Judaica <small>Jewish necklaces, pendants, and meaningful jewelry</small></span><span class="pending-label">Coming soon</span></div>
-        <div class="partner-pending"><span>Judaica WebStore Jewelry <small>Jewish jewelry and gifts for special occasions</small></span><span class="pending-label">Coming soon</span></div>
-      </nav>
-      <p class="gift-shopping-note">Active shopping links open in a new tab, where you purchase directly from the retailer. Prices and availability may change. Bitachon Judaica may earn a commission on qualifying purchases through ModernTribe and Kosher Innovations affiliate links. Coming soon means the partnership or shopping link is not yet ready.</p>
+      <p class="gift-shopping-note">Active shopping links open in a new tab, where you purchase directly from the retailer. Prices and availability may change. Bitachon Judaica may earn a commission on qualifying purchases through ModernTribe and Kosher Innovations affiliate links.</p>
     </div>
 
   </div>
@@ -341,7 +427,7 @@ directory = f"""
   <h2 class="catalog-group-title">Explore the full collection</h2>
 </div>
 """
-shop = (directory + grid(None)
+shop = (season_section + directory + grid(None)
         + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote"))
 page("shop.html", "Shop", shop)
 
