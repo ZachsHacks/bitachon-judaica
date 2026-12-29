@@ -3,6 +3,54 @@
 import os, json, html, re
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 
+# Shared, readable page navigation. Keep photographic sections and category tiles unchanged.
+NAV_GROUPS = [
+    ("Gifts &amp; Judaica", [
+        ("Jewish Gift Catalog", "/gifts.html"),
+        ("Seforim &amp; Jewish Books", "/books.html"),
+        ("Tallis &amp; Tefillin", "/tallis-tefillin.html"),
+        ("Shabbos &amp; Yom Tov", "/shabbos.html"),
+        ("Jewish Holidays &amp; Observances", "/holidays.html"),
+        ("Mezuzahs", "/browse.html?group=mezuzahs"),
+        ("Jewelry", "/browse.html?group=jewelry"),
+        ("Jewish Art", "/browse.html?group=art"),
+        ("Home Décor", "/browse.html?group=home"),
+        ("Clothing &amp; Accessories", "/browse.html?group=clothing"),
+        ("Baby &amp; Pregnancy", "/browse.html?group=baby"),
+        ("Children's Gifts", "/browse.html?group=children"),
+        ("Personalized Gifts", "/browse.html?group=personalized"),
+        ("Weddings &amp; Simchas", "/browse.html?group=simchas"),
+        ("Gifts Under $25", "/browse.html?group=under25"),
+        ("Luxury Gifts", "/browse.html?group=luxury"),
+    ]),
+    ("Discover Your Jewishness", [
+        ("Jewish Learning &amp; Education", "/jewish-learning.html"),
+        ("Jewish Schools &amp; Teachers", "/jewish-schools.html"),
+        ("Buy Jewish Flash Cards", "/shop-flash-cards.html"),
+        ("Jewish Music", "/jewish-music.html"),
+        ("Keeping Kosher &amp; Kosher Food", "/keeping-kosher.html"),
+        ("Shabbos Appliances &amp; Kosher Kitchen", "/shabbos-appliances.html"),
+        ("Begin Keeping Kosher", "/begin-keeping-kosher.html"),
+        ("Begin Keeping Shabbos", "/begin-keeping-shabbos.html"),
+        ("Tefillah, Torah &amp; Shiurim", "/tefillah-torah.html"),
+        ("Listen &amp; Learn Hebrew &amp; Prayers", "/jewish-listening.html"),
+        ("Free Jewish Flash Cards", "/jewish-flash-cards.html"),
+    ]),
+    ("Giving &amp; Group Orders", [
+        ("Tzedakah &amp; Maaser", "/tzedakah.html"),
+        ("Donate to Your Favorite Shul", "/shul-directory.html"),
+        ("Donate to Jewish Schools", "/jewish-schools.html#school-giving"),
+        ("Bulk &amp; Custom Orders", "/bulk.html"),
+    ]),
+]
+def category_sidebar(filename):
+    actual = "/" if filename == "index.html" else "/" + filename
+    def nav_link(label, url):
+        current = ' aria-current="page"' if actual == url else ''
+        return f'<a href="{url}"{current}>{label}</a>'
+    groups = ''.join(f'<section class="section-nav-group"><h3>{label}</h3><div class="section-nav-links">' + ''.join(nav_link(name,url) for name,url in items) + '</div></section>' for label,items in NAV_GROUPS)
+    return '<aside class="section-navigation" aria-label="Explore Bitachon Judaica"><details class="section-nav-details" id="section-nav-details" open><summary><span>Browse Categories</span><span class="section-nav-indicator" aria-hidden="true"></span></summary><nav aria-label="All shopping and Jewish life categories"><div class="section-nav-primary">' + nav_link("Home","/") + nav_link("Buy Gifts","/gifts.html") + nav_link("All Categories","/shop.html") + nav_link("Discover Your Jewishness","/#discover-jewishness") + '</div><div class="section-nav-groups">' + groups + '</div></nav></details></aside>'
+
 HEAD = """<!doctype html>
 <html lang="en">
 <head>
@@ -17,6 +65,8 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261229-expanded-gift-catalog">
+<link rel="stylesheet" href="/assets/category-navigation.css?v=1">
+<script src="/assets/category-navigation.js?v=1" defer></script>
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -34,23 +84,29 @@ window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https:
   <div class="topbar">
     <a href="/" class="logo brand"><span class="brand-definition">(<strong>Bitachon:</strong> Trusting that Hashem is orchestrating everything!)</span><img class="logo-img" src="/assets/logo.png" alt="Bitachon Judaica"><span><span class="brand-text">Bitachon Judaica</span><span class="brand-destination">The Complete Jewish Shopping Destination</span><span class="brand-descriptor">“The Jewish Warehouse”</span><span class="brand-promise">Know what you want but can\'t find it? Tell us.</span></span></a>
     <div class="header-links"><nav aria-label="Main navigation"><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop.html" class="main-categories-link">All Categories</a></li>
+      <li><a href="/gifts.html" class="main-buy-link">Buy Gifts</a></li>
       <li><a href="/about.html">About</a></li>
-      <li><a href="/shop.html">Shop</a></li>
       <li class="menu-cart"><a class="icons cart-link" href="/cart.html">Cart (<span data-cart-count>0</span>)</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul></nav></div>
   </div>
 </header>
-<main>
+<div class="site-content-shell">
+{sidebar}
+<main id="main-content">
 """
 
 FOOT = """</main>
-<footer>\n  <div class="wrap shopping-signoff"><p>Enjoy shopping</p><a href="/shop.html">Explore the shop &rarr;</a></div>
+</div>
+<footer>\n  <div class="wrap shopping-signoff"><p>Enjoy shopping</p><a href="/shop.html">Browse all categories &rarr;</a></div>
   <div class="wrap frow">
     <div class="flogo">BITACHON JUDAICA</div>
     <nav><ul style="display:flex;gap:30px;list-style:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase">
       <li><a href="/about.html">About</a></li>
-      <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/shop.html">All Categories</a></li>
+      <li><a href="/gifts.html">Buy Gifts</a></li>
       <li><a href="/books.html">Seforim &amp; Jewish Books</a></li>
       <li><a href="/bulk.html">Bulk Orders</a></li>
       <li><a href="/shipping.html">Shipping</a></li>
@@ -64,7 +120,7 @@ FOOT = """</main>
 """
 
 def page(filename, title, body, full_title=None):
-    html = HEAD.format(title=title) + body + FOOT
+    html = HEAD.format(title=title, sidebar=category_sidebar(filename)) + body + FOOT
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
@@ -1094,7 +1150,7 @@ directory = f"""
 """
 shop = (directory + grid(None)
         + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote"))
-page("shop.html", "Shop", shop)
+page("shop.html", "All Categories", shop)
 
 # mezuzahs.html and apparel.html are intentionally gone. They hardcoded old category names
 # ("Mezuzahs", "Apparel & Gifts") that no longer exist since the categories were renamed in the
@@ -1116,7 +1172,7 @@ category = ('<div class="page-hero"><span class="ey">Collection</span>'
             '<script>BJStore.renderSearch("search");'
             'BJStore.renderFromQuery("products","cat-title");'
             'BJStore.renderCats("catnav", new URLSearchParams(location.search).get("c"))</script>')
-page("category.html", "Shop", category)
+page("category.html", "Browse Categories", category)
 
 # ---- About (headline + paragraphs come from editable config) ----
 about = """
