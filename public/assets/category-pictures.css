@@ -28,3 +28,16 @@ nav.picture-categories a:focus-visible{outline:3px solid #2b5c99;outline-offset:
 @media(max-width:850px){.front-finds-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:550px){.front-finds-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.front-gift-finds{padding:16px 10px}.front-find-name{font-size:15px}.front-find-cta{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.front-find-card{transition:none}.front-find-card:hover{transform:none}}
+
+/* Immediately beneath the introductory photos: clearly visible resource routes. */
+.jewishness-directory{max-width:1080px;margin:20px auto 30px;padding:19px 16px 16px;background:#fbf8f0;border:1px solid #ddcfad;border-radius:12px;scroll-margin-top:16px;text-align:center}
+.jewishness-directory h2{margin:0 0 7px;color:#203F69;font:500 clamp(25px,3vw,34px)/1.25 "Playfair Display",Georgia,serif}
+.jewishness-directory>p{max-width:880px;margin:0 auto 17px;font:400 17px/1.45 Jost,Arial,sans-serif;color:#536175}
+.jewishness-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;text-align:left}
+.jewishness-group{border:1px solid #ded4bf;border-radius:9px;background:#fff;padding:14px 13px 8px;min-width:0}
+.jewishness-group h3{color:#203F69;font:600 19px/1.35 Jost,Arial,sans-serif;text-align:center;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #e4d9c1}
+.jewishness-group a{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:42px;padding:9px 5px;color:#2B5C99;border-bottom:1px solid #ece6d8;text-decoration:none;font:500 16px/1.28 Jost,Arial,sans-serif}
+.jewishness-group a:last-child{border-bottom:0}
+.jewishness-group a:hover,.jewishness-group a:focus-visible{color:#203F69;background:#f8f3e6;text-decoration:underline;text-underline-offset:3px}
+.jewishness-group a span{flex-shrink:0;color:#b8923d}
+@media(max-width:840px){.jewishness-links{grid-template-columns:1fr;gap:10px}.jewishness-group a{font-size:17px;min-height:44px}}

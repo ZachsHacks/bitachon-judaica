@@ -68,7 +68,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=5">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=6">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -229,7 +229,23 @@ tefillah_links = [
     ("Torah classes", "TorahAnytime", "Browse Torah shiurim, parsha talks, classes and live learning.", "https://torahanytime.com/"),
     ("Torah classes", "OU Torah", "Learn parsha, halacha, mishnah, Gemara and more.", "https://outorah.org/"),
 ]
-tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + resource_grid(tefillah_links) + '<p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
+jewish_thought_links = [
+    ("Machshava &amp; hashkafa", "OU Torah — Jewish Thought", "Browse Torah perspectives, Jewish worldview and thought-provoking lessons.", "https://outorah.org/search?topics=Machshava"),
+    ("Jewish philosophy", "Sefaria — Jewish Thought", "Explore classic works of Jewish philosophy, including Duties of the Heart and the Kuzari.", "https://www.sefaria.org/texts/Jewish%20Thought"),
+    ("Middos &amp; mussar", "Sefaria — Musar", "Study Jewish ethical texts, character development and spiritual growth.", "https://www.sefaria.org/texts/Musar"),
+    ("Jewish thought", "Rabbi Sacks — Jewish Thought", "Explore teachings on Jewish identity, faith and Jewish life from the official Rabbi Sacks Legacy.", "https://rabbisacks.org/jewish-thought/"),
+    ("Weekly parsha", "Covenant &amp; Conversation", "Read a weekly Torah commentary and family-friendly editions from the Rabbi Sacks Legacy.", "https://rabbisacks.org/covenant-conversation/"),
+    ("Personal growth", "What Is Mussar? — Chabad", "An introduction to Jewish ethical study and the Mussar movement.", "https://www.chabad.org/library/article_cdo/aid/5198628/jewish/What-Is-Mussar.htm"),
+]
+jewish_shiurim_links = [
+    ("Torah lectures", "TorahAnytime", "Browse Torah talks, classes by topic and speaker, and live events.", "https://torahanytime.com/"),
+    ("Audio, video &amp; text", "YU Torah Online", "Find shiurim on parsha, halacha, Gemara and Jewish thought.", "https://www.yutorah.org/"),
+    ("Daily Daf Yomi", "All Daf", "Daily Gemara learning through the Orthodox Union.", "https://alldaf.org/"),
+    ("Torah study", "OU Torah", "Explore Torah classes, parsha, halacha, mussar and Jewish thought.", "https://outorah.org/"),
+    ("Daily learning", "Chabad Daily Torah Study", "Daily Chumash, Tehillim, Tanya, Rambam and other study schedules.", "https://www.chabad.org/dailystudy/default_cdo/jewish/Daily-Study.htm"),
+    ("Short shiurim", "YU Torah — Five Minute Parsha", "Short weekly Torah talks for a busy day.", "https://www.yutorah.org/series/Five-Minute-Parsha/"),
+]
+tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + '<nav class="gift-buttons" aria-label="Jump to learning resources"><a href="#daily-tefillah">Daily Tefillah &amp; Torah</a><a href="#jewish-thought">Jewish Thought &amp; Mussar</a><a href="#jewish-shiurim">Jewish Shiurim</a></nav><h2 class="observance-title" id="daily-tefillah">Daily Tefillah &amp; Torah Learning</h2>' + resource_grid(tefillah_links) + '<h2 class="observance-title" id="jewish-thought">Jewish Thought, Hashkafa &amp; Mussar</h2>' + resource_grid(jewish_thought_links) + '<h2 class="observance-title" id="jewish-shiurim">Jewish Shiurim &amp; Torah Classes</h2>' + resource_grid(jewish_shiurim_links) + '<p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
 page("tefillah-torah.html", "Tefillah &amp; Torah Learning", hero("Connect with Hashem", "Tefillah &amp; Torah Learning", "Daily prayer, Tehillim, Torah study and shiurim.") + tefillah_content)
 
 kosher_education = [
@@ -660,6 +676,39 @@ home = """
       </div>
       <p class="front-finds-note">Collection photos are illustrative gift ideas. Lamp and toothbrush photos show products from Kosher Innovations; we may earn a commission on qualifying purchases. Outside stores may display imagery that does not meet your personal shmiras einayim standards.</p>
     </section>
+    <section class="jewishness-directory" id="discover-jewishness" aria-labelledby="jewishness-title">
+      <h2 id="jewishness-title">Discover Your Jewishness</h2>
+      <p>Explore, learn, celebrate and connect. Choose a link to go straight to the part of our Jewish destination that interests you.</p>
+      <div class="jewishness-links">
+        <div class="jewishness-group">
+          <h3>Learn &amp; Grow</h3>
+          <a href="/tefillah-torah.html#daily-tefillah">Daily Tefillah, Tehillim &amp; Torah <span aria-hidden="true">&rarr;</span></a>
+          <a href="/tefillah-torah.html#jewish-thought">Jewish Thought, Hashkafa &amp; Mussar <span aria-hidden="true">&rarr;</span></a>
+          <a href="/tefillah-torah.html#jewish-shiurim">Jewish Shiurim &amp; Torah Classes <span aria-hidden="true">&rarr;</span></a>
+          <a href="/jewish-learning.html">Children's &amp; Jewish Education <span aria-hidden="true">&rarr;</span></a>
+          <a href="/books.html">Seforim &amp; Jewish Books <span aria-hidden="true">&rarr;</span></a>
+          <a href="/jewish-music.html">Jewish Music <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="jewishness-group">
+          <h3>Live Jewishly</h3>
+          <a href="/holidays.html">Jewish Holidays &amp; Observances <span aria-hidden="true">&rarr;</span></a>
+          <a href="/shabbos.html">Shabbos &amp; Yom Tov <span aria-hidden="true">&rarr;</span></a>
+          <a href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="external noopener">MyZmanim — local Jewish times <span aria-hidden="true">&rarr;</span></a>
+          <a href="/keeping-kosher.html">Keeping Kosher, Food &amp; Symbols <span aria-hidden="true">&rarr;</span></a>
+          <a href="/shabbos-appliances.html">Shabbos Appliances &amp; Kosher Kitchen <span aria-hidden="true">&rarr;</span></a>
+          <a href="/tallis-tefillin.html">Tallis &amp; Tefillin <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="jewishness-group">
+          <h3>Give, Connect &amp; Shop</h3>
+          <a href="/tzedakah.html">Tzedakah &amp; Maaser <span aria-hidden="true">&rarr;</span></a>
+          <a href="/shul-directory.html">Donate or Add Your Favorite Shul <span aria-hidden="true">&rarr;</span></a>
+          <a href="/gifts.html">Find Something Special — Gift Catalog <span aria-hidden="true">&rarr;</span></a>
+          <a href="/shop.html">All Shopping Categories <span aria-hidden="true">&rarr;</span></a>
+          <a href="/bulk.html">Jewish Schools &amp; Organizations <span aria-hidden="true">&rarr;</span></a>
+          <a href="/contact.html">Looking for Something? Tell Us <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
     <h2 class="quick-title">Categories to Choose From</h2>
     <nav class="quick picture-categories" aria-label="Categories to Choose From">""" + shopping_picture_links + """</nav>
     <p class="category-picture-note">Category images are illustrative. See products for actual items and availability.</p>
@@ -669,7 +718,7 @@ home = """
 
 <section class="gift-discovery" aria-label="Explore gifts from our partners">
   <div class="wrap">
-    <h2>Discover Your Jewishness</h2>
+    <h2>Explore Jewish Gifts</h2>
     <p class="gift-shopping-note">Explore Jewish gifts from many retailers. Buy directly from the seller; Bitachon Judaica may earn a commission through eligible affiliate links.</p>
     <p class="gift-shopping-note"><strong>Shmiras Einayim:</strong> Outside shopping sites may display images or videos of women or other content that does not meet your personal Torah standards. You can choose to stay here before visiting any outside website.</p>
     <nav class="gift-buttons" aria-label="Shop gift collections through ModernTribe">
