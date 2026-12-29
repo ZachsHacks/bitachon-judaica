@@ -1,0 +1,27 @@
+/* High-contrast, easy-to-find learning shortcuts and tap-to-reveal study cards. */
+.listen-spotlight{border:1px solid #d7c498;border-radius:10px;background:#fffdf7;padding:15px 12px;margin:0 0 19px}
+.listen-spotlight h3{margin:0 0 12px;color:#203f69;font:600 clamp(21px,2.7vw,28px)/1.25 "Playfair Display",Georgia,serif}
+.listen-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.listen-shortcuts a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px 12px;min-width:0;border:1px solid #b8923d;border-radius:9px;background:#203f69;color:white;text-decoration:none;text-align:center;font:400 16px/1.35 Jost,Arial,sans-serif;box-shadow:0 3px 8px #203f691a}
+.listen-shortcuts a strong{font:600 21px/1.15 Jost,Arial,sans-serif;color:white}
+.listen-shortcuts a:hover,.listen-shortcuts a:focus-visible{background:#2d5480;outline:3px solid #b8923d;outline-offset:2px}
+.listen-mark{background:#f8e8b8;color:#203f69;font:600 24px/1.3 Georgia,serif;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.listen-shortcuts .listen-action{margin-top:auto;color:#ffe6a0;font-weight:600}
+.flash-deck{margin:24px auto 36px}
+.flash-intro{margin:0 auto 14px;font:400 17px/1.5 Jost,Arial,sans-serif;color:#45536a;text-align:center;max-width:850px}
+.study-flash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 auto;max-width:1050px;text-align:left}
+.study-flash-card{border:1px solid #b8923d;border-radius:10px;background:#fffdf7;overflow:hidden;box-shadow:0 3px 10px #203f6913}
+.study-flash-card summary{list-style:none;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:104px;padding:16px;cursor:pointer;background:#203f69;color:white;text-align:center}
+.study-flash-card summary::-webkit-details-marker{display:none}
+.study-flash-card summary:hover{background:#2d5480}
+.study-flash-card summary:focus-visible{outline:3px solid #b8923d;outline-offset:-4px}
+.flash-question{font:600 21px/1.3 Jost,Arial,sans-serif;overflow-wrap:anywhere}
+.flash-question[lang=he]{font:600 29px/1.3 Arial,sans-serif}
+.flash-reveal{font:500 15px/1.3 Jost,Arial,sans-serif;color:#ffe6a0}
+.study-flash-card[open] .flash-reveal{font-size:0}
+.study-flash-card[open] .flash-reveal:after{content:"Tap to hide answer −";font-size:15px}
+.flash-answer{padding:16px;text-align:center;color:#203f69;font:400 18px/1.45 Jost,Arial,sans-serif}
+.flash-answer strong{color:#685016;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.flash-answer p{margin:6px 0 0}
+@media(max-width:860px){.listen-shortcuts,.study-flash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.listen-shortcuts a strong{font-size:19px}.study-flash-grid{grid-template-columns:1fr}.study-flash-card summary{min-height:90px}}
