@@ -15,7 +15,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=quick-14">
+<link rel="stylesheet" href="/assets/site.css?v=quick-15">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261229-definition-above-logo">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
@@ -36,7 +36,6 @@ window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https:
     <div class="header-links"><nav aria-label="Main navigation"><ul>
       <li><a href="/about.html">About</a></li>
       <li><a href="/shop.html">Shop</a></li>
-      <li><a href="/books.html">Seforim &amp; Jewish Books</a></li>
       <li class="menu-cart"><a class="icons cart-link" href="/cart.html">Cart (<span data-cart-count>0</span>)</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul></nav></div>
@@ -125,7 +124,7 @@ SURI_AMAZON_RECOMMENDATION = """
 
 # Shopping shortcuts use the existing catalog without changing product records.
 shopping_groups = [
-    ("books", "Seforim &amp; Books"),
+    ("books", "Seforim &amp; Jewish Books"),
     ("shabbos", "Shabbos &amp; Yom Tov"),
     ("mezuzahs", "Mezuzahs"),
     ("jewelry", "Jewelry"),
