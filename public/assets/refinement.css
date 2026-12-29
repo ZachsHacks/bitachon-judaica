@@ -4,8 +4,8 @@ body{background:#faf9f6;font-weight:400;font-size:22px}
 header{background:#faf9f6;border-bottom:0}
 .topbar{display:flex;flex-direction:column;gap:0;padding-top:30px;padding-bottom:0}
 .topbar .brand{flex-direction:column;gap:14px;width:100%;text-align:center}
-.topbar .logo-img{width:92px;height:92px;margin:0}
-.brand .brand-text{font-size:44px;line-height:1.25;letter-spacing:.045em}
+.topbar .logo-img{width:104px;height:104px;margin:0}
+.brand .brand-text{font-size:50px;font-weight:700;line-height:1.25;letter-spacing:.045em}
 .brand-destination{white-space:normal;font-size:37px;line-height:1.35;letter-spacing:0;margin-top:12px;color:#8b703f}
 .topbar .brand-meaning{display:block!important;font-size:16px!important;margin-top:12px!important;color:#747b77!important}
 .topbar .header-links{width:100%;display:flex;justify-content:center;gap:30px;margin-top:24px;padding:13px 0;border-top:1px solid #dedfd9}
@@ -47,10 +47,10 @@ header{background:#faf9f6;border-bottom:0}
 footer{background:#f0ede6;color:#5e6872;border-top:1px solid #dedfd9;padding-top:25px}
 footer .flogo{color:var(--navy)}footer nav ul{color:#5e6872}.fbtm{color:#68727e;font-size:16px;letter-spacing:.08em}
 .shopping-signoff{padding-bottom:23px;margin-bottom:24px;border-bottom:1px solid #d9d5cc}.shopping-signoff p{font-size:33px;color:var(--navy)}.shopping-signoff a{font-size:20px;color:var(--navy)}
-@media(max-width:1000px){.cats,.category-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.wrap,.topbar{padding-left:30px;padding-right:30px}.brand-destination{font-size:33px}.brand .brand-text{font-size:39px}}
+@media(max-width:1000px){.cats,.category-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.wrap,.topbar{padding-left:30px;padding-right:30px}.brand-destination{font-size:33px}.brand .brand-text{font-size:45px}}
 @media(max-width:720px){
- .wrap,.topbar{padding-left:20px;padding-right:20px}.topbar{padding-top:24px}.topbar .logo-img{width:76px;height:76px}.topbar .brand{gap:12px}
- .brand .brand-text{font-size:33px;letter-spacing:.025em}.brand-destination{font-size:28px;line-height:1.4;max-width:340px;margin:12px auto 0}.topbar .brand-meaning{font-size:15px!important}
+ .wrap,.topbar{padding-left:20px;padding-right:20px}.topbar{padding-top:24px}.topbar .logo-img{width:84px;height:84px}.topbar .brand{gap:12px}
+ .brand .brand-text{font-size:36px;letter-spacing:.025em}.brand-destination{font-size:28px;line-height:1.4;max-width:340px;margin:12px auto 0}.topbar .brand-meaning{font-size:15px!important}
  .topbar .header-links{gap:18px;margin-top:20px}.topbar .header-links nav ul{gap:22px}.topbar .header-links nav a,.topbar .header-links .cart-link{font-size:17px}.topbar .header-links .cart-link{padding:6px 10px}
  .store-welcome{padding:20px 0 12px}.store-welcome p{font-size:17px}.home-hero{padding-bottom:20px}.searchbox input{height:64px;font-size:27px}.searchbox input::placeholder{font-size:27px}.searchnote{font-size:16px}
  .gift-discovery{padding:34px 0}.gift-discovery h2{font-size:33px}.gift-discovery p{font-size:18px}.gift-buttons{gap:10px;margin-top:22px}.gift-buttons a{min-height:76px;font-size:23px;padding:20px}.gift-discovery .gift-shopping-note{font-size:16px}
