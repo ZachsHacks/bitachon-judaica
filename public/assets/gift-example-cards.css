@@ -1,0 +1,8 @@
+
+/* Illustrative, clearly marked first-page gift ideas. No retailer photography is implied. */
+.gift-example-disclaimer{font:400 15px/1.5 Jost,Arial,sans-serif;color:#536175;margin:8px auto 15px;text-align:center;max-width:800px}
+.gift-catalog .gift-example-card{border:1px solid #d6c8a6;border-radius:10px;overflow:hidden;box-shadow:0 2px 7px #233f6910}
+.gift-catalog .gift-example-card a.gift-example-link{display:block;margin:0;padding:0;border:0;border-radius:7px;overflow:hidden;text-decoration:none;min-height:0;background:#faf7ef;color:#53482f}
+.gift-catalog .gift-example-card a.gift-example-link:hover,.gift-catalog .gift-example-card a.gift-example-link:focus-visible{background:#faf7ef;color:#203F69;outline:2px solid #B8923D;outline-offset:2px}
+.gift-example-image{display:block;width:100%;aspect-ratio:1;background-image:url(/assets/gift-examples.webp);background-size:400% 400%;background-repeat:no-repeat;background-color:#f5f1e6}
+.gift-example-caption{display:block;padding:5px 7px;color:#62553f;text-align:center;font:500 12px/1.35 Jost,Arial,sans-serif}

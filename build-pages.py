@@ -65,6 +65,8 @@ FOOT = """</main>
 
 def page(filename, title, body, full_title=None):
     html = HEAD.format(title=title) + body + FOOT
+    if filename in ("index.html", "gifts.html"):
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=3">\n</head>', 1)
     if filename == "index.html":
@@ -495,9 +497,22 @@ def gift_page_nav(current):
         numbers.append(link(n,str(n)))
         last=n
     return '<nav class="gift-pagination" aria-label="Gift catalog pages">'+previous+''.join(numbers)+following+'</nav>'
+# Original illustrative gift-type pictures, not photographs of specific retailer inventory.
+def gift_example_cards(items):
+    cards = []
+    for index, (title, desc, url, seller, aff) in enumerate(items):
+        rel = "sponsored nofollow external noopener" if aff else "external noopener"
+        x = (index % 4) * 100 / 3
+        y = (index // 4) * 100 / 3
+        cards.append(f'<article class="holiday-item gift-example-card"><a class="gift-example-link" href="{url}" target="_blank" rel="{rel}" aria-label="View exact retailer item: {html.escape(html.unescape(title),quote=True)}"><span class="gift-example-image" style="background-position:{x:.4f}% {y:.4f}%" aria-hidden="true"></span><span class="gift-example-caption">Gift-type illustration · not actual product photo</span></a><h2>{title}</h2><p>{desc}</p><a href="{url}" target="_blank" rel="{rel}">View actual product &amp; price &rarr;</a><small>{seller} · {"Affiliate link" if aff else "Direct retailer link (no commission)"}</small></article>')
+    return '<div class="holiday-grid">' + "".join(cards) + '</div>'
+
 def gift_catalog_slice(n):
     begin=(n-1)*GIFT_PAGE_SIZE
-    return '<p class="gift-catalog-count">Showing '+str(begin+1)+'–'+str(min(begin+GIFT_PAGE_SIZE,len(all_gift_items)))+' of '+str(len(all_gift_items))+' items</p>'+shop_dept_cards(all_gift_items[begin:begin+GIFT_PAGE_SIZE])+gift_page_nav(n)
+    items = all_gift_items[begin:begin+GIFT_PAGE_SIZE]
+    note = '<p class="gift-example-disclaimer">Illustrative gift-type pictures below are for inspiration; they are not the retailer’s actual product photos. Click to see the exact product, options and current price.</p>' if n == 1 else ""
+    cards = gift_example_cards(items) if n == 1 and items == home_featured_gifts[:GIFT_PAGE_SIZE] else shop_dept_cards(items)
+    return '<p class="gift-catalog-count">Showing '+str(begin+1)+'–'+str(min(begin+GIFT_PAGE_SIZE,len(all_gift_items)))+' of '+str(len(all_gift_items))+' items</p>'+note+cards+gift_page_nav(n)
 gift_catalog_disclosure = '<p class="holiday-disclosure">Browse individual items from a growing selection of retailers. Each link opens the exact item page in a new tab for purchase, current pricing and availability. Bitachon Judaica may earn a commission through affiliate links; other retailer links are provided for convenience.</p>'
 for n in range(1,gift_pages+1):
     page(gift_path(n)[1:],f"Jewish Gifts – Page {n}",hero("Discover Jewish Gifts","Jewish Gift Catalog","Gifts for every occasion, interest and budget.")+'<section class="wrap holiday-shop gift-catalog">'+gift_catalog_disclosure+gift_catalog_slice(n)+'<p><a class="collection-link" href="/">Return to Bitachon Judaica home</a></p></section>')
