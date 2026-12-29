@@ -48,8 +48,8 @@ def category_sidebar(filename):
     def nav_link(label, url):
         current = ' aria-current="page"' if actual == url else ''
         return f'<a href="{url}"{current}>{label}</a>'
-    groups = ''.join(f'<section class="section-nav-group"><h3>{label}</h3><div class="section-nav-links">' + ''.join(nav_link(name,url) for name,url in items) + '</div></section>' for label,items in NAV_GROUPS)
-    return '<aside class="section-navigation" aria-label="Explore Bitachon Judaica"><details class="section-nav-details" id="section-nav-details" open><summary><span>Browse Categories</span><span class="section-nav-indicator" aria-hidden="true"></span></summary><nav aria-label="All shopping and Jewish life categories"><div class="section-nav-primary">' + nav_link("Home","/") + nav_link("Buy Gifts","/gifts.html") + nav_link("All Categories","/shop.html") + nav_link("Discover Your Jewishness","/#discover-jewishness") + '</div><div class="section-nav-groups">' + groups + '</div></nav></details></aside>'
+    groups = ''.join(f'<details class="section-nav-group" name="section-nav-group"><summary><span>{label}</span><span class="section-group-indicator" aria-hidden="true"></span></summary><div class="section-nav-links">' + ''.join(nav_link(name,url) for name,url in items) + '</div></details>' for label,items in NAV_GROUPS)
+    return '<aside class="section-navigation" aria-label="Explore Bitachon Judaica"><details class="section-nav-details" id="section-nav-details" open><summary><span>Browse Categories</span><span class="section-nav-indicator" aria-hidden="true"></span></summary><nav aria-label="All shopping and Jewish life categories"><div class="section-nav-primary">' + nav_link("Buy Gifts","/gifts.html") + nav_link("All Categories","/shop.html") + nav_link("Discover Your Jewishness","/#discover-jewishness") + '</div><form class="section-nav-search" action="/gifts.html" method="get" role="search" aria-label="Search gift catalog"><label for="quick-gift-search">Find a gift</label><div><input id="quick-gift-search" type="search" name="q" placeholder="e.g. Kiddush cup" required maxlength="100"><button type="submit">Find</button></div></form><p class="section-nav-hint">Choose a section to see more.</p><div class="section-nav-groups">' + groups + '</div></nav></details></aside>'
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -65,8 +65,8 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261229-expanded-gift-catalog">
-<link rel="stylesheet" href="/assets/category-navigation.css?v=1">
-<script src="/assets/category-navigation.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/category-navigation.css?v=2">
+<script src="/assets/category-navigation.js?v=2" defer></script>
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -894,6 +894,9 @@ if os.path.isfile(feed_path):
 all_gift_items = list(dict((item[2],item) for item in reversed(home_featured_gifts + catalog_extra)).values())[::-1]
 # Preserve the curated homepage ordering and add remaining individual products, without duplicates.
 all_gift_items = list(dict((item[2],item) for item in home_featured_gifts).values()) + [item for item in all_gift_items if item[2] not in {i[2] for i in home_featured_gifts}]
+with open(os.path.join(OUT, "assets", "gift-search-index.json"), "w", encoding="utf-8") as f:
+    json.dump([{"title":html.unescape(title),"description":html.unescape(desc),"url":url,"seller":html.unescape(seller),"affiliate":aff} for title,desc,url,seller,aff in all_gift_items],f,ensure_ascii=False,separators=(",",":"))
+gift_search_box = '<form class="gift-search-form" action="/gifts.html" method="get" role="search" aria-label="Search all gifts"><label for="gift-search-box">Find exactly what you’re looking for</label><div><input id="gift-search-box" name="q" type="search" required maxlength="100" placeholder="Try mezuzah, jewelry, challah, gifts…"><button type="submit">Search Gifts</button></div></form><div id="gift-search-results" hidden><p id="gift-search-status" aria-live="polite"></p><div class="holiday-grid" id="gift-search-grid"></div><button class="holiday-all" id="gift-search-more" type="button" hidden>Show more results</button><p><a class="collection-link" href="/gifts.html">Clear search and browse all gifts &rarr;</a></p></div><script src="/assets/gift-search.js?v=1" defer></script>'
 GIFT_PAGE_SIZE = 16
 def gift_path(n):
     return "/gifts.html" if n==1 else f"/gifts-{n}.html"
@@ -930,7 +933,7 @@ def gift_catalog_slice(n):
     return '<p class="gift-catalog-count">Showing '+str(begin+1)+'–'+str(min(begin+GIFT_PAGE_SIZE,len(all_gift_items)))+' of '+str(len(all_gift_items))+' items</p>'+note+cards+gift_page_nav(n)
 gift_catalog_disclosure = '<p class="holiday-disclosure">Browse individual items from a growing selection of retailers. Each link opens the exact item page in a new tab for purchase, current pricing and availability. Bitachon Judaica may earn a commission through affiliate links; other retailer links are provided for convenience.</p>'
 for n in range(1,gift_pages+1):
-    page(gift_path(n)[1:],f"Jewish Gifts – Page {n}",hero("Discover Jewish Gifts","Jewish Gift Catalog","Gifts for every occasion, interest and budget.")+'<section class="wrap holiday-shop gift-catalog">'+gift_catalog_disclosure+gift_catalog_slice(n)+'<p><a class="collection-link" href="/">Return to Bitachon Judaica home</a></p></section>')
+    page(gift_path(n)[1:],f"Jewish Gifts – Page {n}",hero("Discover Jewish Gifts","Jewish Gift Catalog","Gifts for every occasion, interest and budget.")+'<section class="wrap holiday-shop gift-catalog">'+gift_search_box+gift_catalog_disclosure+'<div id="gift-catalog-default">'+gift_catalog_slice(n)+'</div><p><a class="collection-link" href="/">Return to Bitachon Judaica home</a></p></section>')
 home_gift_catalog = '<section class="gift-catalog home-gift-catalog" aria-label="Individual gifts and catalog pages"><h3>Find Something Special</h3>'+gift_catalog_disclosure+gift_catalog_slice(1)+'</section>'
 
 
