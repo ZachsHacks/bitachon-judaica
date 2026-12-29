@@ -68,7 +68,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=7">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=8">\n</head>', 1)
     if filename in ("index.html", "jewish-listening.html", "jewish-flash-cards.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/jewish-learning-tools.css?v=1">\n</head>', 1)
     if filename == "index.html":
@@ -229,7 +229,7 @@ education_torah = [
     direct_card("Chumash with Rashi", "Compare Torah text and commentary editions for different levels of study.", "https://korenpub.com/collections/humash-rashi", "Koren Publishers"),
     direct_card("The Steinsaltz Chumash", "Hebrew and English Torah text and explanatory commentary.", "https://korenpub.com/collections/hebrew-english-humash/products/the-steinsaltz-humash-2nd-editionhardcoverlarge", "Koren Publishers"),
 ]
-page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+'<nav class="gift-buttons" aria-label="Learning tools"><a href="/jewish-listening.html#spoken-hebrew">Listen &amp; Learn Conversational Hebrew &rarr;</a><a href="/jewish-flash-cards.html">Jewish Flash Cards &rarr;</a></nav>'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">For Jewish schools and groups &rarr;</a></p>'+dept_end+'</section>')
+page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+'<nav class="gift-buttons" aria-label="Learning tools"><a href="/jewish-listening.html#spoken-hebrew">Listen &amp; Learn Conversational Hebrew &rarr;</a><a href="/jewish-flash-cards.html">Free Jewish Flash Cards &rarr;</a><a href="/shop-flash-cards.html">Buy Jewish Flash Cards &rarr;</a></nav>'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">For Jewish schools and groups &rarr;</a></p>'+dept_end+'</section>')
 
 
 # A community service, deliberately separate from the affiliate shopping program.
@@ -323,11 +323,35 @@ def flash_card(question, answer):
     return f'<details class="study-flash-card"><summary><span class="flash-question"{attrs}>{html.escape(question)}</span><span class="flash-reveal">Tap to reveal answer <span aria-hidden="true">+</span></span></summary><div class="flash-answer"><strong>Answer</strong><p>{html.escape(answer)}</p></div></details>'
 
 flash_nav = '<nav class="gift-buttons" aria-label="Jewish flash card topics">' + ''.join(f'<a href="#{anchor}">{title.split(" — ")[0]}</a>' for anchor,title,_,_ in flash_sets) + '</nav>'
-flash_body = '<section class="wrap charity-directory"><p class="charity-intro">Choose a topic. Think of the answer, then tap the card to reveal it. Tap again to hide it. Practice for a few minutes every weekday.</p>' + flash_nav + '<p><a class="collection-link" href="/jewish-listening.html">Listen &amp; Learn Hebrew &amp; Prayers &rarr;</a></p>'
+flash_body = '<section class="wrap charity-directory"><p class="charity-intro">Choose a topic. Think of the answer, then tap the card to reveal it. Tap again to hide it. Practice for a few minutes every weekday.</p><nav class="gift-buttons" aria-label="Buy physical flash cards"><a href="/shop-flash-cards.html">Shop Jewish Flash Cards &amp; Learning Sets &rarr;</a></nav>' + flash_nav + '<p><a class="collection-link" href="/jewish-listening.html">Listen &amp; Learn Hebrew &amp; Prayers &rarr;</a></p>'
 for anchor, title, intro, cards in flash_sets:
     flash_body += f'<section class="flash-deck"><h2 id="{anchor}" class="observance-title">{title}</h2><p class="flash-intro">{intro}</p><div class="study-flash-grid">' + ''.join(flash_card(q,a) for q,a in cards) + '</div></section>'
 flash_body += '<p class="charity-disclaimer">Use these introductory cards for study; ask a Rav about halachic questions, your nusach and individual situations. Children can practice with an adult. For complete lessons, follow the linked learning resources. Do not use electronic flash cards on Shabbos or Yom Tov.</p><p><a class="collection-link" href="/begin-keeping-kosher.html">Begin keeping kosher &rarr;</a> &nbsp; <a class="collection-link" href="/begin-keeping-shabbos.html">Begin keeping Shabbos &rarr;</a></p><p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
 page("jewish-flash-cards.html", "Jewish Flash Cards", hero("Tap, learn and remember", "Jewish Flash Cards", "Hebrew letters, spoken Hebrew, brachos, Jewish life, Shabbos, kosher and holidays.") + flash_body)
+# Buy physical flash cards directly from verified educational retailers.
+flash_letters = [
+    direct_card("Aleph Bet Flash Cards", "43 cards with Hebrew letters and pronunciation guidance.", "https://www.tjssc.com/aleph-bet-flash-cards/", "Benny's Educational Toys"),
+    direct_card("Jumbo Aleph Bet Flash Cards", "Large-format 32-card deck for group or classroom practice.", "https://www.tjssc.com/jumbo-aleph-bet-flash-cards/", "Benny's Educational Toys"),
+    direct_card("Laminated Hebrew Script &amp; Type Flash Cards", "Large reusable cards for printed and handwritten Hebrew forms.", "https://www.tjssc.com/laminated-hebrew-aleph-bet-script-type-flash-cards/", "Benny's Educational Toys"),
+    direct_card("Heavy-Duty Hebrew Flash Cards", "Durable plastic cards for repeated letter practice.", "https://www.tjssc.com/heavy-duty-hebrew-aleph-bet-plastic-flash-cards/", "Benny's Educational Toys"),
+    direct_card("Aleph Bet Flash Cards with Vowel Wheel", "Practice combining Hebrew letters with different vowel sounds.", "https://www.tjssc.com/large-aleph-bet-flash-cards-letters-with-vowel-wheel/", "Benny's Educational Toys"),
+    direct_card("Electronic Alef Beis Flash Cards", "Mitzvah Family electronic learning toy; check language and battery details before buying.", "https://judaicasquare.com/products/electronic-alef-beis-flash-cards", "Judaica Square"),
+    direct_card("Marion Green Hebrew Flash Cards", "Mnemonic-based reading practice; tutor and classroom formats available.", "https://www.cantoreducator.com/forsale/hiaf/", "Cantor Educator"),
+]
+flash_jewish = [
+    direct_card("Brachot Picture Learning Cards", "Six large food-blessing illustrations for home or classroom teaching.", "https://www.tjssc.com/blessings-brachot-picture-set/", "Benny's Educational Toys"),
+    direct_card("Mitzvah Colors Card Game", "A card-based activity for learning Jewish holiday symbols and colors.", "https://judaicasquare.com/products/mitzvah-colors-card-game", "Judaica Square"),
+    direct_card("Ober Chuchim — Tannaim and Amoraim", "Study the sages with a Jewish learning card deck.", "https://www.toys2discover.com/collections/jewish-games/products/ober-chuchim-tannaim-and-amoraim", "Toys 2 Discover"),
+    direct_card("Ober Chuchim — Books of Tanach", "Learn about the books of Tanach through cards.", "https://www.toys2discover.com/collections/jewish-games/products/ober-chuchim-books-of-tnach", "Toys 2 Discover"),
+    direct_card("Ober Chuchim — Talmud Bavli", "A Gemara-themed flash-card set.", "https://www.toys2discover.com/collections/jewish-games/products/ober-chuchim-shas", "Toys 2 Discover"),
+    direct_card("Ober Chuchim — Beis Hamikdosh", "A Jewish learning deck on the Beis Hamikdosh.", "https://www.toys2discover.com/collections/jewish-games/products/copy-of-ober-chuchim-beis-hamikdosh", "Toys 2 Discover"),
+]
+flash_printables = [
+    direct_card("Essential Hebrew Vocabulary Flash Cards", "Printable vocabulary decks covering everyday words; purchase, download and print at home within the seller's license.", "https://hamotzipress.com/products/essential-hebrew-vocabulary-flashcards", "Hamotzi Press"),
+    direct_card("Hebrew Word Flashcards", "Downloadable word-reading sets to print at home or for class according to the publisher's license.", "https://torahaura.com/products/hebrew-word-flashcards", "Torah Aura Productions"),
+]
+page("shop-flash-cards.html", "Buy Jewish Flash Cards", hero("Learning at home and in the classroom", "Buy Jewish Flash Cards", "Hebrew letters, vocabulary, brachos and Torah learning sets for all ages.") + '<section class="wrap holiday-shop"><nav class="gift-buttons" aria-label="Free practice"><a href="/jewish-flash-cards.html">Try our free interactive Jewish Flash Cards &rarr;</a><a href="/jewish-listening.html">Listen &amp; Learn Hebrew &amp; Prayers &rarr;</a></nav>'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew Reading — Physical Cards",flash_letters)+dept_section("Jewish Learning, Brachos &amp; Torah — Physical Cards and Games",flash_jewish)+dept_section("Printable Hebrew Vocabulary — Digital Downloads",flash_printables)+'<p class="holiday-disclosure">Check the retailer for the actual product photos, current stock, language, age guidance and shipping. The digital downloads are marked separately; physical sets are purchased and fulfilled by the listed seller.</p>'+dept_end+'</section>')
+
 
 tefillah_links = [
     ("Daily tefillah", "Online Siddur — choose your nusach", "Choose your tradition, including Ashkenaz, Sefard, Edot HaMizrach and Chabad.", "https://www.sefaria.org/texts/Liturgy"),
@@ -572,6 +596,7 @@ shopping_groups = [
     ("baby", "Baby &amp; Pregnancy"),
     ("children", "Children's Gifts"),
     ("learning", "Jewish Learning &amp; Education"),
+    ("flash-cards", "Buy Jewish Flash Cards"),
     ("music", "Jewish Music"),
     ("personalized", "Personalized Gifts"),
     ("simchas", "Weddings &amp; Simchas"),
@@ -586,12 +611,15 @@ shopping_groups = [
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
-    sheet = index // 9 + 1
-    tile = index % 9
+    original_index = index - int(index > 12)
+    sheet = original_index // 9 + 1
+    tile = original_index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
-    if key in ("tefillah-torah", "keeping-kosher", "shul-directory", "shabbos-appliances"):
+    if key == "flash-cards":
+        picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-flash-cards.svg);background-size:cover;background-position:center"></span>'
+    elif key in ("tefillah-torah", "keeping-kosher", "shul-directory", "shabbos-appliances"):
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-{key}.webp);background-size:cover;background-position:center"></span>'
     else:
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheet-{sheet}.webp);background-position:{x}% {y}%"></span>'
@@ -879,6 +907,7 @@ home = """
           <a href="/tefillah-torah.html#jewish-thought">Jewish Thought, Hashkafa &amp; Mussar <span aria-hidden="true">&rarr;</span></a>
           <a href="/tefillah-torah.html#jewish-shiurim">Jewish Shiurim &amp; Torah Classes <span aria-hidden="true">&rarr;</span></a>
           <a href="/jewish-learning.html">Children's &amp; Jewish Education <span aria-hidden="true">&rarr;</span></a>
+          <a href="/shop-flash-cards.html">Buy Jewish Flash Cards <span aria-hidden="true">&rarr;</span></a>
           <a href="/books.html">Seforim &amp; Jewish Books <span aria-hidden="true">&rarr;</span></a>
           <a href="/jewish-music.html">Jewish Music <span aria-hidden="true">&rarr;</span></a>
         </div>
