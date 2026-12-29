@@ -20,6 +20,13 @@
   if (!link || key === 'books') return location.replace('/shop.html');
   document.getElementById('browse-title').textContent = link.textContent;
   document.title = link.textContent + ' | Bitachon Judaica';
+  if (key === 'jewelry') {
+    const nav = document.createElement('nav');
+    nav.className = 'gift-buttons';
+    nav.setAttribute('aria-label', 'Hebrew name and meaningful word necklaces');
+    nav.innerHTML = '<a href="/hebrew-jewelry.html">Hebrew Name Necklaces, Bitachon &amp; Meaningful Words &rarr;</a>';
+    document.getElementById('products').before(nav);
+  }
   const partnerCollections = {
     mezuzahs: [['Mezuzah Cases', 'mezuzah-cases']],
     jewelry: [['Jewish Jewelry', 'jewish_jewelry']],
