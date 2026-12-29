@@ -580,10 +580,10 @@ appliance_retail = [
     direct_card("Shop Major Appliances", "Explore kitchen appliances through the Illinois-based retailer; confirm model-specific Sabbath Mode before choosing.", "https://www.abt.com/", "Abt"),
 ]
 shabbos_kitchen_products = [
-    ("Shabbos Safe Warming Tray", "Manufacturer’s warming tray designed for permitted warming; check its instructions and ask your Rav about use.", "https://kosher-innovations.com/product/warming-tray/?wpam_id=8", "Kosher Innovations", True),
+    ("Shabbos Safe Warming Tray", "Manufacturer’s warming tray designed for permitted warming; check its instructions and ask your Rav about use.", "https://kosher-innovations.com/product/warming-tray/", "Kosher Innovations", False),
     ("Kosher Fridg-eez", "A refrigerator light-switch accessory; confirm compatibility with your appliance and prepare before Shabbos.", "https://kosher-innovations.com/product/fridg-eez/?wpam_id=8", "Kosher Innovations", True),
     ("Bug Checker MAX PRO", "An inspection light board for checking produce according to kashrus guidance.", "https://kosher-innovations.com/product/bug/?wpam_id=8", "Kosher Innovations", True),
-    ("Shabbos Bottle Opener", "Designed for compatible North American plastic bottles; see the manufacturer’s instructions and your Rav’s guidance.", "https://kosher-innovations.com/product/bottle/?wpam_id=8", "Kosher Innovations", True),
+    ("Shabbos Bottle Opener", "Designed for compatible North American plastic bottles; see the manufacturer’s instructions and your Rav’s guidance.", "https://kosher-innovations.com/product/bottle/", "Kosher Innovations", False),
 ]
 color_cookware = [
     direct_card("7-Piece Kitchen Utensil Set", "Choose red for meat, blue for dairy or green for pareve. Includes common serving and cooking utensils.", "https://www.judaicaselections.com/products/kosher-kitchen-7-piece-utensil-set?variant=42784761348181", "Judaica Selections"),
