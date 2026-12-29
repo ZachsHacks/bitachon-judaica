@@ -68,7 +68,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=4">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=5">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -252,7 +252,11 @@ kosher_food = [
     ("Direct retailer — no commission", "Kosher Values", "Browse packaged pantry foods, snacks, sauces and specialty groceries for delivery.", "https://koshervalues.com/"),
     ("Direct retailer — no commission", "All Kosher", "Explore fresh and frozen kosher food delivery; check location, certification and shipping conditions.", "https://allkosher.com/how-it-works/"),
 ]
-kosher_content = '<section class="wrap charity-directory"><p class="charity-intro">Whether you are learning how to keep kosher or looking for everyday kosher foods, start with reliable kashrus guidance and check each product’s actual packaging.</p><h2 class="observance-title">Learning How to Keep Kosher</h2>' + resource_grid(kosher_education) + '<h2 class="observance-title">Recognizing Kosher Symbols (Hechsherim)</h2><p class="charity-disclaimer">The official guides below display actual agency logos and explain the accompanying letters. Visit those guides to see the marks rather than relying on copied or recreated symbols. Check the exact product label, current certification and your own Rav’s standards. The appearance of a symbol on a website alone is not proof of certification.</p>' + resource_grid(kosher_symbols, "View official guides and symbols") + '<h2 class="observance-title">Kosher Food &amp; Gift Delivery</h2><p class="charity-disclaimer">Order directly from these independent retailers. Bitachon Judaica does not currently receive commission or fulfill food orders for these listings. Verify the hechsher and any dairy, meat, Pesach or other special requirements for each product. Retailers control their shipping, refunds and availability.</p>' + resource_grid(kosher_food, "Visit retailer") + '<p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
+kosher_affiliate_food = [
+    mt_card("Marzipan Shabbat Shalom Placecards", "Edible Shabbos table gifts; the retailer lists cRc pareve certification. Contains almonds; check current labeling.", "products/marzipan-shabbat-shalom-placecards"),
+    mt_card("Jewish Slang Marzipan Fortune Cookies", "A playful kosher food gift; retailer lists cRc certification and says not kosher for Pesach. Contains almonds; verify product packaging.", "products/jewish-slang-marzipan-fortune-cookies"),
+]
+kosher_content = '<section class="wrap charity-directory"><p class="charity-intro">Whether you are learning how to keep kosher or looking for everyday kosher foods, start with reliable kashrus guidance and check each product’s actual packaging.</p><h2 class="observance-title">Learning How to Keep Kosher</h2>' + resource_grid(kosher_education) + '<h2 class="observance-title">Recognizing Kosher Symbols (Hechsherim)</h2><p class="charity-disclaimer">The official guides below display actual agency logos and explain the accompanying letters. Visit those guides to see the marks rather than relying on copied or recreated symbols. Check the exact product label, current certification and your own Rav’s standards. The appearance of a symbol on a website alone is not proof of certification.</p>' + resource_grid(kosher_symbols, "View official guides and symbols") + '<h2 class="observance-title">Kosher Food Gifts from Our Affiliate Retailer</h2>' + dept_disclosure + shop_dept_cards(kosher_affiliate_food) + '<h2 class="observance-title">Kosher Food &amp; Gift Delivery</h2><p class="charity-disclaimer">Order directly from these independent retailers. Bitachon Judaica does not currently receive commission or fulfill food orders for these listings. Verify the hechsher and any dairy, meat, Pesach or other special requirements for each product. Retailers control their shipping, refunds and availability.</p>' + resource_grid(kosher_food, "Visit retailer") + '<p><a class="collection-link" href="/shabbos-appliances.html">Shabbos Appliances &amp; Color-coded Kosher Kitchen &rarr;</a></p><p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
 page("keeping-kosher.html", "Keeping Kosher &amp; Kosher Food", hero("Kashrus in everyday life", "Keeping Kosher &amp; Kosher Food", "Learn the basics, recognize reliable certification marks and discover kosher food delivery.") + kosher_content)
 
 # A community-maintained directory. Only official organization links are published after verification.
@@ -317,6 +321,39 @@ document.getElementById("shul-suggest-form").addEventListener("submit",function(
 """
 page("shul-directory.html", "Donate to Your Favorite Shul", hero("Connect our communities", "Donate to Your Favorite Shul", "Add your shul to a worldwide Jewish community giving directory.") + shul_form)
 
+# Shabbos-friendly appliance research and separate, color-coded kitchen tools.
+appliance_guides = [
+    ("STAR-K certification", "Sabbath Mode Appliance Search", "Look up the exact appliance model number and certification before buying.", "https://www.star-k.org/appliance/"),
+    ("STAR-K guidance", "Ovens, refrigerators and warming drawers", "Learn about certified Sabbath Mode and model-specific limitations.", "https://www.star-k.org/sabbath"),
+    ("STAR-K guidance", "Sabbath Mode FAQs", "Understand the differences between Shabbos use and Yom Tov cooking; confirm your own Rav’s guidance.", "https://www.star-k.org/articles/articles/kosher-appliances/5290/sabbath-mode-faqs/"),
+    ("Kashrus education", "Setting up a kosher kitchen — OK Kosher", "Learn about separate cookware, utensils and dishes; color coding is a helpful organizational custom.", "https://www.ok.org/consumers/your-kosher-kitchen/your-kosher-kitchen/"),
+]
+appliance_retail = [
+    direct_card("Sabbath Mode Wall Ovens", "Compare single and double wall ovens; check the specific model against the STAR-K directory.", "https://www.ajmadison.com/buy/sabbath-mode-wall-ovens", "AJ Madison"),
+    direct_card("Sabbath Mode Ranges", "Browse gas and electric ranges; certification and model features vary.", "https://www.ajmadison.com/buy/sabbath-mode-ranges", "AJ Madison"),
+    direct_card("KitchenAid 30-inch Single Wall Oven", "Model KOES530SPS; retailer lists STAR-K certification. Independently check the current model listing.", "https://www.ajmadison.com/cgi-bin/ajmadison/KOES530SPS.html", "AJ Madison"),
+    direct_card("Bosch 30-inch Slide-in Electric Range", "Model HEF1050MU; retailer lists STAR-K certification. Confirm the model, installation and certification before purchase.", "https://www.ajmadison.com/cgi-bin/ajmadison/HEF1050MU.html", "AJ Madison"),
+    direct_card("Shop Major Appliances", "Explore kitchen appliances through the Illinois-based retailer; confirm model-specific Sabbath Mode before choosing.", "https://www.abt.com/", "Abt"),
+]
+shabbos_kitchen_products = [
+    ("Shabbos Safe Warming Tray", "Manufacturer’s warming tray designed for permitted warming; check its instructions and ask your Rav about use.", "https://kosher-innovations.com/product/warming-tray/?wpam_id=8", "Kosher Innovations", True),
+    ("Kosher Fridg-eez", "A refrigerator light-switch accessory; confirm compatibility with your appliance and prepare before Shabbos.", "https://kosher-innovations.com/product/fridg-eez/?wpam_id=8", "Kosher Innovations", True),
+    ("Bug Checker MAX PRO", "An inspection light board for checking produce according to kashrus guidance.", "https://kosher-innovations.com/product/bug/?wpam_id=8", "Kosher Innovations", True),
+    ("Shabbos Bottle Opener", "Designed for compatible North American plastic bottles; see the manufacturer’s instructions and your Rav’s guidance.", "https://kosher-innovations.com/product/bottle/?wpam_id=8", "Kosher Innovations", True),
+]
+color_cookware = [
+    direct_card("7-Piece Kitchen Utensil Set", "Choose red for meat, blue for dairy or green for pareve. Includes common serving and cooking utensils.", "https://www.judaicaselections.com/products/kosher-kitchen-7-piece-utensil-set?variant=42784761348181", "Judaica Selections"),
+    direct_card("Measuring Cups &amp; Spoons", "Choose separate color sets for meat, dairy and pareve baking or cooking.", "https://www.judaicaselections.com/products/kosher-kitchen-measuring-cup-spoon-set?variant=42784761151573", "Judaica Selections"),
+    direct_card("Oven Mitt Set", "Red, blue and green options to help keep kitchen equipment separate.", "https://www.judaicaselections.com/products/kosher-kitchen-oven-mitt-set?variant=42784761446485", "Judaica Selections"),
+    direct_card("Kosher Kitchen Labels", "Mark dedicated pots, pans and containers with red, blue and green labels suitable for the intended use.", "https://www.judaicaselections.com/products/kosher-kitchen-labels-24-pack?variant=42784762396757", "Judaica Selections"),
+    direct_card("Color-coded Aluminum Sheet Pan", "Select the red, blue or green option; see current availability and care instructions.", "https://www.thekoshercook.com/products/aluminum-sheet-pan-medium-13-x18", "The Kosher Cook"),
+    direct_card("Flexible Cutting Board", "Choose red, blue and green for separate preparation areas; see current availability.", "https://www.thekoshercook.com/products/flex-cutting-board-small", "The Kosher Cook"),
+    direct_card("Color-coded Peelers", "Choose your designated kitchen color, including red, blue and green.", "https://www.thekoshercook.com/products/peelers", "The Kosher Cook"),
+    direct_card("Kosher Kitchen Can Opener", "Select the handle color for each set of dedicated utensils.", "https://www.thekoshercook.com/products/can-opener", "The Kosher Cook"),
+]
+appliance_page = '<section class="wrap charity-directory"><p class="charity-intro">From a practical kitchen tool to a full new oven, find Shabbos-friendly appliance resources and cookware for an organized kosher home.</p><p class="charity-disclaimer"><strong>Important:</strong> A Sabbath Mode setting does not permit cooking on Shabbos. Model-specific certification, manufacturer directions and the halachic distinctions for Shabbos versus Yom Tov matter. Ask your Rav and check the current certifier listing before buying or using an appliance.</p><h2 class="observance-title">Sabbath Mode &amp; Kosher Kitchen Guidance</h2>' + resource_grid(appliance_guides) + '<h2 class="observance-title">Ovens, Ranges &amp; Major Appliances</h2>' + dept_disclosure + shop_dept_cards(appliance_retail) + '<h2 class="observance-title">Shabbos &amp; Kosher Kitchen Helpers</h2>' + shop_dept_cards(shabbos_kitchen_products) + '<h2 class="observance-title">Color-coded Cookware &amp; Kitchen Tools</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:750px;margin:20px auto"><div style="border:1px solid #ad322e;background:#fdf0ef;color:#8f2624;border-radius:8px;padding:14px 4px;font-size:18px;font-weight:600">RED<br>Fleishig<br><small>Meat</small></div><div style="border:1px solid #2B5C99;background:#eef4fb;color:#203F69;border-radius:8px;padding:14px 4px;font-size:18px;font-weight:600">BLUE<br>Milchig<br><small>Dairy</small></div><div style="border:1px solid #39794d;background:#eff7ee;color:#235732;border-radius:8px;padding:14px 4px;font-size:18px;font-weight:600">GREEN<br>Pareve<br><small>Neutral</small></div></div><p class="charity-intro">Use separate, clearly designated sets; color coding is an organizational aid, not a substitute for kosher preparation or kashering.</p>' + shop_dept_cards(color_cookware) + '<p><a class="collection-link" href="/keeping-kosher.html">More Keeping Kosher resources &rarr;</a> &nbsp;·&nbsp; <a class="collection-link" href="/">Return home</a></p></section>'
+page("shabbos-appliances.html", "Shabbos Appliances &amp; Kosher Kitchen", hero("A thoughtful Jewish kitchen", "Shabbos Appliances &amp; Kosher Kitchen", "Explore oven and appliance guides, warming tools, and red, blue and green kitchenware.") + appliance_page)
+
 def band(ey, h2, href, label):
     return f'<div class="band"><div class="wrap"><span class="ey">{ey}</span><h2>{h2}</h2><a href="{href}">{label}</a></div></div>'
 
@@ -354,16 +391,17 @@ shopping_groups = [
     ("tefillah-torah", "Tefillah &amp; Torah Learning"),
     ("keeping-kosher", "Keeping Kosher &amp; Kosher Food"),
     ("shul-directory", "Donate to Your Favorite Shul"),
+    ("shabbos-appliances", "Shabbos Appliances &amp; Kosher Kitchen"),
 ]
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
     sheet = index // 9 + 1
     tile = index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
-    if key in ("tefillah-torah", "keeping-kosher", "shul-directory"):
+    if key in ("tefillah-torah", "keeping-kosher", "shul-directory", "shabbos-appliances"):
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-{key}.webp);background-size:cover;background-position:center"></span>'
     else:
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheet-{sheet}.webp);background-position:{x}% {y}%"></span>'
@@ -631,7 +669,7 @@ home = """
 
 <section class="gift-discovery" aria-label="Explore gifts from our partners">
   <div class="wrap">
-    <h2>Discover Jewish Gifts</h2>
+    <h2>Discover Your Jewishness</h2>
     <p class="gift-shopping-note">Explore Jewish gifts from many retailers. Buy directly from the seller; Bitachon Judaica may earn a commission through eligible affiliate links.</p>
     <p class="gift-shopping-note"><strong>Shmiras Einayim:</strong> Outside shopping sites may display images or videos of women or other content that does not meet your personal Torah standards. You can choose to stay here before visiting any outside website.</p>
     <nav class="gift-buttons" aria-label="Shop gift collections through ModernTribe">
