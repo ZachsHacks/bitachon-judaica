@@ -17,6 +17,16 @@
     // First show products with the query in their name.
     matches=matches.map((item,index)=>({item,index,score:terms.filter(t=>normalize(item.title).includes(t)).length})).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.item);
     catalog.hidden=true;
+    if(/\b(maternity|nursing|pregnancy|baby|babies|cribs?|strollers?|newborn|infant|car seats?)\b/i.test(q)){
+      const note=document.createElement('p');
+      const dept=document.createElement('a');dept.href='/maternity-baby.html';dept.className='holiday-all';dept.textContent='Browse Maternity, Nursing & Baby →';
+      note.append(dept);results.insertBefore(note,grid);
+    }
+    if(/\b(mezuzahs?|mezuzot|handmade|artisan)\b/i.test(q)){
+      const note=document.createElement('p');
+      const dept=document.createElement('a');dept.href='/handmade.html';dept.className='holiday-all';dept.textContent='Browse Handmade Jewish Items & Mezuzahs →';
+      note.append(dept);results.insertBefore(note,grid);
+    }
     if(/\b(wigs?|sheitels?|sheitlach|sheital?s?)\b/i.test(q)){
       const note=document.createElement('p');
       const dept=document.createElement('a');dept.href='/sheitels.html';dept.className='holiday-all';dept.textContent='Browse Sheitels & Wigs →';

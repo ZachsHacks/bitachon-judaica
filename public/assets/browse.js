@@ -64,7 +64,7 @@
   function add(n, label) {
     const a = document.createElement('a');
     a.className = 'catchip';
-    a.href = link.getAttribute('href') + '&page=' + n;
+    a.href = '/browse.html?group=' + encodeURIComponent(key) + '&page=' + n;
     a.textContent = label;
     if (n === current) {
       a.classList.add('on');

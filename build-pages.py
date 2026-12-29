@@ -11,13 +11,13 @@ NAV_GROUPS = [
         ("Tallis &amp; Tefillin", "/tallis-tefillin.html"),
         ("Shabbos &amp; Yom Tov", "/shabbos.html"),
         ("Jewish Holidays &amp; Observances", "/holidays.html"),
-        ("Mezuzahs", "/browse.html?group=mezuzahs"),
+        ("Handmade Jewish Items &amp; Mezuzahs", "/handmade.html"),
         ("Jewelry", "/browse.html?group=jewelry"),
         ("Jewish Art", "/browse.html?group=art"),
         ("Home Décor", "/browse.html?group=home"),
         ("Clothing &amp; Accessories", "/browse.html?group=clothing"),
         ("Sheitels &amp; Wigs", "/sheitels.html"),
-        ("Baby &amp; Pregnancy", "/browse.html?group=baby"),
+        ("Maternity, Nursing &amp; Baby", "/maternity-baby.html"),
         ("Children's Gifts", "/browse.html?group=children"),
         ("Personalized Gifts", "/browse.html?group=personalized"),
         ("Weddings &amp; Simchas", "/browse.html?group=simchas"),
@@ -148,7 +148,7 @@ def grid(category):
             '<nav id="catnav" class="catnav"></nav>'
             '<div id="products" class="cats"></div>'
             '</div></section>'
-            '<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>'
+            '<script src="/assets/store.js?v=20261229-handmade"></script>'
             f'<script>BJStore.renderSearch("search");BJStore.render("products", {arg});'
             f'BJStore.renderCats("catnav", {arg})</script>')
 
@@ -681,13 +681,13 @@ shopping_groups = [
     ("tallis-tefillin", "Tallis &amp; Tefillin"),
     ("shabbos", "Shabbos &amp; Yom Tov"),
     ("holidays", "Jewish Holidays &amp; Observances"),
-    ("mezuzahs", "Mezuzahs"),
+    ("mezuzahs", "Handmade Jewish Items &amp; Mezuzahs"),
     ("jewelry", "Jewelry"),
     ("art", "Jewish Art"),
     ("home", "Home Décor"),
     ("clothing", "Clothing &amp; Accessories"),
     ("sheitels", "Sheitels &amp; Wigs"),
-    ("baby", "Baby &amp; Pregnancy"),
+    ("baby", "Maternity, Nursing &amp; Baby"),
     ("children", "Children's Gifts"),
     ("learning", "Jewish Learning &amp; Education"),
     ("flash-cards", "Buy Jewish Flash Cards"),
@@ -706,7 +706,7 @@ shopping_groups = [
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
+    href = {"baby": "/maternity-baby.html", "mezuzahs": "/handmade.html", "books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
     original_keys = [k for k, _ in shopping_groups if k not in ("sheitels", "flash-cards", "schools")]
     original_index = original_keys.index(key) if key in original_keys else 0
@@ -901,7 +901,7 @@ all_gift_items = list(dict((item[2],item) for item in reversed(home_featured_gif
 all_gift_items = list(dict((item[2],item) for item in home_featured_gifts).values()) + [item for item in all_gift_items if item[2] not in {i[2] for i in home_featured_gifts}]
 with open(os.path.join(OUT, "assets", "gift-search-index.json"), "w", encoding="utf-8") as f:
     json.dump([{"title":html.unescape(title),"description":html.unescape(desc),"url":url,"seller":html.unescape(seller),"affiliate":aff} for title,desc,url,seller,aff in all_gift_items],f,ensure_ascii=False,separators=(",",":"))
-gift_search_box = '<form class="gift-search-form" action="/gifts.html" method="get" role="search" aria-label="Search all gifts"><label for="gift-search-box">Find exactly what you’re looking for</label><div><input id="gift-search-box" name="q" type="search" required maxlength="100" placeholder="Try mezuzah, jewelry, challah, gifts…"><button type="submit">Search Gifts</button></div></form><div id="gift-search-results" hidden><p id="gift-search-status" aria-live="polite"></p><div class="holiday-grid" id="gift-search-grid"></div><button class="holiday-all" id="gift-search-more" type="button" hidden>Show more results</button><p><a class="collection-link" href="/gifts.html">Clear search and browse all gifts &rarr;</a></p></div><script src="/assets/gift-search.js?v=2" defer></script>'
+gift_search_box = '<form class="gift-search-form" action="/gifts.html" method="get" role="search" aria-label="Search all gifts"><label for="gift-search-box">Find exactly what you’re looking for</label><div><input id="gift-search-box" name="q" type="search" required maxlength="100" placeholder="Try mezuzah, jewelry, challah, gifts…"><button type="submit">Search Gifts</button></div></form><div id="gift-search-results" hidden><p id="gift-search-status" aria-live="polite"></p><div class="holiday-grid" id="gift-search-grid"></div><button class="holiday-all" id="gift-search-more" type="button" hidden>Show more results</button><p><a class="collection-link" href="/gifts.html">Clear search and browse all gifts &rarr;</a></p></div><script src="/assets/gift-search.js?v=3" defer></script>'
 GIFT_PAGE_SIZE = 16
 def gift_path(n):
     return "/gifts.html" if n==1 else f"/gifts-{n}.html"
@@ -1039,7 +1039,7 @@ home = """
     <h2 class="quick-title">Categories to Choose From</h2>
     <nav class="quick picture-categories" aria-label="Categories to Choose From">""" + shopping_picture_links + """</nav>
     <p class="category-picture-note">Category images are illustrative. See products for actual items and availability.</p>
-    <div id="search" class="searchwrap"></div>
+
   </div>
 </div>
 
@@ -1119,19 +1119,16 @@ home = """
 </section>
 <section class="catalog-section" id="collection">
   <div class="wrap">
-    <p class="collection-eyebrow">Discover gifts from Bitachon Judaica</p>
-    <div class="catalog-heading"><h2 class="sec-title collection-welcome" id="collection-heading">Enjoy shopping</h2><a class="collection-link" href="/shop.html">View our entire collection &rarr;</a></div>
-    <p class="collection-intro collection-help">Know what you want but can\'t find it? <a href="/contact.html">Tell us.</a></p>
-    <nav id="catnav" class="catnav"></nav>
+    <p class="collection-eyebrow">Original pieces and retailer collections</p>
+    <div class="catalog-heading"><h2 class="sec-title collection-welcome" id="collection-heading">Handmade Jewish Items</h2><a class="collection-link" href="/handmade.html">Explore handmade items &amp; mezuzahs &rarr;</a></div>
+    <p class="collection-intro">A small selection of original handmade pieces. Find many more mezuzahs and Judaica from retailers, with independent seller checkout and delivery.</p>
     <div id="products" class="cats"></div>
   </div>
 </section>
-<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>
+<script src="/assets/store.js?v=20261229-handmade"></script>
 <script>
 window.BJ_HOME = true;
-BJStore.renderSearch("search");
-BJStore.renderCats("catnav", null);
-BJStore.render("products", null, true);
+BJStore.renderHandmade("products", 8);
 </script>
 """
 page("index.html", "Home", home, full_title="Bitachon Judaica")
@@ -1146,8 +1143,8 @@ page("browse.html", "Browse gifts", f"""
   <div id="products" class="cats" aria-live="polite">Finding pieces...</div>
   <nav class="catnav" id="pages" aria-label="Result pages"></nav>
 </section>
-<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>
-<script src="/assets/browse.js?v=20261229-partner-collections"></script>
+<script src="/assets/store.js?v=20261229-handmade"></script>
+<script src="/assets/browse.js?v=20261229-handmade"></script>
 """)
 directory = f"""
 <div class="wrap browse">
@@ -1177,7 +1174,7 @@ category = ('<div class="page-hero"><span class="ey">Collection</span>'
             '<nav id="catnav" class="catnav"></nav>'
             '<div id="products" class="cats"></div>'
             '</div></section>'
-            '<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>'
+            '<script src="/assets/store.js?v=20261229-handmade"></script>'
             '<script>BJStore.renderSearch("search");'
             'BJStore.renderFromQuery("products","cat-title");'
             'BJStore.renderCats("catnav", new URLSearchParams(location.search).get("c"))</script>')
@@ -1242,6 +1239,64 @@ wig_extras = [
 ]
 wig_body = '<section class="wrap holiday-shop"><p class="charity-intro">Find a wig or sheitel suited to your individual needs and budget, from affordable synthetic styles to premium human-hair and custom options.</p><nav class="gift-buttons" aria-label="Wig and sheitel departments"><a href="#affordable-wigs">Affordable Wigs &amp; TikTok Shop</a><a href="#human-hair-wigs">Human Hair &amp; Outlet Finds</a><a href="#luxury-sheitels">Premium &amp; Luxury Sheitels</a><a href="#wig-care">Wig Care &amp; Accessories</a></nav><div class="charity-disclaimer"><strong>Before you buy:</strong> Ask your Rav about acceptable hair origin, covering and the standards followed in your community. A vendor description, material label or marketplace listing is not independent proof of kosher certification. Confirm cap size, coverage, actual material, returns, custom-order terms and delivery directly with the seller. <strong>Shmiras Einayim:</strong> Outside seller sites, including TikTok, may contain photos or videos of women. Choose to stay here if that does not meet your personal Torah standards.</div><p class="holiday-disclosure">These are direct retailer links, not yet commission-paying links. We are seeking paid affiliate or referral arrangements. Each retailer handles its own checkout, fitting, shipping and returns; no wigs are held or fulfilled by Bitachon Judaica.</p>' + music_learning_section("affordable-wigs","Affordable Wigs — TikTok Shop",wig_budget) + music_learning_section("human-hair-wigs","Human Hair &amp; Outlet Options",wig_human) + music_learning_section("luxury-sheitels","Premium &amp; Luxury Sheitels",wig_luxury) + music_learning_section("wig-care","Wig Care &amp; Accessories",wig_extras) + '<p><a class="collection-link" href="/contact.html">Looking for a particular wig or supplier? Tell us &rarr;</a></p>'+dept_end+'</section>'
 page("sheitels.html", "Sheitels &amp; Wigs", hero("Find the right fit and style", "Sheitels &amp; Wigs", "Affordable finds, human hair, custom and luxury sheitels, plus wig care.")+wig_body)
+
+# Maternity, nursing and baby goods; no direct inventory or fulfillment.
+maternity_clothing = [
+    direct_card("Hindy’s — Modest Maternity Dresses", "Compare everyday and occasion dresses, jumpers and comfortable pregnancy styles.", "https://www.maternityapparel.com/dresses", "Hindy’s Maternity"),
+    direct_card("Hindy’s — Everyday Maternity Clothing", "Maternity tops, skirts, separates and dresses.", "https://www.maternityapparel.com/Daywear/?fullSite=1", "Hindy’s Maternity"),
+    direct_card("Hindy’s — Modest Maternity Top", "A specific modest maternity top; check current size and color.", "https://www.maternityapparel.com/seamed-modest-maternity-top/", "Hindy’s Maternity"),
+    direct_card("Mamala — Maternity &amp; Nursing Dress", "A multipurpose pregnancy and nursing dress; check layering, sizing and shipping.", "https://mamalamaternity.com/product/maternity-nursing-dress/", "Mamala Maternity"),
+    direct_card("Avishag Arbel — Modest Maternity Collection", "Browse maternity and nursing-friendly clothing; check sleeve length and coverage.", "https://www.avishagarbel.com/conservative-2", "Avishag Arbel"),
+    direct_card("Kindred Bravely — Maternity Clothing", "Browse pregnancy tops, bottoms, dresses and lounge styles.", "https://www.kindredbravely.com/collections/maternity-clothing", "Kindred Bravely"),
+    direct_card("Dainty Jewells — Maternity-Friendly Dresses", "Compare long dresses and dressier occasion styles; confirm actual fit.", "https://store.daintyjewells.com/catalog/category/modest-dresses/maternity-friendly-dresses/", "Dainty Jewells"),
+]
+nursing_clothing = [
+    direct_card("Hindy’s — Nursing Nightgowns", "Nursing-friendly clothing for home.", "https://www.maternityapparel.com/nursing/", "Hindy’s Maternity"),
+    direct_card("Avishag Arbel — Nursing Dresses", "Nursing-access dresses in a range of styles.", "https://www.avishagarbel.com/nursing-dresses", "Avishag Arbel"),
+    direct_card("Thomas Smith Wear — Modest Nursing Dresses", "Modest nursing-friendly options and dresses for occasions.", "https://www.thomassmithwear.com/collections/modest-nursing-dresses", "Thomas Smith Wear"),
+    direct_card("Kindred Bravely — Nursing &amp; Pumping Tops", "Browse tops with nursing and pumping access.", "https://www.kindredbravely.com/collections/nursing-pumping-tops", "Kindred Bravely"),
+    direct_card("Kindred Bravely — Nursing Bras", "Nursing and pumping bra options; compare size and style.", "https://www.kindredbravely.com/collections/nursing-bras", "Kindred Bravely"),
+    direct_card("Kindred Bravely — Postpartum Essentials", "Browse postpartum clothing and comfortable basics.", "https://www.kindredbravely.com/collections/postpartum-stage", "Kindred Bravely"),
+]
+nursery_items = [
+    direct_card("Delta Children Essex 4-in-1 Convertible Crib", "Compare crib dimensions, current model, accessories and conversion-kit requirements.", "https://www.babylist.com/gp/delta-children-essex-4-in-1-convertible-baby-crib/19782", "Babylist"),
+    direct_card("Babyletto Hudson 3-in-1 Convertible Crib", "A full-size crib with a convertible design; check exact model and mattress requirements.", "https://www.babylist.com/gp/babyletto-hudson-3-in-1-convertible-crib-with-conversion-kit/13740/22003", "Babylist"),
+    direct_card("Babyletto Scoot Crib &amp; Dresser Bundle", "Coordinated crib and changing dresser bundle; check delivery, parts and current specifications.", "https://www.babylist.com/gp/babyletto-scoot-crib-dresser-bundle/25816/1212668", "Babylist"),
+    direct_card("Babyletto Kiwi Recliner &amp; Swivel Glider", "Nursery chair for an awake caregiver; not an infant sleep surface.", "https://www.babylist.com/gp/babyletto-kiwi-manual-recliner-and-swivel-glider/78269/2775475", "Babylist"),
+    direct_card("Compare Baby Cribs", "Explore full-size and mini-cribs from multiple manufacturers; verify each exact model.", "https://www.babylist.com/store/cribs", "Babylist"),
+    direct_card("Newton Baby — Crib Mattress", "Compare mattress sizes and firmness; verify tight fit in your particular crib.", "https://www.newtonbaby.com/products/newton-crib-mattress/", "Newton Baby"),
+    direct_card("Nursery Furniture Sets", "Compare dressers, storage, cribs, changing tables and gliders.", "https://www.babylist.com/store/nursery-furniture", "Babylist"),
+    direct_card("Dressers &amp; Changing Tables", "Compare nursery storage and changing furniture; follow anchoring and installation instructions.", "https://www.babylist.com/store/dressers-and-changers", "Babylist"),
+]
+travel_baby = [
+    direct_card("UPPAbaby Vista V3 Stroller", "A premium configurable stroller; confirm the seat, age/size limits, infant accessories and compatibility.", "https://uppababy.com/strollers/full-size/vista-v3/", "UPPAbaby"),
+    direct_card("UPPAbaby Vista V3 &amp; Mesa V3 Travel System", "Stroller and Mesa V3 infant car-seat bundle; confirm exact model, included base and recall status.", "https://www.babylist.com/gp/uppababy-vista-v3-stroller-mesa-v3-infant-car-seat-travel-system/74944/2537880", "Babylist"),
+    direct_card("Strollers for Infants &amp; Toddlers", "Compare compact, full-size, double and travel stroller options.", "https://www.babylist.com/store/strollers", "Babylist"),
+    direct_card("Infant Car Seats &amp; Convertible Car Seats", "Compare car seats according to your child's age, height, weight, vehicle and manufacturer instructions.", "https://www.babylist.com/store/car-seats", "Babylist"),
+    direct_card("Travel Systems &amp; Stroller Bundles", "Compare budget and premium stroller/car-seat combinations.", "https://www.babylist.com/store/travel-systems", "Babylist"),
+    direct_card("Target — Stroller Collections", "Browse additional stroller brands and price points; check exact products and delivery.", "https://www.target.com/c/strollers-baby/-/N-5xtk7", "Target"),
+]
+baby_essentials = [
+    direct_card("High Chairs", "Compare high-chair sizes, feeding configurations and current prices; follow all manufacturer restraint and age instructions.", "https://www.babylist.com/store/high-chairs", "Babylist"),
+    direct_card("Bottle &amp; Feeding Supplies", "Compare bottles, sterilizers, feeding accessories and high chairs.", "https://www.babylist.com/store/high-chairs-bottles-appliances", "Babylist"),
+    direct_card("Diapers &amp; Newborn Essentials", "Browse newborn diaper sizes, cloth and disposable choices, and refill packs.", "https://www.babylist.com/store/diapers", "Babylist"),
+    direct_card("Newborn &amp; Baby Clothing", "Shop age-appropriate everyday clothing and outfits.", "https://www.babylist.com/store/clothing", "Babylist"),
+    direct_card("Target — Baby Department", "Compare baby gear, feeding, nursery and everyday essentials.", "https://www.target.com/c/baby/-/N-5xtly", "Target"),
+]
+jewish_baby_gifts = [
+    mt_card("Jewish Baby Gifts", "Explore baby celebration gifts and practical items directly from ModernTribe.", "collections/baby-gifts"),
+    mt_card("Jewish Baby Onesies", "Explore newborn and infant Jewish-themed clothing sizes.", "collections/baby-onesie"),
+    mt_card("Jewish Baby Books &amp; Gifts", "Browse books and age-appropriate gifts for little learners.", "collections/jewish-gifts-for-kids"),
+    mt_card("Noah’s Ark Tzedakah Box", "A keepsake gift for a child's room; use with appropriate adult supervision.", "products/noahs-ark-tzedakah-box"),
+]
+maternity_body='<section class="wrap holiday-shop"><p class="charity-intro">Everything for mothers-to-be, nursing mothers, newborns and growing families. From affordable basics to larger nursery purchases.</p><nav class="gift-buttons" aria-label="Maternity and baby departments"><a href="#pregnancy-clothing">Pregnancy Clothing</a><a href="#nursing-clothing">Nursing &amp; Postpartum Clothing</a><a href="#nursery-furniture">Cribs &amp; Nursery Furniture</a><a href="#strollers-car-seats">Strollers &amp; Car Seats</a><a href="#baby-essentials">Feeding &amp; Baby Essentials</a><a href="#jewish-baby-gifts">Jewish Baby Gifts</a></nav><p class="holiday-disclosure"><strong>Shmiras Einayim:</strong> Outside maternity and nursing clothing shops may display models; choose to stay here if that does not meet your personal Torah standards.</p>'+dept_disclosure+music_learning_section("pregnancy-clothing","Maternity &amp; Pregnancy Clothing",maternity_clothing)+music_learning_section("nursing-clothing","Nursing &amp; Postpartum Clothing",nursing_clothing)+'<div class="charity-disclaimer"><strong>Baby gear safety:</strong> Always check the exact model against <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="external noopener">CPSC product recalls</a> and follow the manufacturer’s instructions. For sleep, keep baby on their back on a firm, flat, bare sleep surface; no pillows, loose blankets, bumpers or toys in the sleep space. Read <a href="https://www.cpsc.gov/SafeSleep" target="_blank" rel="external noopener">CPSC Safe Sleep guidance</a>. For car seats use <a href="https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats" target="_blank" rel="external noopener">NHTSA car seat safety guidance</a> and check <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="external noopener">NHTSA recalls</a>. Product links are shopping destinations, not an independent safety certification.</div>'+music_learning_section("nursery-furniture","Cribs, Mattresses &amp; Nursery Furniture",nursery_items)+music_learning_section("strollers-car-seats","Strollers, Car Seats &amp; Travel Systems",travel_baby)+music_learning_section("baby-essentials","Feeding, Diapers &amp; Everyday Baby Essentials",baby_essentials)+music_learning_section("jewish-baby-gifts","Jewish Baby Gifts &amp; Celebrations",jewish_baby_gifts)+'<p><a class="collection-link" href="/browse.html?group=baby">Explore original Bitachon Judaica baby gifts &rarr;</a></p>'+dept_end+'</section>'
+page("maternity-baby.html","Maternity, Nursing &amp; Baby",hero("Everything for your growing family","Maternity, Nursing &amp; Baby","From modest pregnancy and nursing clothes to cribs, furniture, travel gear and baby basics.")+maternity_body)
+
+# Larger retailer-provided mezuzah selection grouped with the original handmade pieces.
+mezuzah_collection = [item for item in all_gift_items if re.search(r"mezu[zs]",html.unescape(item[0]),re.I)]
+other_handmade_gifts = [item for item in all_gift_items if item not in mezuzah_collection and re.search(r"handmade|hand-painted|hand painted|handcrafted",html.unescape(item[0]),re.I)][:16]
+handmade_body = '<section class="wrap holiday-shop"><p class="charity-intro">Explore beautiful mezuzah cases and Jewish artisan gifts from independent retailers, along with available original Bitachon Judaica handmade pieces.</p><nav class="gift-buttons" aria-label="Handmade Jewish items"><a href="#retailer-mezuzahs">Browse the Mezuzah Collection</a><a href="#artisan-gifts">More Handmade &amp; Artisan Gift Ideas</a><a href="#original-handmade">Original Handmade Pieces</a></nav><p class="holiday-disclosure">Retailer listings are fulfilled by the seller. Confirm materials and whether an item is actually handmade in its product description. Mezuzah cases do not generally include a kosher scroll; confirm the exact contents and ask your Rav or sofer about the parchment.</p>'+dept_disclosure+'<h2 class="observance-title" id="retailer-mezuzahs">Mezuzahs &amp; Mezuzah Cases from Retailers</h2><p><a class="holiday-all" href="https://moderntribe.com/collections/mezuzah-cases?aff=324" target="_blank" rel="sponsored nofollow external noopener">Explore all ModernTribe mezuzah cases &rarr;</a></p>'+shop_dept_cards(mezuzah_collection)+'<h2 class="observance-title" id="artisan-gifts">Handmade &amp; Artisan Gift Ideas</h2>'+shop_dept_cards(other_handmade_gifts)+'<h2 class="observance-title" id="original-handmade">Original Bitachon Judaica Handmade Pieces</h2><p class="holiday-disclosure">Our existing one-of-a-kind pieces are a limited collection; availability must be confirmed before ordering. We do not promise to make new pieces or accept custom manufacturing orders. Ask about the item pictured.</p><div id="handmade-products" class="cats"></div><p><a class="collection-link" href="/shop.html">View all shopping categories &rarr;</a></p></section><script src="/assets/store.js?v=20261229-handmade"></script><script>BJStore.renderHandmade("handmade-products");</script>'
+page("handmade.html", "Handmade Jewish Items &amp; Mezuzahs", hero("Beautiful Jewish craftsmanship", "Handmade Jewish Items &amp; Mezuzahs", "Browse many retailer mezuzah cases, artisan gifts and the limited original handmade collection.") + handmade_body)
 
 # ---- Bulk: direct retailer shopping and a no-obligation referral quote request ----
 bulk_affiliates = [
