@@ -258,6 +258,7 @@ charity_content = """
 <section class="wrap charity-directory">""" + maaser_values + """
   <p class="charity-intro"><strong>Maaser kesafim</strong> is the Jewish practice of setting aside a tenth of eligible earnings for tzedakah. Please ask your own Rav for guidance on how to calculate maaser and which donations qualify. You can also give a donation of any amount.</p>
   <p class="charity-disclaimer">These are independent organizations. All gifts are made directly through their websites. Bitachon Judaica does not collect donations, receive commissions, or claim a partnership with these organizations. For tax deductibility, check with the organization or your tax adviser.</p>
+  <nav class="gift-buttons" aria-label="Suggest a charity"><a href="/jewish-schools.html#add-school-title">Add Your Favorite Jewish School or Charity &rarr;</a><a href="/shul-directory.html#shul-suggest">Add Your Favorite Shul &rarr;</a></nav>
   <div class="charity-grid">""" + charity_cards + """</div>
   <div class="charity-resources"><a href="https://outorah.org/p/50046" target="_blank" rel="external noopener">Learn more about giving maaser</a><span>•</span><a href="https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations" target="_blank" rel="external noopener">Verify nonprofit status</a></div>
   <p><a class="collection-link" href="/shul-directory.html">Donate to Your Favorite Shul &rarr;</a></p>
@@ -1164,14 +1165,53 @@ document.getElementById("bulk-quote-form").addEventListener("submit",function(e)
 page("bulk.html", "Bulk &amp; Custom Orders", bulk)
 # Jewish schools: separate community giving, teacher resources and retailer shopping.
 school_giving = [
-    ("Chicago Torah education", "Kehillah Fund", "Support Torah education and tuition assistance in Chicago through the fund's own giving page.", "https://kehillahfund.org/donate-now/"),
-    ("Chicago area", "Hillel Torah North Suburban Day School", "Explore annual giving and learning sponsorships directly with the school.", "https://hilleltorah.org/support-ht/"),
-    ("Chicago area", "Akiba-Schechter Jewish Day School", "See ways to support the school and its educational programs.", "https://akibaschechter.org/support/"),
-    ("Chicago area", "Solomon Schechter Day School", "Support the school's annual fund and educational programs.", "https://schechter.org/support-our-annual-schechter-fund/"),
-    ("Inclusive education", "REACH Chicago", "Help expand access to Jewish education for children with diverse learning needs.", "https://www.reachchicago.org/donate/"),
-    ("Torah education", "Torah Umesorah", "Sponsor teacher training, educational resources and school programs directly.", "https://www.torahumesorah.org/dedications"),
-    ("Chicago Jewish education", "JUF Day School Endowments", "Learn about long-term support for participating Jewish day schools.", "https://www.juf.org/donate/juf-planned-giving/endowment-opportunities/day-school-endowments/"),
+    ("Chicago Torah education", "Kehillah Fund", "Support Torah education and tuition assistance in Chicago.", "5215 Old Orchard Rd, Suite 450, Skokie, IL 60077, USA", "https://kehillahfund.org/contact/", "https://kehillahfund.org/donate-now/"),
+    ("Chicago area", "Hillel Torah North Suburban Day School", "Explore annual giving and learning sponsorships.", "7120 N. Laramie Ave, Skokie, IL 60077, USA", "https://hilleltorah.org/contact/", "https://hilleltorah.org/support-ht/"),
+    ("Chicago area", "Akiba-Schechter Jewish Day School", "See ways to support the school and its educational programs.", "5235 S. Cornell Ave, Chicago, IL 60615, USA", "https://akibaschechter.org/contact/", "https://akibaschechter.org/support/"),
+    ("Chicago area", "Solomon Schechter Day School", "Support the annual fund and educational programs.", "3210 Dundee Road, Northbrook, IL 60062, USA", "https://schechter.org/admissions/", "https://schechter.org/support-our-annual-schechter-fund/"),
+    ("Inclusive education", "REACH Chicago", "Help expand access to Jewish education for children with diverse learning needs.", "3531 Madison St, Skokie, IL 60076, USA", "https://www.reachchicago.org/contact/", "https://www.reachchicago.org/donate/"),
+    ("Torah education", "Torah Umesorah", "Sponsor teacher training, educational resources and school programs.", "620 Foster Avenue, Brooklyn, NY 11230, USA", "https://www.torahumesorah.org/contact", "https://www.torahumesorah.org/dedications"),
+    ("Chicago Jewish education", "JUF Day School Endowments", "Learn about long-term support for participating Jewish day schools.", "30 South Wells Street, Chicago, IL 60606, USA", "https://www.juf.org/donate/juf-planned-giving/contact-us/", "https://www.juf.org/donate/juf-planned-giving/endowment-opportunities/day-school-endowments/"),
 ]
+school_donation_cards = '<div class="charity-grid">' + ''.join(
+    f'<article class="charity-card"><span class="charity-kind">{kind}</span><h2>{name}</h2><p>{description}</p><p style="font-size:16px;color:#203f69"><strong>Public office or campus:</strong><br>{address}</p><a href="{giving}" target="_blank" rel="external noopener">Visit official giving page &rarr;</a><a href="{contact}" target="_blank" rel="external noopener" style="margin-top:8px">Confirm address &amp; contact details &rarr;</a></article>'
+    for kind,name,description,address,contact,giving in school_giving
+) + '</div>'
+donation_suggestion_form = r"""
+<section aria-labelledby="add-school-title" style="max-width:880px;margin:28px auto 38px;padding:16px;border:1px solid #b8923d;border-radius:10px;background:#faf7ef">
+  <h2 id="add-school-title" class="observance-title" style="text-align:center;margin-top:0">Add Your Favorite Jewish School or Charity</h2>
+  <p class="charity-intro">Help other people find an organization they would like to support. Suggest a Jewish school, yeshiva, charity or community organization anywhere in the world.</p>
+  <form class="form" id="school-donation-suggest" style="max-width:680px;padding:0 0 12px;text-align:left">
+    <label for="don_name">Official school or organization name *</label><input id="don_name" name="Official organization name" required maxlength="200" placeholder="Organization's public name">
+    <label for="don_type">Type of organization *</label><select id="don_type" name="Organization type" required style="font:400 17px Jost,Arial,sans-serif;width:100%;padding:14px;border:1px solid #d8d2c4;background:#fff;color:#203f69"><option value="">Select type</option><option>Jewish day school</option><option>Yeshiva or seminary</option><option>Preschool or Hebrew school</option><option>Charity or chesed organization</option><option>Jewish community organization</option><option>Other Jewish nonprofit</option></select>
+    <label for="don_street">Public street or mailing address</label><input id="don_street" name="Public street or mailing address" maxlength="220" placeholder="Street and building or PO box">
+    <label for="don_city">City or town *</label><input id="don_city" name="City" required maxlength="100">
+    <label for="don_region">State / province / region</label><input id="don_region" name="Region" maxlength="100">
+    <label for="don_postal">ZIP / postal code</label><input id="don_postal" name="Postal code" maxlength="25">
+    <label for="don_country">Country *</label><input id="don_country" name="Country" required maxlength="100">
+    <label for="don_website">Official organization website (if known)</label><input id="don_website" name="Official website" type="url" maxlength="400" placeholder="https://">
+    <label for="don_link">Official donation page (if known)</label><input id="don_link" name="Official donation page" type="url" maxlength="400" placeholder="https://">
+    <label for="don_contact">Public office or development contact (optional)</label><input id="don_contact" name="Public organization contact" maxlength="200" placeholder="Official email or telephone">
+    <label for="don_purpose">What does this organization support? (optional)</label><textarea id="don_purpose" name="Purpose or notes" maxlength="600" rows="4" placeholder="Examples: tuition assistance, school supplies, Jewish education, help for families"></textarea>
+    <p style="font:400 16px/1.5 Jost,Arial,sans-serif;color:#536175">Enter only public organizational information. Do not provide donor names, private home addresses, bank details or payment information. We verify public information and official donation links before adding a listing. No donation is made here.</p>
+    <div class="center"><button type="submit">Prepare My Suggestion</button></div>
+    <p class="alt">Your email app opens with the suggestion ready to review and send. If it does not open, copy the prepared message and send it to <a href="mailto:bitachonjudaica@gmail.com?subject=Donation%20directory%20suggestion%3A" style="color:#2B5C99">bitachonjudaica@gmail.com</a>.</p>
+    <div id="don-preview" hidden><label for="don-copy">Copy your prepared suggestion</label><textarea id="don-copy" rows="12" readonly></textarea></div>
+  </form>
+</section>
+<script>
+document.getElementById("school-donation-suggest").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=document.getElementById("don_name").value.trim();
+ var subject="Donation directory suggestion: "+name;
+ var fields=Array.from(new FormData(e.currentTarget)).map(function(pair){return pair[0]+": "+String(pair[1]).trim();}).join("\n");
+ var body="Please review this suggested Jewish school or charitable organization for the public giving directory.\n\n"+fields;
+ document.getElementById("don-copy").value="Subject: "+subject+"\n\n"+body;
+ document.getElementById("don-preview").hidden=false;
+ location.href="mailto:bitachonjudaica@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+});
+</script>
+"""
 school_uniforms = [
     direct_card("French Toast — Find Your School", "Search by school and shop approved uniforms if your school participates.", "https://www.frenchtoast.com/shop-by-school", "French Toast"),
     direct_card("Lands' End School Uniforms", "Compare shirts, polos, skirts, pants, sweaters and footwear. Check school-specific uniform and modesty requirements.", "https://www.landsend.com/shop/school-uniform/S-ytp", "Lands' End"),
@@ -1203,9 +1243,9 @@ teacher_purchase = [
 schools_body = """<section class="wrap charity-directory"><p class="charity-intro">A resource for Jewish schools, teachers, administrators and parents, from preschool through high school and beyond.</p>
 <nav class="gift-buttons" aria-label="School and teacher sections"><a href="#school-giving">Donate to Jewish Schools</a><a href="#school-uniforms">School Uniforms</a><a href="#school-supplies">School Supplies</a><a href="#teacher-ideas">Teacher Ideas &amp; Lesson Resources</a><a href="#teacher-shop">Buy Teaching Materials</a><a href="/bulk.html">Bulk &amp; Custom School Orders</a></nav>
 <h2 id="school-giving" class="observance-title">Support Jewish Schools &amp; Torah Education</h2>
-<p class="charity-disclaimer">Give directly through the organizations' own official pages. Bitachon Judaica does not collect donations, receive a commission, or imply that these schools endorse us. Consult your Rav about maaser and the recipient about any tax receipt.</p>
-""" + resource_grid(school_giving, "Visit official giving page") + """
-<p><a class="collection-link" href="/contact.html">Suggest a Jewish school for this directory &rarr;</a></p>
+<p class="charity-disclaimer">Give directly through the organizations' own official pages. Bitachon Judaica does not collect donations, receive a commission, or imply that these schools endorse us. Consult your Rav about maaser and the recipient about any tax receipt. Public office and campus addresses are for identification; check directly with the organization before mailing any contribution.</p>
+<nav class="gift-buttons" aria-label="Suggest a school or charity"><a href="#add-school-title">Add Your Favorite Jewish School or Charity &rarr;</a></nav>
+""" + school_donation_cards + donation_suggestion_form + """
 <h2 id="school-uniforms" class="observance-title">School Uniforms &amp; Dress Codes</h2>
 <p class="charity-intro">Choose the right uniform for your school's particular requirements, including length, neckline, color and logo. External retailer sites may display models; follow your own shmiras einayim standards.</p>
 """ + dept_disclosure + shop_dept_cards(school_uniforms) + """
