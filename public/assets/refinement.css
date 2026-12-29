@@ -212,3 +212,5 @@ footer .flogo{color:var(--navy)}footer nav ul{color:#5e6872}.fbtm{color:#68727e;
 /* Sixteen equal home category tiles; reset previous last-row centering. */
 @media(min-width:901px){nav.quick a:nth-child(13){grid-column:span 2}}
 .extra-season-links{margin-top:14px}.season-more{text-align:center;margin:10px 0 0}.observance-title{font-family:"Playfair Display",Georgia,serif;font-size:28px;color:#203F69;margin:32px auto 18px}.resource-card .season-action{margin-top:auto}
+
+.browse-partner{margin:18px 0 26px;padding:18px 20px;border:1px solid #dce1e7;border-radius:10px;background:#faf9f4}.browse-partner h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px;color:var(--navy)}.browse-partner nav{display:flex;flex-wrap:wrap;gap:10px}.browse-partner a{display:inline-flex;margin:0;font-size:17px}.browse-partner p{font-size:14px;line-height:1.5;margin:12px 0 0;color:#526174}

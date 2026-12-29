@@ -20,6 +20,28 @@
   if (!link || key === 'books') return location.replace('/shop.html');
   document.getElementById('browse-title').textContent = link.textContent;
   document.title = link.textContent + ' | Bitachon Judaica';
+  const partnerCollections = {
+    mezuzahs: [['Mezuzah Cases', 'mezuzah-cases']],
+    jewelry: [['Jewish Jewelry', 'jewish_jewelry']],
+    art: [['Jewish Art', 'jewish-art']],
+    home: [['Home Décor & Gifts', 'for-the-home'], ['Jewish Kitchen Items', 'jewish-kitchen-items']],
+    clothing: [['Clothing', 'jewish-t-shirts-and-apparel'], ['Handbags & Accessories', 'handbags-accessories']],
+    baby: [['Jewish Baby Gifts', 'baby-gifts']],
+    children: [['Gifts for Children', 'jewish-gifts-for-kids']],
+    personalized: [['Personalized Gifts', 'personalized-gifts']],
+    simchas: [['Wedding Gifts', 'jewish-wedding-gifts']],
+    under25: [['Gifts Under $25', 'under-25']],
+    luxury: [['Luxury Gifts Over $100', 'over-100'], ['Designer Mezuzah Cases', 'designer-mezuzah-cases']]
+  };
+  const featured = partnerCollections[key];
+  if (featured) {
+    const section = document.createElement('section');
+    section.className = 'browse-partner';
+    section.innerHTML = '<h2>Explore more ' + BJStore.esc(link.textContent) + '</h2><nav aria-label="Affiliate shopping collections">' +
+      featured.map(([label, slug]) => '<a class="holiday-all" href="https://moderntribe.com/collections/' + slug + '?aff=324" target="_blank" rel="sponsored nofollow external noopener">' + BJStore.esc(label) + ' at ModernTribe &rarr;</a>').join('') +
+      '</nav><p>Affiliate shopping: purchase directly from the retailer. Bitachon Judaica may earn a commission on qualifying purchases. Check current prices and availability there.</p>';
+    document.getElementById('products').before(section);
+  }
   const products = await BJStore._products();
   const list = products.filter(p => {
     if (p.available === false) return false;
@@ -33,8 +55,9 @@
   const current = Math.max(1, Math.min(pages, parseInt(params.get('page'), 10) || 1));
   const visible = list.slice((current - 1) * 12, current * 12);
   const grid = document.getElementById('products');
-  grid.innerHTML = visible.map((p,i) => BJStore.card(p,i)).join('') ||
-    '<p class="empty">No pieces to show right now. <a class="collection-link" href="/contact.html">Tell us what you’re looking for</a></p>';
+  if (featured && !visible.length) grid.hidden = true;
+  grid.innerHTML = visible.map((p,i) => BJStore.card(p,i)).join('') || (featured ? '' :
+    '<p class="empty">No pieces to show right now. <a class="collection-link" href="/contact.html">Tell us what you’re looking for</a></p>');
   grid.querySelectorAll('.prod').forEach(card => card.onclick = () => BJStore.open(visible[card.dataset.i]));
   if (pages < 2) return;
   const nav = document.getElementById('pages');
