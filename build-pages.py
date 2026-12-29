@@ -68,7 +68,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=3">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=4">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -206,6 +206,7 @@ charity_content = """
   <p class="charity-disclaimer">These are independent organizations. All gifts are made directly through their websites. Bitachon Judaica does not collect donations, receive commissions, or claim a partnership with these organizations. For tax deductibility, check with the organization or your tax adviser.</p>
   <div class="charity-grid">""" + charity_cards + """</div>
   <div class="charity-resources"><a href="https://outorah.org/p/50046" target="_blank" rel="external noopener">Learn more about giving maaser</a><span>•</span><a href="https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations" target="_blank" rel="external noopener">Verify nonprofit status</a></div>
+  <p><a class="collection-link" href="/shul-directory.html">Donate to Your Favorite Shul &rarr;</a></p>
   <p><a class="collection-link" href="/shop.html">Return to shopping &rarr;</a></p>
 </section>
 """
@@ -254,6 +255,68 @@ kosher_food = [
 kosher_content = '<section class="wrap charity-directory"><p class="charity-intro">Whether you are learning how to keep kosher or looking for everyday kosher foods, start with reliable kashrus guidance and check each product’s actual packaging.</p><h2 class="observance-title">Learning How to Keep Kosher</h2>' + resource_grid(kosher_education) + '<h2 class="observance-title">Recognizing Kosher Symbols (Hechsherim)</h2><p class="charity-disclaimer">The official guides below display actual agency logos and explain the accompanying letters. Visit those guides to see the marks rather than relying on copied or recreated symbols. Check the exact product label, current certification and your own Rav’s standards. The appearance of a symbol on a website alone is not proof of certification.</p>' + resource_grid(kosher_symbols, "View official guides and symbols") + '<h2 class="observance-title">Kosher Food &amp; Gift Delivery</h2><p class="charity-disclaimer">Order directly from these independent retailers. Bitachon Judaica does not currently receive commission or fulfill food orders for these listings. Verify the hechsher and any dairy, meat, Pesach or other special requirements for each product. Retailers control their shipping, refunds and availability.</p>' + resource_grid(kosher_food, "Visit retailer") + '<p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
 page("keeping-kosher.html", "Keeping Kosher &amp; Kosher Food", hero("Kashrus in everyday life", "Keeping Kosher &amp; Kosher Food", "Learn the basics, recognize reliable certification marks and discover kosher food delivery.") + kosher_content)
 
+# A community-maintained directory. Only official organization links are published after verification.
+shul_directory = [
+    ("Chicago, Illinois, USA", "Congregation K.I.N.S. of West Rogers Park", "2800 W. North Shore Ave., Chicago, IL 60645. Give through the congregation’s own donation form.", "https://www.congkins.org/form/donation"),
+    ("Chicago, Illinois, USA", "Congregation Adas Yeshurun", "3050 W. Touhy Ave., Chicago, IL 60645. Choose the shul’s official donation and sponsorship options.", "https://www.adasyeshurun.com/donation"),
+    ("Jerusalem, Israel", "Yeshurun Synagogue", "44 King George Street, Jerusalem. See official shul and charity-fund donation options.", "https://yeshurun.org.il/en/product-category/services/"),
+    ("Thornhill, Ontario, Canada", "Beth Avraham Yoseph of Toronto (BAYT)", "613 Clark Avenue West, Thornhill, Ontario. Use the official visitor donation and payment page.", "https://www.bayt.ca/payment.php"),
+    ("United Kingdom", "United Synagogue communities", "Use the network’s official giving page to select a participating synagogue or community.", "https://theus.org.uk/donate/"),
+]
+shul_form = r"""
+<section class="wrap charity-directory" aria-labelledby="shul-suggest">
+  <p class="charity-intro">From Chicago to Jerusalem and communities around the world, help us connect Jewish people with the shuls and synagogues they love.</p>
+  <div class="charity-disclaimer">
+    <strong>Support a shul directly.</strong> We do not accept, collect or process donations or receive a commission. The shul’s official donation page handles all contributions and receipts. Ask your Rav which gifts qualify for maaser, and check tax deductibility with the organization or your adviser.
+  </div>
+  <h2 id="shul-suggest" class="observance-title" style="text-align:center">Add Your Favorite Shul</h2>
+  <p class="charity-intro">Suggest any shul, synagogue or kehilla anywhere in the world. We will verify public details before adding it to the directory.</p>
+  <form class="form" id="shul-suggest-form" style="max-width:680px;text-align:left">
+    <label for="shul_name">Shul / synagogue name *</label>
+    <input id="shul_name" name="Shul name" type="text" required maxlength="160" placeholder="Congregation name">
+    <label for="shul_city">City or town *</label>
+    <input id="shul_city" name="City" type="text" required maxlength="100" placeholder="City">
+    <label for="shul_region">State / province / region</label>
+    <input id="shul_region" name="State or region" type="text" maxlength="100">
+    <label for="shul_country">Country *</label>
+    <input id="shul_country" name="Country" type="text" required maxlength="100" placeholder="Country">
+    <label for="shul_address">Public shul address (optional)</label>
+    <input id="shul_address" name="Public address" type="text" maxlength="220" placeholder="Street and postal code">
+    <label for="shul_website">Official shul website (if known)</label>
+    <input id="shul_website" name="Official website" type="url" maxlength="400" placeholder="https://">
+    <label for="shul_donation">Official donation page (if known)</label>
+    <input id="shul_donation" name="Official donation page" type="url" maxlength="400" placeholder="https://">
+    <label for="shul_contact">Public shul office email or telephone (optional)</label>
+    <input id="shul_contact" name="Public office contact" type="text" maxlength="200" placeholder="Only public organization contact details">
+    <label for="shul_notes">Anything else we should know? (optional)</label>
+    <textarea id="shul_notes" name="Notes" rows="4" maxlength="600" placeholder="For example, charity fund or learning sponsorship"></textarea>
+    <p style="font-size:15px;line-height:1.5;color:#536175">Please do not enter bank, credit card, or personal financial details. The sender's email will be used only to review the suggestion, and will not be published.</p>
+    <div class="center"><button type="submit">Prepare My Shul Suggestion</button></div>
+    <p class="alt">This opens an email addressed to Bitachon Judaica. Review and send it using your email app. You can also copy the prepared suggestion below and email it to <a href="mailto:bitachonjudaica@gmail.com?subject=Shul%20directory%20suggestion%3A" style="color:#2B5C99">bitachonjudaica@gmail.com</a>.</p>
+    <div id="shul-preview" hidden>
+      <label for="shul-copy">Copy your prepared suggestion if your email app does not open</label>
+      <textarea id="shul-copy" readonly rows="10"></textarea>
+    </div>
+  </form>
+  <h2 class="observance-title">Explore Shuls &amp; Synagogues</h2>
+  <p class="charity-intro">A growing starter directory of independent shuls. Select an official donation page to give directly.</p>
+  """ + resource_grid(shul_directory, "Visit official donation page") + r"""
+  <p><a class="collection-link" href="#shul-suggest">Suggest another shul &rarr;</a> &nbsp;·&nbsp; <a class="collection-link" href="/tzedakah.html">More Tzedakah organizations</a> &nbsp;·&nbsp; <a class="collection-link" href="/">Return home</a></p>
+</section>
+<script>
+document.getElementById("shul-suggest-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var form=e.currentTarget, name=document.getElementById("shul_name").value.trim();
+  var fields=Array.from(new FormData(form)).map(function(pair){return pair[0]+": "+String(pair[1]).trim();}).join("\n");
+  var body="Please consider adding this shul to the Bitachon Judaica directory.\n\n"+fields;
+  document.getElementById("shul-copy").value="Subject: Shul directory suggestion: "+name+"\n\n"+body;
+  document.getElementById("shul-preview").hidden=false;
+  location.href="mailto:bitachonjudaica@gmail.com?subject="+encodeURIComponent("Shul directory suggestion: "+name)+"&body="+encodeURIComponent(body);
+});
+</script>
+"""
+page("shul-directory.html", "Donate to Your Favorite Shul", hero("Connect our communities", "Donate to Your Favorite Shul", "Add your shul to a worldwide Jewish community giving directory.") + shul_form)
+
 def band(ey, h2, href, label):
     return f'<div class="band"><div class="wrap"><span class="ey">{ey}</span><h2>{h2}</h2><a href="{href}">{label}</a></div></div>'
 
@@ -290,16 +353,17 @@ shopping_groups = [
     ("tzedakah", "Tzedakah &amp; Maaser"),
     ("tefillah-torah", "Tefillah &amp; Torah Learning"),
     ("keeping-kosher", "Keeping Kosher &amp; Kosher Food"),
+    ("shul-directory", "Donate to Your Favorite Shul"),
 ]
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
     sheet = index // 9 + 1
     tile = index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
-    if key in ("tefillah-torah", "keeping-kosher"):
+    if key in ("tefillah-torah", "keeping-kosher", "shul-directory"):
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-{key}.webp);background-size:cover;background-position:center"></span>'
     else:
         picture = f'<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheet-{sheet}.webp);background-position:{x}% {y}%"></span>'

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate to Your Favorite Shul | Bitachon Judaica</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=quick-15">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-expanded-gift-catalog">
+<script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
+live API so previews show the real products. */
+window.BJ_API=/(^|\.)bitachonjudaica\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
+<script src="/assets/catalog-photos.js"></script>
+<script src="/assets/cart.js" defer></script>
+<script src="/assets/store-closure.js?v=20261023-notice" defer></script>
+<script src="/assets/external-links.js?v=20261229-shmiras-einayim" defer></script>
+</head>
+<body>
+
+<div class="shabbos-notice" data-persistent-notice role="note" aria-label="Shabbos and Yom Tov observance">OUR SHOP IS CLOSED ON SHABBOS AND YOM TOV. PLEASE VISIT US AGAIN AFTERWARD.</div>
+<div class="local-zmanim-notice" role="region" aria-label="Local Shabbos and Yom Tov times" style="padding:9px 16px;background:#eef4fb;color:#26303C;font-family:Jost,sans-serif;font-size:clamp(18px,2vw,21px);line-height:1.5;text-align:center;border-bottom:1px solid #B8923D">
+  <span>Enter your ZIP code or city at <a href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="noopener" style="color:#203F69;font-weight:600;text-decoration:underline;text-underline-offset:3px">MyZmanim.com</a> for Shabbos and Yom Tov times.</span>
+</div>
+<header>
+  <div class="topbar">
+    <a href="/" class="logo brand"><span class="brand-definition">(<strong>Bitachon:</strong> Trusting that Hashem is orchestrating everything!)</span><img class="logo-img" src="/assets/logo.png" alt="Bitachon Judaica"><span><span class="brand-text">Bitachon Judaica</span><span class="brand-destination">The Complete Jewish Shopping Destination</span><span class="brand-descriptor">“The Jewish Warehouse”</span><span class="brand-promise">Know what you want but can't find it? Tell us.</span></span></a>
+    <div class="header-links"><nav aria-label="Main navigation"><ul>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/shop.html">Shop</a></li>
+      <li class="menu-cart"><a class="icons cart-link" href="/cart.html">Cart (<span data-cart-count>0</span>)</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul></nav></div>
+  </div>
+</header>
+<main>
+<div class="page-hero"><span class="ey">Connect our communities</span><h1>Donate to Your Favorite Shul</h1><p>Add your shul to a worldwide Jewish community giving directory.</p><div class="divider"></div></div>
+<section class="wrap charity-directory" aria-labelledby="shul-suggest">
+  <p class="charity-intro">From Chicago to Jerusalem and communities around the world, help us connect Jewish people with the shuls and synagogues they love.</p>
+  <div class="charity-disclaimer">
+    <strong>Support a shul directly.</strong> We do not accept, collect or process donations or receive a commission. The shul’s official donation page handles all contributions and receipts. Ask your Rav which gifts qualify for maaser, and check tax deductibility with the organization or your adviser.
+  </div>
+  <h2 id="shul-suggest" class="observance-title" style="text-align:center">Add Your Favorite Shul</h2>
+  <p class="charity-intro">Suggest any shul, synagogue or kehilla anywhere in the world. We will verify public details before adding it to the directory.</p>
+  <form class="form" id="shul-suggest-form" style="max-width:680px;text-align:left">
+    <label for="shul_name">Shul / synagogue name *</label>
+    <input id="shul_name" name="Shul name" type="text" required maxlength="160" placeholder="Congregation name">
+    <label for="shul_city">City or town *</label>
+    <input id="shul_city" name="City" type="text" required maxlength="100" placeholder="City">
+    <label for="shul_region">State / province / region</label>
+    <input id="shul_region" name="State or region" type="text" maxlength="100">
+    <label for="shul_country">Country *</label>
+    <input id="shul_country" name="Country" type="text" required maxlength="100" placeholder="Country">
+    <label for="shul_address">Public shul address (optional)</label>
+    <input id="shul_address" name="Public address" type="text" maxlength="220" placeholder="Street and postal code">
+    <label for="shul_website">Official shul website (if known)</label>
+    <input id="shul_website" name="Official website" type="url" maxlength="400" placeholder="https://">
+    <label for="shul_donation">Official donation page (if known)</label>
+    <input id="shul_donation" name="Official donation page" type="url" maxlength="400" placeholder="https://">
+    <label for="shul_contact">Public shul office email or telephone (optional)</label>
+    <input id="shul_contact" name="Public office contact" type="text" maxlength="200" placeholder="Only public organization contact details">
+    <label for="shul_notes">Anything else we should know? (optional)</label>
+    <textarea id="shul_notes" name="Notes" rows="4" maxlength="600" placeholder="For example, charity fund or learning sponsorship"></textarea>
+    <p style="font-size:15px;line-height:1.5;color:#536175">Please do not enter bank, credit card, or personal financial details. The sender's email will be used only to review the suggestion, and will not be published.</p>
+    <div class="center"><button type="submit">Prepare My Shul Suggestion</button></div>
+    <p class="alt">This opens an email addressed to Bitachon Judaica. Review and send it using your email app. You can also copy the prepared suggestion below and email it to <a href="mailto:bitachonjudaica@gmail.com?subject=Shul%20directory%20suggestion%3A" style="color:#2B5C99">bitachonjudaica@gmail.com</a>.</p>
+    <div id="shul-preview" hidden>
+      <label for="shul-copy">Copy your prepared suggestion if your email app does not open</label>
+      <textarea id="shul-copy" readonly rows="10"></textarea>
+    </div>
+  </form>
+  <h2 class="observance-title">Explore Shuls &amp; Synagogues</h2>
+  <p class="charity-intro">A growing starter directory of independent shuls. Select an official donation page to give directly.</p>
+  <div class="charity-grid"><article class="charity-card"><span class="charity-kind">Chicago, Illinois, USA</span><h2>Congregation K.I.N.S. of West Rogers Park</h2><p>2800 W. North Shore Ave., Chicago, IL 60645. Give through the congregation’s own donation form.</p><a href="https://www.congkins.org/form/donation" target="_blank" rel="external noopener">Visit official donation page &rarr;</a></article><article class="charity-card"><span class="charity-kind">Chicago, Illinois, USA</span><h2>Congregation Adas Yeshurun</h2><p>3050 W. Touhy Ave., Chicago, IL 60645. Choose the shul’s official donation and sponsorship options.</p><a href="https://www.adasyeshurun.com/donation" target="_blank" rel="external noopener">Visit official donation page &rarr;</a></article><article class="charity-card"><span class="charity-kind">Jerusalem, Israel</span><h2>Yeshurun Synagogue</h2><p>44 King George Street, Jerusalem. See official shul and charity-fund donation options.</p><a href="https://yeshurun.org.il/en/product-category/services/" target="_blank" rel="external noopener">Visit official donation page &rarr;</a></article><article class="charity-card"><span class="charity-kind">Thornhill, Ontario, Canada</span><h2>Beth Avraham Yoseph of Toronto (BAYT)</h2><p>613 Clark Avenue West, Thornhill, Ontario. Use the official visitor donation and payment page.</p><a href="https://www.bayt.ca/payment.php" target="_blank" rel="external noopener">Visit official donation page &rarr;</a></article><article class="charity-card"><span class="charity-kind">United Kingdom</span><h2>United Synagogue communities</h2><p>Use the network’s official giving page to select a participating synagogue or community.</p><a href="https://theus.org.uk/donate/" target="_blank" rel="external noopener">Visit official donation page &rarr;</a></article></div>
+  <p><a class="collection-link" href="#shul-suggest">Suggest another shul &rarr;</a> &nbsp;·&nbsp; <a class="collection-link" href="/tzedakah.html">More Tzedakah organizations</a> &nbsp;·&nbsp; <a class="collection-link" href="/">Return home</a></p>
+</section>
+<script>
+document.getElementById("shul-suggest-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var form=e.currentTarget, name=document.getElementById("shul_name").value.trim();
+  var fields=Array.from(new FormData(form)).map(function(pair){return pair[0]+": "+String(pair[1]).trim();}).join("\n");
+  var body="Please consider adding this shul to the Bitachon Judaica directory.\n\n"+fields;
+  document.getElementById("shul-copy").value="Subject: Shul directory suggestion: "+name+"\n\n"+body;
+  document.getElementById("shul-preview").hidden=false;
+  location.href="mailto:bitachonjudaica@gmail.com?subject="+encodeURIComponent("Shul directory suggestion: "+name)+"&body="+encodeURIComponent(body);
+});
+</script>
+</main>
+<footer>
+  <div class="wrap shopping-signoff"><p>Enjoy shopping</p><a href="/shop.html">Explore the shop &rarr;</a></div>
+  <div class="wrap frow">
+    <div class="flogo">BITACHON JUDAICA</div>
+    <nav><ul style="display:flex;gap:30px;list-style:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase">
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/books.html">Seforim &amp; Jewish Books</a></li>
+      <li><a href="/bulk.html">Bulk Orders</a></li>
+      <li><a href="/shipping.html">Shipping</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul></nav>
+  </div>
+  <div class="wrap fbtm">Copyright 2026 Bitachon Judaica</div>
+</footer>
+</body>
+</html>
