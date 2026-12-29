@@ -17,6 +17,11 @@
     // First show products with the query in their name.
     matches=matches.map((item,index)=>({item,index,score:terms.filter(t=>normalize(item.title).includes(t)).length})).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.item);
     catalog.hidden=true;
+    if(/\b(wigs?|sheitels?|sheitlach|sheital?s?)\b/i.test(q)){
+      const note=document.createElement('p');
+      const dept=document.createElement('a');dept.href='/sheitels.html';dept.className='holiday-all';dept.textContent='Browse Sheitels & Wigs →';
+      note.append(dept);results.insertBefore(note,grid);
+    }
     status.textContent=matches.length?matches.length+' matching gift'+(matches.length===1?'':'s')+' for “'+q+'”':'No matches for “'+q+'”. Try a shorter word or browse all gifts.';
     let shown=0;
     function render(){

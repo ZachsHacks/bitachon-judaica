@@ -16,6 +16,7 @@ NAV_GROUPS = [
         ("Jewish Art", "/browse.html?group=art"),
         ("Home Décor", "/browse.html?group=home"),
         ("Clothing &amp; Accessories", "/browse.html?group=clothing"),
+        ("Sheitels &amp; Wigs", "/sheitels.html"),
         ("Baby &amp; Pregnancy", "/browse.html?group=baby"),
         ("Children's Gifts", "/browse.html?group=children"),
         ("Personalized Gifts", "/browse.html?group=personalized"),
@@ -49,7 +50,7 @@ def category_sidebar(filename):
         current = ' aria-current="page"' if actual == url else ''
         return f'<a href="{url}"{current}>{label}</a>'
     groups = ''.join(f'<details class="section-nav-group" name="section-nav-group"><summary><span>{label}</span><span class="section-group-indicator" aria-hidden="true"></span></summary><div class="section-nav-links">' + ''.join(nav_link(name,url) for name,url in items) + '</div></details>' for label,items in NAV_GROUPS)
-    return '<aside class="section-navigation" aria-label="Explore Bitachon Judaica"><details class="section-nav-details" id="section-nav-details" open><summary><span>Browse Categories</span><span class="section-nav-indicator" aria-hidden="true"></span></summary><nav aria-label="All shopping and Jewish life categories"><div class="section-nav-primary">' + nav_link("Buy Gifts","/gifts.html") + nav_link("All Categories","/shop.html") + nav_link("Discover Your Jewishness","/#discover-jewishness") + '</div><form class="section-nav-search" action="/gifts.html" method="get" role="search" aria-label="Search gift catalog"><label for="quick-gift-search">Find a gift</label><div><input id="quick-gift-search" type="search" name="q" placeholder="e.g. Kiddush cup" required maxlength="100"><button type="submit">Find</button></div></form><p class="section-nav-hint">Choose a section to see more.</p><div class="section-nav-groups">' + groups + '</div></nav></details></aside>'
+    return '<aside class="section-navigation" aria-label="Explore Bitachon Judaica"><details class="section-nav-details" id="section-nav-details" open><summary><span>Browse Categories</span><span class="section-nav-indicator" aria-hidden="true"></span></summary><nav aria-label="All shopping and Jewish life categories"><div class="section-nav-primary">' + nav_link("Buy Gifts","/gifts.html") + nav_link("All Categories","/shop.html") + nav_link("Sheitels &amp; Wigs","/sheitels.html") + nav_link("Discover Your Jewishness","/#discover-jewishness") + '</div><form class="section-nav-search" action="/gifts.html" method="get" role="search" aria-label="Search gift catalog"><label for="quick-gift-search">Find a gift</label><div><input id="quick-gift-search" type="search" name="q" placeholder="e.g. Kiddush cup" required maxlength="100"><button type="submit">Find</button></div></form><p class="section-nav-hint">Choose a section to see more.</p><div class="section-nav-groups">' + groups + '</div></nav></details></aside>'
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -65,7 +66,7 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
 <link rel="stylesheet" href="/assets/refinement.css?v=20261229-expanded-gift-catalog">
-<link rel="stylesheet" href="/assets/category-navigation.css?v=2">
+<link rel="stylesheet" href="/assets/category-navigation.css?v=3">
 <script src="/assets/category-navigation.js?v=2" defer></script>
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
@@ -124,7 +125,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=9">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=10">\n</head>', 1)
     if filename in ("index.html", "jewish-listening.html", "jewish-flash-cards.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/jewish-learning-tools.css?v=1">\n</head>', 1)
     if filename == "index.html":
@@ -685,6 +686,7 @@ shopping_groups = [
     ("art", "Jewish Art"),
     ("home", "Home Décor"),
     ("clothing", "Clothing &amp; Accessories"),
+    ("sheitels", "Sheitels &amp; Wigs"),
     ("baby", "Baby &amp; Pregnancy"),
     ("children", "Children's Gifts"),
     ("learning", "Jewish Learning &amp; Education"),
@@ -704,13 +706,16 @@ shopping_groups = [
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
-    original_index = index - int(index > 12) - int(index > 13)
+    original_keys = [k for k, _ in shopping_groups if k not in ("sheitels", "flash-cards", "schools")]
+    original_index = original_keys.index(key) if key in original_keys else 0
     sheet = original_index // 9 + 1
     tile = original_index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
-    if key == "flash-cards":
+    if key == "sheitels":
+        picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheitels.svg);background-size:cover;background-position:center"></span>'
+    elif key == "flash-cards":
         picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-flash-cards.svg);background-size:cover;background-position:center"></span>'
     elif key == "schools":
         picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-schools.svg);background-size:cover;background-position:center"></span>'
@@ -896,7 +901,7 @@ all_gift_items = list(dict((item[2],item) for item in reversed(home_featured_gif
 all_gift_items = list(dict((item[2],item) for item in home_featured_gifts).values()) + [item for item in all_gift_items if item[2] not in {i[2] for i in home_featured_gifts}]
 with open(os.path.join(OUT, "assets", "gift-search-index.json"), "w", encoding="utf-8") as f:
     json.dump([{"title":html.unescape(title),"description":html.unescape(desc),"url":url,"seller":html.unescape(seller),"affiliate":aff} for title,desc,url,seller,aff in all_gift_items],f,ensure_ascii=False,separators=(",",":"))
-gift_search_box = '<form class="gift-search-form" action="/gifts.html" method="get" role="search" aria-label="Search all gifts"><label for="gift-search-box">Find exactly what you’re looking for</label><div><input id="gift-search-box" name="q" type="search" required maxlength="100" placeholder="Try mezuzah, jewelry, challah, gifts…"><button type="submit">Search Gifts</button></div></form><div id="gift-search-results" hidden><p id="gift-search-status" aria-live="polite"></p><div class="holiday-grid" id="gift-search-grid"></div><button class="holiday-all" id="gift-search-more" type="button" hidden>Show more results</button><p><a class="collection-link" href="/gifts.html">Clear search and browse all gifts &rarr;</a></p></div><script src="/assets/gift-search.js?v=1" defer></script>'
+gift_search_box = '<form class="gift-search-form" action="/gifts.html" method="get" role="search" aria-label="Search all gifts"><label for="gift-search-box">Find exactly what you’re looking for</label><div><input id="gift-search-box" name="q" type="search" required maxlength="100" placeholder="Try mezuzah, jewelry, challah, gifts…"><button type="submit">Search Gifts</button></div></form><div id="gift-search-results" hidden><p id="gift-search-status" aria-live="polite"></p><div class="holiday-grid" id="gift-search-grid"></div><button class="holiday-all" id="gift-search-more" type="button" hidden>Show more results</button><p><a class="collection-link" href="/gifts.html">Clear search and browse all gifts &rarr;</a></p></div><script src="/assets/gift-search.js?v=2" defer></script>'
 GIFT_PAGE_SIZE = 16
 def gift_path(n):
     return "/gifts.html" if n==1 else f"/gifts-{n}.html"
@@ -1016,6 +1021,7 @@ home = """
           <a href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="external noopener">MyZmanim — local Jewish times <span aria-hidden="true">&rarr;</span></a>
           <a href="/keeping-kosher.html">Keeping Kosher, Food &amp; Symbols <span aria-hidden="true">&rarr;</span></a>
           <a href="/shabbos-appliances.html">Shabbos Appliances &amp; Kosher Kitchen <span aria-hidden="true">&rarr;</span></a>
+          <a href="/sheitels.html">Sheitels &amp; Wigs <span aria-hidden="true">&rarr;</span></a>
           <a href="/tallis-tefillin.html">Tallis &amp; Tefillin <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="jewishness-group">
@@ -1201,6 +1207,41 @@ about = """
 }).catch(function(){});</script>
 """
 page("about.html", "Our Story", about)
+
+# Sheitels and wigs: verified independent retailer links, no commission claimed until approved.
+wig_budget = [
+    direct_card("14-inch Short Wavy Synthetic Bob", "Short synthetic option with bangs; check cap sizing, color, and current price.", "https://shop.tiktok.com/us/pdp/bob-wig-aisi-hair-synthetic-short-curly-wavy-with-bangs-heat-resistant/1729385966654624662", "TikTok Shop — AISI Hair"),
+    direct_card("14-inch Natural Black Shoulder-Length Bob", "Synthetic wavy bob with pre-cut lace. Confirm coverage and color.", "https://shop.tiktok.com/us/pdp/short-wavy-wig-by-aisi-with-brown-highlights-and-natural-hairline/1730881990407459178", "TikTok Shop — AISI Hair"),
+    direct_card("12-inch Short Layered Synthetic Wig", "Short layered straight style with bangs; compare cap, fiber and color.", "https://shop.tiktok.com/us/pdp/aisi-hair-layered-short-wig-with-bangs-natural-straight-look/1729488937137837974", "TikTok Shop — AISI Hair"),
+    direct_card("14-inch Curly Glueless Synthetic Wig", "A lower-cost synthetic style with bangs and multiple color options.", "https://shop.tiktok.com/us/pdp/14-inch-curly-wig-for-women-synthetic-full-machine-made/1731500879520305167", "TikTok Shop — GKtineke Hair"),
+    direct_card("AISI Hair Wig Store", "Browse additional affordable synthetic wig styles directly in TikTok Shop.", "https://shop.tiktok.com/us/store/aisi-hair-wig/7495811416124655978/sort/4/bestselling", "TikTok Shop — AISI Hair"),
+]
+wig_human = [
+    direct_card("Wiggins Ready-to-Wear Human Hair Bob", "Seller describes human hair and glueless construction in several short lengths. Hair origin and rabbinic suitability are not independently verified.", "https://shop.tiktok.com/us/pdp/bob-wig-wiggins-hair-human-hair-7x4-lace-closure-short-straight-10-14-inch/1729408668898595240", "TikTok Shop — Wiggins Hair"),
+    direct_card("Reshine Human Hair Bob", "Seller describes human hair in a straight bob with lace construction. Verify actual hair origin and coverage.", "https://shop.tiktok.com/us/pdp/reshine-premium-human-hair-bob-straight-wig-12-inch-5x7-lace-frontal/1731708830221111955", "TikTok Shop — Reshine Hair"),
+    direct_card("Fortune Wigs Outlet", "Compare discounted new human-hair wigs and styles with current seller pricing.", "https://fortunewigs.com/collections/deals-in-the-outlet", "Fortune Wigs"),
+    direct_card("Fortune Wigs — Pre-Owned", "Explore the seller's professionally inspected pre-owned options and condition descriptions.", "https://fortunewigs.com/collections/fortune-pre-owned", "Fortune Wigs"),
+    direct_card("Fortune Mazali Wig Collection", "Silk and lace top human-hair collections, with personalized styles.", "https://fortunewigs.com/pages/the-mazali-wig", "Fortune Wigs"),
+]
+wig_luxury = [
+    direct_card("Milano — Human Hair Wig Collection", "Browse premium human-hair full wigs by cap, length and color.", "https://milanowigs.com/collections/wigs", "Milano Wigs"),
+    direct_card("Milano — Bridal Sheitels", "A dedicated bridal collection; ask about fit, personalization and return terms.", "https://milanowigs.com/collections/bridal-sheitels", "Milano Wigs"),
+    direct_card("Freeda — Linda Short Sheitel", "Seller describes a short European human-hair wig; confirm fit, origin and stock.", "https://www.freeda.com/products/linda-dark-brown-multi-directional-size-m-virgin-european-human-hair-wigs-sheitel", "Freeda Wigs"),
+    direct_card("Freeda — Rina Layered Sheitel", "Seller describes a longer layered human-hair style with skin top.", "https://www.freeda.com/products/rina-brown-with-highlights-skin-top-size-m-virgin-european-human-hair-sheitel-wig", "Freeda Wigs"),
+    direct_card("DiNi Wigs", "Luxury pre-cut or made-to-order pieces with virtual or in-person fitting options.", "https://diniwigs.com/", "DiNi Wigs"),
+    direct_card("Shuly Wigs", "Explore the seller's sheitel collections and private fitting services.", "https://shulywigs.com/wigs-for-orthodox-jewish-women/", "Shuly Wigs"),
+    direct_card("Yaffa Wigs", "Premium human-hair wigs and personalized fitting through the seller.", "https://yaffawigs.com/", "Yaffa Wigs"),
+    direct_card("Sary Wigs", "Custom European human-hair wig styles, appointments and care services.", "https://www.sarywigs.com/", "Sary Wigs"),
+    direct_card("Gali’s Couture Wigs", "Custom wigs and personalized cut and styling consultations.", "https://www.galiscouturewigs.com/", "Gali’s Couture Wigs"),
+    direct_card("Sheitel.com — Wig Styles", "Compare short, long, straight and wavy options and request the seller's fitting guidance.", "https://sheitel.com/wig-styles/", "Sheitel.com"),
+    direct_card("Olokey — Silk Top Brown Wig", "Explore the specific seller listing; ask for origin documentation and any relevant current certification.", "https://olokeywigs.com/espresso-glazed-brown-wig-2-brown-wig-silk-top-wig-wefted-back-cap-european-hair-wig-22-inch-brown-wig-layered-brunette-wig?limit=100", "Olokey Wigs"),
+    direct_card("Maven Mane — Custom Wig Collection", "Luxury custom human-hair wigs and fitting services; verify whether the seller suits your requirements.", "https://www.mavenmane.com/pages/maven-wigs", "Maven Mane"),
+]
+wig_extras = [
+    direct_card("Milano — Wig Care &amp; Styling Tools", "Brushes, wig-care products, styling and storage accessories.", "https://milanowigs.com/collections/shop-all-styling", "Milano Wigs"),
+]
+wig_body = '<section class="wrap holiday-shop"><p class="charity-intro">Find a wig or sheitel suited to your individual needs and budget, from affordable synthetic styles to premium human-hair and custom options.</p><nav class="gift-buttons" aria-label="Wig and sheitel departments"><a href="#affordable-wigs">Affordable Wigs &amp; TikTok Shop</a><a href="#human-hair-wigs">Human Hair &amp; Outlet Finds</a><a href="#luxury-sheitels">Premium &amp; Luxury Sheitels</a><a href="#wig-care">Wig Care &amp; Accessories</a></nav><div class="charity-disclaimer"><strong>Before you buy:</strong> Ask your Rav about acceptable hair origin, covering and the standards followed in your community. A vendor description, material label or marketplace listing is not independent proof of kosher certification. Confirm cap size, coverage, actual material, returns, custom-order terms and delivery directly with the seller. <strong>Shmiras Einayim:</strong> Outside seller sites, including TikTok, may contain photos or videos of women. Choose to stay here if that does not meet your personal Torah standards.</div><p class="holiday-disclosure">These are direct retailer links, not yet commission-paying links. We are seeking paid affiliate or referral arrangements. Each retailer handles its own checkout, fitting, shipping and returns; no wigs are held or fulfilled by Bitachon Judaica.</p>' + music_learning_section("affordable-wigs","Affordable Wigs — TikTok Shop",wig_budget) + music_learning_section("human-hair-wigs","Human Hair &amp; Outlet Options",wig_human) + music_learning_section("luxury-sheitels","Premium &amp; Luxury Sheitels",wig_luxury) + music_learning_section("wig-care","Wig Care &amp; Accessories",wig_extras) + '<p><a class="collection-link" href="/contact.html">Looking for a particular wig or supplier? Tell us &rarr;</a></p>'+dept_end+'</section>'
+page("sheitels.html", "Sheitels &amp; Wigs", hero("Find the right fit and style", "Sheitels &amp; Wigs", "Affordable finds, human hair, custom and luxury sheitels, plus wig care.")+wig_body)
 
 # ---- Bulk: direct retailer shopping and a no-obligation referral quote request ----
 bulk_affiliates = [
