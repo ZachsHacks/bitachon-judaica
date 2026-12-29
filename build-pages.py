@@ -146,7 +146,7 @@ SURI_AMAZON_RECOMMENDATION = """
 shopping_groups = [
     ("books", "Seforim &amp; Jewish Books"),
     ("shabbos", "Shabbos &amp; Yom Tov"),
-    ("holidays", "Jewish Holidays"),
+    ("holidays", "Jewish Holidays &amp; Observances"),
     ("mezuzahs", "Mezuzahs"),
     ("jewelry", "Jewelry"),
     ("art", "Jewish Art"),
@@ -240,8 +240,6 @@ def holiday_home_links():
         for h in holiday_collections
     ) + '</div>'
 
-season_section = '<section class="season-section"><div class="wrap"><h2>Shop Shabbos &amp; Yom Tov</h2>' + holiday_home_links() + '</div></section>'
-
 for h in holiday_collections:
     cards = ''.join(f'<article class="holiday-item"><h2>{label}</h2><p>{desc}</p><a href="{moderntribe_link("products/"+slug)}" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by ModernTribe</small></article>' for label, slug, desc in h["items"])
     full_collection = f'<a class="holiday-all" href="{moderntribe_link("collections/"+h["collection"])}" target="_blank" rel="sponsored nofollow external noopener">Browse all {h["title"]} products at ModernTribe &rarr;</a>'
@@ -285,8 +283,7 @@ all_holiday_shopping = holiday_home_links() + '<div class="season-links extra-se
     for _,title,sub,collection in extra_holidays
 ) + '</div>'
 page("holidays.html", "Jewish Holidays", hero("The Jewish calendar", "Jewish Holidays &amp; Observances", "Explore Shabbos and Yom Tov throughout the year.") + '<section class="wrap holiday-shop"><p class="holiday-disclosure">Shop through our affiliate partner ModernTribe, or explore the Jewish calendar and resources below. We may earn a commission on qualifying affiliate purchases. Educational and charitable links are not affiliate links.</p>' + all_holiday_shopping + '<h2 class="observance-title">Other Holidays &amp; Observances</h2><div class="season-links">' + resource_cards() + '</div><p><a class="holiday-all" href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="external noopener">Find local Shabbos &amp; Yom Tov times &rarr;</a></p><p><a class="collection-link" href="/tzedakah.html">Tzedakah &amp; Maaser</a> · <a class="collection-link" href="/shop.html">Return to shopping</a></p></section>')
-# Feature four useful shopping collections and give visitors a complete calendar directory.
-season_section = '<section class="season-section"><div class="wrap"><h2>Shabbos &amp; Jewish Holidays</h2>' + holiday_home_links() + '<p class="season-more"><a class="holiday-all" href="/holidays.html">Explore all Jewish Holidays &amp; Observances &rarr;</a></p></div></section>'
+# The full calendar is reached through the single holiday category box.
 
 home = """
 <div class="home-hero">
@@ -299,7 +296,6 @@ home = """
   </div>
 </div>
 
-""" + season_section + """
 <section class="gift-discovery" aria-label="Explore gifts from our partners">
   <div class="wrap">
     <h2>Discover Jewish Gifts</h2>
@@ -411,7 +407,7 @@ directory = f"""
   <h2 class="catalog-group-title">Explore the full collection</h2>
 </div>
 """
-shop = (season_section + directory + grid(None)
+shop = (directory + grid(None)
         + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote"))
 page("shop.html", "Shop", shop)
 
