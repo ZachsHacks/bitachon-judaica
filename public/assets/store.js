@@ -8,7 +8,8 @@ window.BJStore = {
   get _base(){ return window.BJ_API || ''; },
   // Product photos live only on the live server, so preview builds must load them from there.
   _img(s){ return window.BJPhoto ? window.BJPhoto(s) : this._base + (s || ''); },
-  async _products(){ if(!this._all){ try { this._all = await fetch(this._base+'/api/products').then(r=>r.json()); } catch { this._all = []; } } return this._all; },
+  // Retain the existing sheitel record in admin, but hide its advertisement until verified partners are ready.
+  async _products(){ if(!this._all){ try { this._all = await fetch(this._base+'/api/products').then(r=>r.json()).then(list=>list.filter(p=>p.id!=='4d1fae8f-62e5-4e77-96eb-d9a94f90e128')); } catch { this._all = []; } } return this._all; },
   async _config(){ if(!this._cfg){ try { this._cfg = await fetch(this._base+'/api/config').then(r=>r.json()); } catch { this._cfg = {}; } } return this._cfg; },
 
   // Include every configured category and any category still attached to a product.

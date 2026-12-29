@@ -85,7 +85,7 @@ def grid(category):
             '<nav id="catnav" class="catnav"></nav>'
             '<div id="products" class="cats"></div>'
             '</div></section>'
-            '<script src="/assets/store.js?v=20261022-compact"></script>'
+            '<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>'
             f'<script>BJStore.renderSearch("search");BJStore.render("products", {arg});'
             f'BJStore.renderCats("catnav", {arg})</script>')
 
@@ -152,7 +152,6 @@ shopping_groups = [
     ("art", "Jewish Art"),
     ("home", "Home Décor"),
     ("clothing", "Clothing &amp; Accessories"),
-    ("sheitels", "Sheitels"),
     ("baby", "Baby &amp; Pregnancy"),
     ("children", "Children's Gifts"),
     ("personalized", "Personalized Gifts"),
@@ -293,7 +292,7 @@ home = """
 <div class="home-hero">
   <div class="wrap">
     <p style="text-align:center;color:#2B5C99;font-size:20px;line-height:1.5;margin:12px 0">Welcome to Bitachon Judaica!</p>
-    <p class="home-kicker">Mezuzah covers, gifts, apparel, sheitels, and Jewish art.</p>
+    <p class="home-kicker">Mezuzah covers, gifts, apparel, and Jewish art.</p>
     <h2 class="quick-title">Categories to Choose From</h2>
     <nav class="quick" aria-label="Categories to Choose From">""" + shopping_links + """</nav>
     <div id="search" class="searchwrap"></div>
@@ -382,7 +381,7 @@ home = """
     <div id="products" class="cats"></div>
   </div>
 </section>
-<script src="/assets/store.js?v=20261022-compact"></script>
+<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>
 <script>
 window.BJ_HOME = true;
 BJStore.renderSearch("search");
@@ -402,7 +401,7 @@ page("browse.html", "Browse gifts", f"""
   <div id="products" class="cats" aria-live="polite">Finding pieces...</div>
   <nav class="catnav" id="pages" aria-label="Result pages"></nav>
 </section>
-<script src="/assets/store.js?v=20261022-compact"></script>
+<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>
 <script src="/assets/browse.js?v=20261229-partner-collections"></script>
 """)
 directory = f"""
@@ -432,7 +431,7 @@ category = ('<div class="page-hero"><span class="ey">Collection</span>'
             '<nav id="catnav" class="catnav"></nav>'
             '<div id="products" class="cats"></div>'
             '</div></section>'
-            '<script src="/assets/store.js?v=20261022-compact"></script>'
+            '<script src="/assets/store.js?v=20261229-hide-wig-ad"></script>'
             '<script>BJStore.renderSearch("search");'
             'BJStore.renderFromQuery("products","cat-title");'
             'BJStore.renderCats("catnav", new URLSearchParams(location.search).get("c"))</script>')
