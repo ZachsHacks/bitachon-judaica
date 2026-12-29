@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Builds basic on-brand subpages for Bitachon Judaica, sharing one stylesheet.
-import os
+import os, json, html, re
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 
 HEAD = """<!doctype html>
@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261229-gift-catalog-pagination">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-expanded-gift-catalog">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -397,6 +397,19 @@ for h in holiday_collections:
 for group in (tallis_items,tefillin_items,music_items,education_letters,education_middos,education_posters,education_play,education_torah):
     catalog_extra.extend(x for x in group if "/products/" in x[2])
 catalog_extra += [mt_card(title,"Explore the book and its current edition.",path) for title,path in book_options if path.startswith("products/")]
+# Scalable, verified text-only links with the existing affiliate ID. Use authorized images only.
+feed_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "affiliate-text-catalog.json")
+if os.path.isfile(feed_path):
+    with open(feed_path, encoding="utf-8") as f:
+        feed = json.load(f)
+    for row in feed.get("items", []):
+        path = row.get("path","")
+        if not re.fullmatch(r"products/[A-Za-z0-9_-]+", path):
+            continue
+        title = html.escape(row["title"],quote=False)
+        category = html.escape(row["category"],quote=False)
+        catalog_extra.append(mt_card(title, category + ". See options at the retailer.", path))
+
 all_gift_items = list(dict((item[2],item) for item in reversed(home_featured_gifts + catalog_extra)).values())[::-1]
 # Preserve the curated homepage ordering and add remaining individual products, without duplicates.
 all_gift_items = list(dict((item[2],item) for item in home_featured_gifts).values()) + [item for item in all_gift_items if item[2] not in {i[2] for i in home_featured_gifts}]
@@ -410,7 +423,14 @@ def gift_page_nav(current):
         return f'<a href="{gift_path(n)}"{current_attr}>{label}</a>'
     previous=link(current-1,"&larr; Previous") if current>1 else ""
     following=link(current+1,"Next &rarr;") if current<gift_pages else ""
-    return '<nav class="gift-pagination" aria-label="Gift catalog pages">'+previous+''.join(link(n,str(n)) for n in range(1,gift_pages+1))+following+'</nav>'
+    display = list(range(1,gift_pages+1)) if gift_pages <= 9 else sorted({1, gift_pages, *range(max(1,current-3),min(gift_pages,current+3)+1)})
+    numbers = []
+    for n in display:
+        if numbers and n>last+1:
+            numbers.append('<span class="gift-pagination-gap" aria-hidden="true">…</span>')
+        numbers.append(link(n,str(n)))
+        last=n
+    return '<nav class="gift-pagination" aria-label="Gift catalog pages">'+previous+''.join(numbers)+following+'</nav>'
 def gift_catalog_slice(n):
     begin=(n-1)*GIFT_PAGE_SIZE
     return '<p class="gift-catalog-count">Showing '+str(begin+1)+'–'+str(min(begin+GIFT_PAGE_SIZE,len(all_gift_items)))+' of '+str(len(all_gift_items))+' items</p>'+shop_dept_cards(all_gift_items[begin:begin+GIFT_PAGE_SIZE])+gift_page_nav(n)
@@ -451,11 +471,11 @@ home = """
     <div class="more-gift-shops">
       <h3>Featured Gift Partners</h3>
       <style>
-        .featured-gift{display:grid;grid-template-columns:312px minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid #dce1e7;border-radius:10px;padding:24px;max-width:1040px;margin:24px auto;text-align:left}
+        .featured-gift{display:grid;grid-template-columns:minmax(0,405px) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid #dce1e7;border-radius:10px;padding:24px;max-width:1040px;margin:24px auto;text-align:left}
         .featured-gift-media{display:flex;justify-content:center;gap:12px;min-width:0}
         .featured-gift-media figure{margin:0;min-width:0}
         .featured-gift-media figcaption{font-size:13px;line-height:1.5;text-align:center;color:#626b75;margin-top:6px}
-        .featured-gift img{display:block;width:150px;max-width:100%;height:auto;object-fit:contain}
+        .featured-gift img{display:block;width:190px;max-width:100%;height:auto;object-fit:contain}.featured-gift-media > a img{width:230px}
         .featured-gift .featured-gift-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2B5C99;margin:0 0 8px}
         .featured-gift h4{font-family:"Playfair Display",Georgia,serif;font-size:25px;line-height:1.3;font-weight:500;color:#2B5C99;margin:0 0 10px}
         .featured-gift .featured-gift-description{font-size:16px;line-height:1.6;margin:0 0 16px;color:#26303C}
