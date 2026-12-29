@@ -147,28 +147,21 @@ footer .flogo{color:var(--navy)}footer nav ul{color:#5e6872}.fbtm{color:#68727e;
 [data-closure-disabled]{opacity:.5;cursor:not-allowed!important}
 
 
-/* A composed, centered brand signature: title, gold tagline, descriptor, and definition. */
+/* Restore the original, airy gold tagline, with the new wording subordinate to it. */
 .topbar .brand .brand-destination {
-  display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.8vw,22px);
-  max-width:660px; margin:12px auto 0; white-space:normal;
-  font-family:"Playfair Display",Georgia,serif; font-style:italic;
-  font-weight:500; font-size:clamp(24px,3.1vw,35px); line-height:1.25;
-  letter-spacing:.015em; color:#8B703F;
-}
-.topbar .brand .brand-destination::before,
-.topbar .brand .brand-destination::after {
-  content:""; display:block; flex:0 1 52px; min-width:12px;
-  height:1px; background:#B8923D;
+  display:block; margin:12px auto 0; max-width:800px; white-space:normal;
+  font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:500;
+  font-size:clamp(24px,3.1vw,37px); line-height:1.35; letter-spacing:0; color:#8B703F;
 }
 .topbar .brand .brand-descriptor {
-  display:block; margin:7px auto 0; max-width:100%; padding:0 7px;
-  font-family:Jost,sans-serif; font-style:normal; font-weight:400;
-  font-size:clamp(14px,1.6vw,19px); line-height:1.45;
-  letter-spacing:.035em; color:#2B5C99; text-align:center; white-space:normal;
+  display:block; margin:9px auto 0; padding:0 6px; text-align:center;
+  font-family:Jost,sans-serif; font-style:normal; font-weight:500;
+  font-size:clamp(14px,1.5vw,18px); line-height:1.45;
+  letter-spacing:.12em; color:#2B5C99; text-transform:uppercase; white-space:normal;
 }
 .topbar .brand .brand-definition {
-  display:block; margin:14px auto 0; padding:0 8px; text-align:center;
+  display:block; margin:13px auto 0; padding:0 8px; text-align:center;
   font-family:Jost,sans-serif; font-size:clamp(14px,1.4vw,17px);
-  line-height:1.55; color:#626763; font-weight:400; white-space:normal;
+  line-height:1.55; color:#747B77; font-weight:400; white-space:normal;
 }
-.topbar .brand .brand-definition strong {font-weight:600;color:#2B5C99}
+.topbar .brand .brand-definition strong {font-weight:500;color:#2B5C99}
