@@ -74,6 +74,15 @@ window.BJStore = {
     if (!keepScroll) window.scrollTo({ top: 0 });
   },
 
+  async renderHandmade(id, limit){
+    const el=document.getElementById(id); if(!el)return;
+    const all=await this._products();
+    const list=all.filter(p=>p.available!==false && (p.categories||[]).some(c=>/\(handmade\)/i.test(c)));
+    const visible=Number.isFinite(limit)?list.slice(0,limit):list;
+    el.innerHTML=visible.length?visible.map((p,i)=>this.card({...p,description:'',tagline:'',tags:[]},i)).join(''):'<p class="empty">Please contact us to ask about availability of original handmade pieces.</p>';
+    el.querySelectorAll('.prod').forEach(c=>c.onclick=()=>this.open(visible[+c.dataset.i]));
+  },
+
   async renderCats(id, active){
     this._nid = id;
     const el = document.getElementById(id); if(!el) return;
