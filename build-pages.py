@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261229-partner-status">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-charity-directory">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -108,6 +108,33 @@ page("books.html", books_title,
      hero("Coming soon", books_title, "We’re gathering books for your home, your learning, and the people you love.") +
      f'<div class="wrap"><ul class="book-collections">{book_cards}</ul></div>')
 
+
+# A community service, deliberately separate from the affiliate shopping program.
+charities = [
+    ("ChesedChicago", "Local food, household essentials, and family assistance.", "https://www.chesedchicago.org/donate", "Chicago area"),
+    ("Maot Chitim of Greater Chicago", "Shabbos and Yom Tov food assistance for local families.", "https://maotchitim.org/", "Chicago area"),
+    ("Jewish United Fund", "Jewish community services and support for people in need.", "https://www.juf.org/donor-resources/", "Chicago area"),
+    ("Chai Lifeline", "Support for children and families experiencing serious illness.", "https://www.chailifeline.org/support", "Health and family support"),
+    ("Hatzalah", "Volunteer emergency medical services; choose a participating local branch.", "https://hatzalah.org/donate/", "Emergency medical care"),
+    ("Colel Chabad", "Food assistance and other humanitarian services for people in Israel.", "https://colelchabad.org/donate-2/", "Israel and food assistance"),
+    ("American Friends of Yad Eliezer / B'ezri", "Food support for struggling families in Israel.", "https://www.bezri.org/program_info.php?program_id=1", "Israel and food assistance"),
+    ("Partners in Torah", "Torah study and Jewish learning opportunities.", "https://partnersintorah.org/donate", "Jewish education"),
+]
+charity_cards = "".join(
+    f'<article class="charity-card"><span class="charity-kind">{category}</span><h2>{name}</h2><p>{description}</p><a href="{url.replace("&","&amp;")}" target="_blank" rel="external noopener">Visit donation page &rarr;</a></article>'
+    for name,description,url,category in charities
+)
+charity_content = """
+<section class="wrap charity-directory">
+  <p class="charity-intro"><strong>Maaser kesafim</strong> is the Jewish practice of setting aside a tenth of eligible earnings for tzedakah. Please ask your own Rav for guidance on how to calculate maaser and which donations qualify. You can also give a donation of any amount.</p>
+  <p class="charity-disclaimer">These are independent organizations. All gifts are made directly through their websites. Bitachon Judaica does not collect donations, receive commissions, or claim a partnership with these organizations. For tax deductibility, check with the organization or your tax adviser.</p>
+  <div class="charity-grid">""" + charity_cards + """</div>
+  <div class="charity-resources"><a href="https://www.chabad.org/library/article_cdo/aid/5098313/jewish/How-to-Give-Maaser.htm" target="_blank" rel="external noopener">Learn more about giving maaser</a><span>•</span><a href="https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations" target="_blank" rel="external noopener">Verify nonprofit status</a></div>
+  <p><a class="collection-link" href="/shop.html">Return to shopping &rarr;</a></p>
+</section>
+"""
+page("tzedakah.html", "Tzedakah &amp; Maaser", hero("Giving back", "Tzedakah &amp; Maaser", "A directory of Jewish organizations you can support directly.") + charity_content)
+
 def band(ey, h2, href, label):
     return f'<div class="band"><div class="wrap"><span class="ey">{ey}</span><h2>{h2}</h2><a href="{href}">{label}</a></div></div>'
 
@@ -138,10 +165,11 @@ shopping_groups = [
     ("simchas", "Weddings &amp; Simchas"),
     ("under25", "Gifts Under $25"),
     ("luxury", "Luxury Gifts"),
+    ("tzedakah", "Tzedakah &amp; Maaser"),
 ]
 shopping_links = ""
 for key, label in shopping_groups:
-    href = "/books.html" if key == "books" else f"/browse.html?group={key}"
+    href = {"books": "/books.html", "tzedakah": "/tzedakah.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
 
 home = """
@@ -149,8 +177,8 @@ home = """
   <div class="wrap">
     <p style="text-align:center;color:#2B5C99;font-size:20px;line-height:1.5;margin:12px 0">Welcome to Bitachon Judaica!</p>
     <p class="home-kicker">Mezuzah covers, gifts, apparel, sheitels, and Jewish art.</p>
-    <h2 class="quick-title">Shop by category</h2>
-    <nav class="quick" aria-label="Shop by category">""" + shopping_links + """</nav>
+    <h2 class="quick-title">Categories to Choose From</h2>
+    <nav class="quick" aria-label="Categories to Choose From">""" + shopping_links + """</nav>
     <div id="search" class="searchwrap"></div>
   </div>
 </div>
@@ -308,8 +336,8 @@ page("browse.html", "Browse gifts", f"""
 """)
 directory = f"""
 <div class="wrap browse">
-  <h1>Shop by category</h1>
-  <nav class="shopping-groups" aria-label="Shop by category">{shopping_links}</nav>
+  <h1>Categories to Choose From</h1>
+  <nav class="shopping-groups" aria-label="Categories to Choose From">{shopping_links}</nav>
   <h2 class="catalog-group-title">Explore the full collection</h2>
 </div>
 """
