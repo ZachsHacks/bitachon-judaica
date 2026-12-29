@@ -1,0 +1,52 @@
+/* A text-first navigation rail, preserving the existing brand and image-led page. */
+.site-content-shell{max-width:1700px;margin:0 auto}
+.site-content-shell main{min-width:0}
+.section-navigation{padding:0 14px 14px;min-width:0}
+.section-nav-details{background:#fffdf8;border:1px solid #d7c8a5;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px #203f690d}
+.section-nav-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#203f69;color:white;cursor:pointer;font:600 19px/1.3 Jost,Arial,sans-serif;min-height:48px}
+.section-nav-details summary::-webkit-details-marker{display:none}
+.section-nav-indicator:before{content:"+";font:600 22px/1 Jost,Arial,sans-serif;color:#f7e2a8}
+.section-nav-details[open] .section-nav-indicator:before{content:"−"}
+.section-nav-details summary:focus-visible{outline:3px solid #e4c777;outline-offset:-4px}
+.section-nav-details nav{padding:11px}
+.section-nav-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border-bottom:1px solid #ddcfad;padding-bottom:12px}
+.section-nav-primary a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #d7c8a5;border-radius:6px;padding:8px;color:#203f69;background:#fff;font:600 16px/1.25 Jost,Arial,sans-serif}
+.section-nav-primary a:nth-child(2){background:#203f69;color:#fff;border-color:#203f69}
+.section-nav-primary a:nth-child(4){grid-column:1/-1}
+.section-nav-primary a[aria-current=page],.section-nav-primary a:hover,.section-nav-primary a:focus-visible{background:#eef4fa;color:#173958;border-color:#b8923d}
+.section-nav-group{padding:10px 0 6px;border-bottom:1px solid #ded4bf}
+.section-nav-group:last-child{border-bottom:0}
+.section-nav-group h3{margin:0 0 4px;padding:0 6px;color:#725b2e;font:600 16px/1.35 Jost,Arial,sans-serif}
+.section-nav-links{display:flex;flex-direction:column}
+.section-nav-links a{font:500 16px/1.3 Jost,Arial,sans-serif;display:flex;align-items:center;min-height:35px;padding:7px 8px;color:#203f69;border:1px solid transparent;border-radius:5px;text-decoration:none;overflow-wrap:anywhere}
+.section-nav-links a:hover,.section-nav-links a:focus-visible,.section-nav-links a[aria-current=page]{background:#eef4fa;border-color:#c6d4e3;color:#143564;text-decoration:underline;text-underline-offset:3px}
+.topbar .header-links nav .main-categories-link,.topbar .header-links nav .main-buy-link{border:1px solid #b8923d;border-radius:6px;padding:8px 12px;display:inline-block;font-weight:600;color:#203f69;text-transform:none;letter-spacing:0}
+.topbar .header-links nav .main-buy-link{background:#203f69;color:white;border-color:#203f69}
+.topbar .header-links nav .main-buy-link:hover,.topbar .header-links nav .main-buy-link:focus-visible{background:#2b5c99;color:white}
+@media(min-width:1120px){
+ .site-content-shell{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start;gap:12px;padding:0 12px}
+ .section-navigation{position:sticky;top:10px;padding:10px 0;align-self:start;max-height:calc(100vh - 20px);overflow-y:auto;scrollbar-width:thin}
+ .section-nav-details summary{position:sticky;top:0;z-index:1}
+ .section-nav-details{overflow:visible}
+ .site-content-shell main .wrap{padding-left:26px;padding-right:26px}
+ .site-content-shell main .holiday-shop{padding-left:24px;padding-right:24px}
+}
+@media(max-width:1119px){
+ .section-navigation{position:sticky;top:0;z-index:15;padding:6px 14px;background:#faf9f6}
+ .section-nav-details nav{max-height:min(68vh,610px);overflow:auto}
+ .section-nav-primary{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .section-nav-primary a:nth-child(4){grid-column:auto}
+ .section-nav-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .section-nav-group{border-bottom:0}
+ .section-nav-links a{min-height:40px}
+}
+@media(max-width:600px){
+ .section-nav-groups{grid-template-columns:1fr;gap:0}
+ .section-nav-group{border-bottom:1px solid #ded4bf}
+ .section-nav-primary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section-nav-primary a:nth-child(4){grid-column:auto}
+ .section-nav-links a{min-height:44px;font-size:17px}
+ .topbar .header-links nav ul{gap:8px 12px}
+ .topbar .header-links nav a,.topbar .header-links .cart-link{font-size:16px}
+ .topbar .header-links nav .main-categories-link,.topbar .header-links nav .main-buy-link{padding:6px 9px}
+}
