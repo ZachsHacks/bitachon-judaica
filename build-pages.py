@@ -68,7 +68,7 @@ def page(filename, title, body, full_title=None):
     if filename in ("index.html", "gifts.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=6">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=7">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -272,7 +272,7 @@ kosher_affiliate_food = [
     mt_card("Marzipan Shabbat Shalom Placecards", "Edible Shabbos table gifts; the retailer lists cRc pareve certification. Contains almonds; check current labeling.", "products/marzipan-shabbat-shalom-placecards"),
     mt_card("Jewish Slang Marzipan Fortune Cookies", "A playful kosher food gift; retailer lists cRc certification and says not kosher for Pesach. Contains almonds; verify product packaging.", "products/jewish-slang-marzipan-fortune-cookies"),
 ]
-kosher_content = '<section class="wrap charity-directory"><p class="charity-intro">Whether you are learning how to keep kosher or looking for everyday kosher foods, start with reliable kashrus guidance and check each product’s actual packaging.</p><h2 class="observance-title">Learning How to Keep Kosher</h2>' + resource_grid(kosher_education) + '<h2 class="observance-title">Recognizing Kosher Symbols (Hechsherim)</h2><p class="charity-disclaimer">The official guides below display actual agency logos and explain the accompanying letters. Visit those guides to see the marks rather than relying on copied or recreated symbols. Check the exact product label, current certification and your own Rav’s standards. The appearance of a symbol on a website alone is not proof of certification.</p>' + resource_grid(kosher_symbols, "View official guides and symbols") + '<h2 class="observance-title">Kosher Food Gifts from Our Affiliate Retailer</h2>' + dept_disclosure + shop_dept_cards(kosher_affiliate_food) + '<h2 class="observance-title">Kosher Food &amp; Gift Delivery</h2><p class="charity-disclaimer">Order directly from these independent retailers. Bitachon Judaica does not currently receive commission or fulfill food orders for these listings. Verify the hechsher and any dairy, meat, Pesach or other special requirements for each product. Retailers control their shipping, refunds and availability.</p>' + resource_grid(kosher_food, "Visit retailer") + '<p><a class="collection-link" href="/shabbos-appliances.html">Shabbos Appliances &amp; Color-coded Kosher Kitchen &rarr;</a></p><p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
+kosher_content = '<section class="wrap charity-directory"><p class="charity-intro">Whether you are learning how to keep kosher or looking for everyday kosher foods, start with reliable kashrus guidance and check each product’s actual packaging.</p><p><a class="collection-link" href="/begin-keeping-kosher.html">New to Kashrus? How to Begin Keeping Kosher &rarr;</a></p><h2 class="observance-title">Learning How to Keep Kosher</h2>' + resource_grid(kosher_education) + '<h2 class="observance-title">Recognizing Kosher Symbols (Hechsherim)</h2><p class="charity-disclaimer">The official guides below display actual agency logos and explain the accompanying letters. Visit those guides to see the marks rather than relying on copied or recreated symbols. Check the exact product label, current certification and your own Rav’s standards. The appearance of a symbol on a website alone is not proof of certification.</p>' + resource_grid(kosher_symbols, "View official guides and symbols") + '<h2 class="observance-title">Kosher Food Gifts from Our Affiliate Retailer</h2>' + dept_disclosure + shop_dept_cards(kosher_affiliate_food) + '<h2 class="observance-title">Kosher Food &amp; Gift Delivery</h2><p class="charity-disclaimer">Order directly from these independent retailers. Bitachon Judaica does not currently receive commission or fulfill food orders for these listings. Verify the hechsher and any dairy, meat, Pesach or other special requirements for each product. Retailers control their shipping, refunds and availability.</p>' + resource_grid(kosher_food, "Visit retailer") + '<p><a class="collection-link" href="/shabbos-appliances.html">Shabbos Appliances &amp; Color-coded Kosher Kitchen &rarr;</a></p><p><a class="collection-link" href="/">Return to Bitachon Judaica &rarr;</a></p></section>'
 page("keeping-kosher.html", "Keeping Kosher &amp; Kosher Food", hero("Kashrus in everyday life", "Keeping Kosher &amp; Kosher Food", "Learn the basics, recognize reliable certification marks and discover kosher food delivery.") + kosher_content)
 
 # A community-maintained directory. Only official organization links are published after verification.
@@ -369,6 +369,68 @@ color_cookware = [
 ]
 appliance_page = '<section class="wrap charity-directory"><p class="charity-intro">From a practical kitchen tool to a full new oven, find Shabbos-friendly appliance resources and cookware for an organized kosher home.</p><p class="charity-disclaimer"><strong>Important:</strong> A Sabbath Mode setting does not permit cooking on Shabbos. Model-specific certification, manufacturer directions and the halachic distinctions for Shabbos versus Yom Tov matter. Ask your Rav and check the current certifier listing before buying or using an appliance.</p><h2 class="observance-title">Sabbath Mode &amp; Kosher Kitchen Guidance</h2>' + resource_grid(appliance_guides) + '<h2 class="observance-title">Ovens, Ranges &amp; Major Appliances</h2>' + dept_disclosure + shop_dept_cards(appliance_retail) + '<h2 class="observance-title">Shabbos &amp; Kosher Kitchen Helpers</h2>' + shop_dept_cards(shabbos_kitchen_products) + '<h2 class="observance-title">Color-coded Cookware &amp; Kitchen Tools</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:750px;margin:20px auto"><div style="border:1px solid #ad322e;background:#fdf0ef;color:#8f2624;border-radius:8px;padding:14px 4px;font-size:18px;font-weight:600">RED<br>Fleishig<br><small>Meat</small></div><div style="border:1px solid #2B5C99;background:#eef4fb;color:#203F69;border-radius:8px;padding:14px 4px;font-size:18px;font-weight:600">BLUE<br>Milchig<br><small>Dairy</small></div><div style="border:1px solid #39794d;background:#eff7ee;color:#235732;border-radius:8px;padding:14px 4px;font-size:18px;font-weight:600">GREEN<br>Pareve<br><small>Neutral</small></div></div><p class="charity-intro">Use separate, clearly designated sets; color coding is an organizational aid, not a substitute for kosher preparation or kashering.</p>' + shop_dept_cards(color_cookware) + '<p><a class="collection-link" href="/keeping-kosher.html">More Keeping Kosher resources &rarr;</a> &nbsp;·&nbsp; <a class="collection-link" href="/">Return home</a></p></section>'
 page("shabbos-appliances.html", "Shabbos Appliances &amp; Kosher Kitchen", hero("A thoughtful Jewish kitchen", "Shabbos Appliances &amp; Kosher Kitchen", "Explore oven and appliance guides, warming tools, and red, blue and green kitchenware.") + appliance_page)
+
+# Warm, noncommercial introductory learning guides. A Rav guides the details and full observance.
+begin_kosher_resources = [
+    ("Start here", "Can I Go Kosher at My Own Pace?", "A compassionate explanation of making the transition while learning what full kosher observance requires.", "https://www.chabad.org/library/article_cdo/aid/1184892/jewish/Can-I-Go-Kosher-at-My-Own-Pace.htm"),
+    ("Kosher basics", "What Is Kosher? — OU Kosher", "Learn about kosher ingredients, permitted foods and separating meat and dairy.", "https://oukosher.org/what-is-kosher/"),
+    ("Kosher symbols", "cRc Acceptable Kashrus Agencies", "Look at the current official certification symbols and the Chicago Rabbinical Council’s recommendations.", "https://consumer.crckosher.org/acceptable-kashrus-agencies/"),
+    ("Kitchen preparation", "Koshering Your Kitchen — Chabad", "A guide to planning the transition and arranging separate kitchen equipment.", "https://www.chabad.org/library/article_cdo/aid/82667/jewish/The-Kosher-Kitchen.htm"),
+    ("Kosher kitchen advice", "cRc Kashering Guidance", "Learn which processes need guidance from your Rav before using previously non-kosher cookware.", "https://consumer.crckosher.org/consumer/kashering/"),
+    ("Food and products", "OU Kosher Product Search", "Check current kosher certification for specific products.", "https://oukosher.org/product-search/"),
+]
+begin_shabbos_resources = [
+    ("The meaning of Shabbos", "What Is Shabbat? — Chabad", "Read an introduction to the day of rest and its meaning and basic observance.", "https://www.chabad.org/library/article_cdo/aid/633659/jewish/Shabbat-What-Is-It.htm"),
+    ("Weekly preparation", "Shabbat A to Z", "Walk through preparation, the meals, observance, and ending Shabbos.", "https://www.chabad.org/library/article_cdo/aid/257569/jewish/Shabbat-A-to-Z.htm"),
+    ("Shabbos times", "MyZmanim", "Enter your ZIP code or city to find the local times for candle lighting and the end of Shabbos. Follow your community’s minhag.", "https://www.myzmanim.com/search.aspx?lang=en"),
+    ("Candle lighting", "How to Light Shabbat Candles", "Learn the blessings and preparation according to the relevant minhag.", "https://www.chabad.org/library/article_cdo/aid/110394/jewish/How.htm"),
+    ("Kiddush and meals", "A Short Guide to Shabbat Evening", "Learn about prayer, Kiddush, challah and the Friday night meal.", "https://www.chabad.org/library/article_cdo/aid/253218/jewish/A-Short-Guide-to-Shabbat-Evening.htm"),
+    ("Ending Shabbos", "Havdalah", "Learn the ceremony that marks the transition back to the weekday after Shabbos ends.", "https://www.chabad.org/library/article_cdo/aid/607594/jewish/Havdalah.htm"),
+]
+begin_kosher = """
+<section class="wrap charity-directory">
+  <p class="charity-intro">Welcome! If keeping kosher is new to you, you can begin learning today. You do not have to figure it out alone.</p>
+  <div class="charity-disclaimer" style="text-align:left;max-width:880px">
+    <h2 style="color:#203F69;font:600 23px/1.4 Jost,Arial,sans-serif;margin:0 0 10px">Where to Begin</h2>
+    <ol style="padding-left:24px;margin:0;font-size:17px;line-height:1.7">
+      <li><strong>Speak with a Rav.</strong> Ask a trusted Orthodox rabbi to help you understand the halachos and plan how to make your kitchen kosher.</li>
+      <li><strong>Learn to read food labels.</strong> Look for a reliable hechsher on the exact product package and check any questions with the certifying agency or your Rav.</li>
+      <li><strong>Separate meat and dairy.</strong> Designate separate dishes, cutlery, pots, pans and preparation tools. Color coding can make this easier: red for meat, blue for dairy and green for pareve.</li>
+      <li><strong>Prepare your kitchen with guidance.</strong> Some previously used equipment may need kashering or replacement. Ask before using it for kosher food.</li>
+    </ol>
+    <p style="margin:12px 0 0">These are starting points for learning, not a complete halachic checklist or a substitute for rabbinic guidance.</p>
+  </div>
+  <h2 class="observance-title">Trusted Resources for Your Next Steps</h2>
+  """ + resource_grid(begin_kosher_resources) + """
+  <p><a class="collection-link" href="/keeping-kosher.html">Explore kosher food and certification symbols &rarr;</a></p>
+  <p><a class="collection-link" href="/shabbos-appliances.html">Explore color-coded kitchen tools &rarr;</a></p>
+  <p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p>
+</section>
+"""
+page("begin-keeping-kosher.html", "How to Begin Keeping Kosher", hero("Keeping Kosher Made Simple", "How to Begin Keeping Kosher", "Practical first steps and trusted kashrus resources.") + begin_kosher)
+
+begin_shabbos = """
+<section class="wrap charity-directory">
+  <p class="charity-intro">Shabbos is a weekly gift of holiness, rest, prayer, family and Torah. If you are beginning to learn about keeping Shabbos, we're glad you're here.</p>
+  <div class="charity-disclaimer" style="text-align:left;max-width:880px">
+    <h2 style="color:#203F69;font:600 23px/1.4 Jost,Arial,sans-serif;margin:0 0 10px">Where to Begin</h2>
+    <ol style="padding-left:24px;margin:0;font-size:17px;line-height:1.7">
+      <li><strong>Learn the meaning and laws with a Rav.</strong> Ask a trusted Orthodox rabbi about the 39 categories of prohibited work and how to observe Shabbos fully.</li>
+      <li><strong>Prepare before Friday evening.</strong> Check your local Shabbos times, arrange kosher meals, challah, wine or grape juice, candles and household needs in advance.</li>
+      <li><strong>Welcome Shabbos.</strong> Light candles at the appropriate local time before Shabbos, following your minhag. Learn Kiddush and enjoy the Shabbos meals with family or community.</li>
+      <li><strong>Make space for holiness.</strong> Learn Torah, pray, rest, and spend time with loved ones. Refrain from prohibited work throughout Shabbos, including ordinary cooking, business and using electronics.</li>
+      <li><strong>End Shabbos with Havdalah.</strong> Check the local end time and learn the blessings and customs with your Rav.</li>
+    </ol>
+    <p style="margin:12px 0 0">These are introductory learning steps, not a complete guide to the halachos of Shabbos. Every detail matters; ask a Rav as you learn.</p>
+  </div>
+  <h2 class="observance-title">Trusted Resources for Your Next Steps</h2>
+  """ + resource_grid(begin_shabbos_resources) + """
+  <p><a class="collection-link" href="/tefillah-torah.html">Explore prayer and Torah learning &rarr;</a></p>
+  <p><a class="collection-link" href="/shabbos.html">Explore Shabbos and Yom Tov essentials &rarr;</a></p>
+  <p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p>
+</section>
+"""
+page("begin-keeping-shabbos.html", "How to Begin Keeping Shabbos", hero("Keeping Shabbos Made Simple", "How to Begin Keeping Shabbos", "Practical preparation, learning and community resources.") + begin_shabbos)
 
 def band(ey, h2, href, label):
     return f'<div class="band"><div class="wrap"><span class="ey">{ey}</span><h2>{h2}</h2><a href="{href}">{label}</a></div></div>'
@@ -679,6 +741,16 @@ home = """
     <section class="jewishness-directory" id="discover-jewishness" aria-labelledby="jewishness-title">
       <h2 id="jewishness-title">Discover Your Jewishness</h2>
       <p>Explore, learn, celebrate and connect. Choose a link to go straight to the part of our Jewish destination that interests you.</p>
+      <div class="beginner-guides" aria-label="Beginning a Jewish journey">
+        <a href="/begin-keeping-kosher.html" class="beginner-card">
+          <span class="beginner-picture beginner-kosher" aria-hidden="true"></span>
+          <span class="beginner-copy"><strong>How to Begin Keeping Kosher</strong><span>Keeping Kosher Made Simple. Learn the basics, symbols and kitchen preparation.</span><span class="beginner-action">Start here &rarr;</span></span>
+        </a>
+        <a href="/begin-keeping-shabbos.html" class="beginner-card">
+          <span class="beginner-picture beginner-shabbos" aria-hidden="true"></span>
+          <span class="beginner-copy"><strong>How to Begin Keeping Shabbos</strong><span>Keeping Shabbos Made Simple. Discover the beauty of Shabbos and how to prepare.</span><span class="beginner-action">Start here &rarr;</span></span>
+        </a>
+      </div>
       <div class="jewishness-links">
         <div class="jewishness-group">
           <h3>Learn &amp; Grow</h3>
