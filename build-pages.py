@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261229-all-holiday-shopping">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-active-category-links">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -109,7 +109,7 @@ charities = [
     ("Jewish United Fund", "Jewish community services and support for people in need.", "https://www.juf.org/donor-resources/", "Chicago area"),
     ("Chai Lifeline", "Support for children and families experiencing serious illness.", "https://www.chailifeline.org/support", "Health and family support"),
     ("Hatzalah", "Volunteer emergency medical services; choose a participating local branch.", "https://hatzalah.org/donate/", "Emergency medical care"),
-    ("Colel Chabad", "Food assistance and other humanitarian services for people in Israel.", "https://colelchabad.org/donate-2/", "Israel and food assistance"),
+    ("Colel Chabad", "Food assistance and other humanitarian services for people in Israel.", "https://colelchabad.org/ways-to-give/", "Israel and food assistance"),
     ("American Friends of Yad Eliezer / B'ezri", "Food support for struggling families in Israel.", "https://www.bezri.org/program_info.php?program_id=1", "Israel and food assistance"),
     ("Partners in Torah", "Torah study and Jewish learning opportunities.", "https://partnersintorah.org/donate", "Jewish education"),
 ]
@@ -122,7 +122,7 @@ charity_content = """
   <p class="charity-intro"><strong>Maaser kesafim</strong> is the Jewish practice of setting aside a tenth of eligible earnings for tzedakah. Please ask your own Rav for guidance on how to calculate maaser and which donations qualify. You can also give a donation of any amount.</p>
   <p class="charity-disclaimer">These are independent organizations. All gifts are made directly through their websites. Bitachon Judaica does not collect donations, receive commissions, or claim a partnership with these organizations. For tax deductibility, check with the organization or your tax adviser.</p>
   <div class="charity-grid">""" + charity_cards + """</div>
-  <div class="charity-resources"><a href="https://www.chabad.org/library/article_cdo/aid/5098313/jewish/How-to-Give-Maaser.htm" target="_blank" rel="external noopener">Learn more about giving maaser</a><span>•</span><a href="https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations" target="_blank" rel="external noopener">Verify nonprofit status</a></div>
+  <div class="charity-resources"><a href="https://outorah.org/p/50046" target="_blank" rel="external noopener">Learn more about giving maaser</a><span>•</span><a href="https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations" target="_blank" rel="external noopener">Verify nonprofit status</a></div>
   <p><a class="collection-link" href="/shop.html">Return to shopping &rarr;</a></p>
 </section>
 """
@@ -403,7 +403,7 @@ page("browse.html", "Browse gifts", f"""
   <nav class="catnav" id="pages" aria-label="Result pages"></nav>
 </section>
 <script src="/assets/store.js?v=20261022-compact"></script>
-<script src="/assets/browse.js"></script>
+<script src="/assets/browse.js?v=20261229-partner-collections"></script>
 """)
 directory = f"""
 <div class="wrap browse">
