@@ -65,6 +65,8 @@ FOOT = """</main>
 
 def page(filename, title, body, full_title=None):
     html = HEAD.format(title=title) + body + FOOT
+    if filename in ("index.html", "shop.html"):
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=1">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -243,9 +245,15 @@ shopping_groups = [
     ("tzedakah", "Tzedakah &amp; Maaser"),
 ]
 shopping_links = ""
-for key, label in shopping_groups:
+shopping_picture_links = ""
+for index, (key, label) in enumerate(shopping_groups):
     href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
+    sheet = index // 9 + 1
+    tile = index % 9
+    x, y = (tile % 3) * 50, (tile // 3) * 50
+    shopping_picture_links += f'<a href="{href}" data-group="{key}"><span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheet-{sheet}.webp);background-position:{x}% {y}%"></span><span class="category-label">{label}</span></a>'
+
 
 # Seasonal partner collections use our registered affiliate referral ID.
 # Prices and availability are intentionally checked at the retailer rather than cached here.
@@ -455,7 +463,8 @@ home = """
     <p style="text-align:center;color:#2B5C99;font-size:20px;line-height:1.5;margin:12px 0">Welcome to Bitachon Judaica!</p>
     <p class="home-kicker">Mezuzah covers, gifts, apparel, and Jewish art.</p>
     <h2 class="quick-title">Categories to Choose From</h2>
-    <nav class="quick" aria-label="Categories to Choose From">""" + shopping_links + """</nav>
+    <nav class="quick picture-categories" aria-label="Categories to Choose From">""" + shopping_picture_links + """</nav>
+    <p class="category-picture-note">Category images are illustrative. See products for actual items and availability.</p>
     <div id="search" class="searchwrap"></div>
   </div>
 </div>
@@ -569,7 +578,8 @@ page("browse.html", "Browse gifts", f"""
 directory = f"""
 <div class="wrap browse">
   <h1>Categories to Choose From</h1>
-  <nav class="shopping-groups" aria-label="Categories to Choose From">{shopping_links}</nav>
+  <nav class="shopping-groups picture-categories" aria-label="Categories to Choose From">{shopping_picture_links}</nav>
+  <p class="category-picture-note">Category images are illustrative. See products for actual items and availability.</p>
   <h2 class="catalog-group-title">Explore the full collection</h2>
 </div>
 """
