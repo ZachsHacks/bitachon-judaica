@@ -66,7 +66,7 @@ FOOT = """</main>
 def page(filename, title, body, full_title=None):
     html = HEAD.format(title=title) + body + FOOT
     if filename in ("index.html", "shop.html"):
-        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=1">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=2">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -462,6 +462,33 @@ home = """
   <div class="wrap">
     <p style="text-align:center;color:#2B5C99;font-size:20px;line-height:1.5;margin:12px 0">Welcome to Bitachon Judaica!</p>
     <p class="home-kicker">Mezuzah covers, gifts, apparel, and Jewish art.</p>
+    <section class="front-gift-finds" aria-labelledby="front-finds-title">
+      <span class="front-finds-eyebrow">Thoughtful finds for every occasion</span>
+      <h2 id="front-finds-title">Discover Something Special</h2>
+      <div class="front-finds-grid">
+        <a class="front-find-card" href="https://kosher-innovations.com/kosherlamp360/?wpam_id=8" target="_blank" rel="sponsored nofollow external noopener">
+          <div class="front-find-photo actual"><img src="https://kosher-innovations.com/wp-content/uploads/2024/01/360_pink-150x150.jpg" alt="Pink KosherLamp 360" width="150" height="150" decoding="async"></div>
+          <span class="front-find-name">KosherLamp&reg; 360</span><span class="front-find-cta">See product &rarr;</span>
+        </a>
+        <a class="front-find-card" href="/browse.html?group=jewelry">
+          <div class="front-find-photo inspiration" style="background-position:0% center" role="img" aria-label="Illustration of a gold Star of David necklace"></div>
+          <span class="front-find-name">Jewelry &amp; Treasures</span><span class="front-find-cta">Explore collection &rarr;</span>
+        </a>
+        <a class="front-find-card" href="/purim.html">
+          <div class="front-find-photo inspiration" style="background-position:50% center" role="img" aria-label="Illustrative Purim gift basket"></div>
+          <span class="front-find-name">Purim Gift Ideas</span><span class="front-find-cta">Explore collection &rarr;</span>
+        </a>
+        <a class="front-find-card" href="/passover.html">
+          <div class="front-find-photo inspiration" style="background-position:100% center" role="img" aria-label="Illustrative Pesach seder table gift"></div>
+          <span class="front-find-name">Pesach Essentials</span><span class="front-find-cta">Explore collection &rarr;</span>
+        </a>
+        <a class="front-find-card" href="https://kosher-innovations.com/toothbrush/?wpam_id=8" target="_blank" rel="sponsored nofollow external noopener">
+          <div class="front-find-photo actual"><img src="https://kosher-innovations.com/wp-content/uploads/2023/06/Toothbrush_2-150x150.png" alt="Kosher Innovations Shabbos toothbrushes" width="150" height="150" decoding="async"></div>
+          <span class="front-find-name">Shabbos Toothbrushes</span><span class="front-find-cta">See product &rarr;</span>
+        </a>
+      </div>
+      <p class="front-finds-note">Collection photos are illustrative gift ideas. Lamp and toothbrush photos show products from Kosher Innovations; we may earn a commission on qualifying purchases. Outside stores may display imagery that does not meet your personal shmiras einayim standards.</p>
+    </section>
     <h2 class="quick-title">Categories to Choose From</h2>
     <nav class="quick picture-categories" aria-label="Categories to Choose From">""" + shopping_picture_links + """</nav>
     <p class="category-picture-note">Category images are illustrative. See products for actual items and availability.</p>
