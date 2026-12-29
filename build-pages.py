@@ -20,7 +20,7 @@ NAV_GROUPS = [
         ("Sheitels &amp; Wigs", "/sheitels.html"),
         ("Maternity, Nursing &amp; Baby", "/maternity-baby.html"),
         ("Children's Gifts", "/browse.html?group=children"),
-        ("Personalized Gifts", "/browse.html?group=personalized"),
+        ("Personalized Gifts &amp; Custom Keepsakes", "/personalized-gifts.html"),
         ("Weddings &amp; Simchas", "/browse.html?group=simchas"),
         ("Gifts Under $25", "/browse.html?group=under25"),
         ("Luxury Gifts", "/browse.html?group=luxury"),
@@ -694,7 +694,7 @@ shopping_groups = [
     ("flash-cards", "Buy Jewish Flash Cards"),
     ("schools", "Jewish Schools &amp; Teachers"),
     ("music", "Jewish Music"),
-    ("personalized", "Personalized Gifts"),
+    ("personalized", "Personalized Gifts &amp; Custom Keepsakes"),
     ("simchas", "Weddings &amp; Simchas"),
     ("under25", "Gifts Under $25"),
     ("luxury", "Luxury Gifts"),
@@ -708,7 +708,7 @@ shopping_groups = [
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"unique-gifts": "/unique-gifts.html", "baby": "/maternity-baby.html", "mezuzahs": "/handmade.html", "books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
+    href = {"personalized": "/personalized-gifts.html", "unique-gifts": "/unique-gifts.html", "baby": "/maternity-baby.html", "mezuzahs": "/handmade.html", "books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
     original_keys = [k for k, _ in shopping_groups if k not in ("sheitels", "flash-cards", "schools", "unique-gifts")]
     original_index = original_keys.index(key) if key in original_keys else 0
@@ -1312,6 +1312,18 @@ unique_luxury = unique_selection(["Healing Prayer Wheel Necklace by Emily Rosenf
 unique_practical = unique_selection(["KosherLamp 360", "Shabbos Toothbrush", "Jewish Foods Kitchen Towel", "Mahjong Bowl with Heart Spoon", "Mahjong Kitchen Towel", "Full Circle Walnut Matchbox by Interplay Designs - (Choice of Design)"])
 unique_body = '<section class="wrap holiday-shop"><p class="charity-intro">What do you give someone who already has everything? Something wonderfully unexpected, personally meaningful, or simply fun.</p><nav class="gift-buttons" aria-label="Unique gift departments"><a href="#clever-gifts">Clever &amp; Fun Finds</a><a href="#personal-gifts">Personalized Treasures</a><a href="#unexpected-gifts">Unexpected Showpieces</a><a href="#useful-gifts">Practical Surprises</a></nav>'+dept_disclosure+music_learning_section("clever-gifts","Clever, Fun &amp; Conversation-Starters",unique_fun)+music_learning_section("personal-gifts","Personalized &amp; Meaningful Gifts",unique_personal)+music_learning_section("unexpected-gifts","Unusual Showpieces &amp; Collectibles",unique_luxury)+music_learning_section("useful-gifts","Surprisingly Useful Jewish Home Gifts",unique_practical)+'<p><a class="collection-link" href="/gifts.html">Explore hundreds more gifts &rarr;</a></p>'+dept_end+'</section>'
 page("unique-gifts.html","Unique Gifts for the Person Who Has Everything",hero("Delight them with something unexpected","For the Person Who Has Everything","Unique gifts, clever finds, personal keepsakes and extraordinary conversation pieces.")+unique_body)
+
+# Paid affiliate links only for personalized gifts; retailer takes care of production and delivery.
+personalized_items = [x for x in all_gift_items if x[4] and re.search(r"personaliz|custom hebrew|initial necklace|initial link|monogram",html.unescape(x[0]),re.I)]
+personalized_jewelry = [x for x in personalized_items if re.search(r"necklace|tallit clips",x[0],re.I)]
+personalized_kids = [x for x in personalized_items if re.search(r"puzzle|alef|sports|lion|rainbow|cars|wooden block|hearts mezuzah",x[0],re.I) and x not in personalized_jewelry]
+personalized_home = [x for x in personalized_items if x not in personalized_jewelry and x not in personalized_kids and "Marzipan" not in x[0]]
+personalized_apparel = [
+    mt_card("I Found the Afikomen — Add Your Name", "Personalize the child's printed Passover T-shirt with their name; choose size and preview the design.", "products/youth-short-sleeve-t-shirt"),
+    mt_card("Louelle — Embroidered Baby Bibs", "Compare embroidered names and font options on festive bibs. Check the current selection and availability.", "collections/louelle"),
+]
+personalized_body = '<section class="wrap holiday-shop"><p class="charity-intro">Make a gift truly theirs. Add a name, initials, a family name or a meaningful message. Choose from custom printing, embroidery, monograms, personalized art, jewelry and Judaica.</p><nav class="gift-buttons" aria-label="Personalized gift departments"><a href="#custom-clothing">Personalized Clothing &amp; Embroidery</a><a href="#custom-jewelry">Monograms &amp; Name Jewelry</a><a href="#custom-kids">Children &amp; Family</a><a href="#custom-judaica">Personalized Judaica &amp; Keepsakes</a></nav>'+dept_disclosure+'<div class="charity-disclaimer"><strong>How to personalize:</strong> Select the item, enter the names or wording directly on the retailer website, and confirm the spelling, size, customization method and delivery date before paying. For Hebrew spelling, confirm the exact letters and order. Custom orders are made and shipped by the retailer and may be final sale.</div>'+music_learning_section("custom-clothing","Personalized Clothing, Printed Sayings &amp; Embroidery",personalized_apparel)+music_learning_section("custom-jewelry","Monogrammed &amp; Personalized Name Jewelry",personalized_jewelry)+music_learning_section("custom-kids","Personalized Gifts for Children &amp; Families",personalized_kids)+music_learning_section("custom-judaica","Personalized Judaica, Art &amp; Custom Keepsakes",personalized_home)+'<p><a class="holiday-all" href="https://moderntribe.com/collections/personalized-gifts?aff=324" target="_blank" rel="sponsored nofollow external noopener">Browse the complete personalized gift collection &rarr;</a></p><p><a class="collection-link" href="/bulk.html">Need custom embroidered, printed or stamped gifts for a group? Explore bulk &amp; custom orders &rarr;</a></p>'+dept_end+'</section>'
+page("personalized-gifts.html","Personalized Gifts &amp; Custom Keepsakes",hero("Make the gift uniquely theirs","Personalized Gifts &amp; Custom Keepsakes","Names, monograms, printed sayings, embroidery, personalized Judaica and meaningful keepsakes.")+personalized_body)
 
 # ---- Bulk: direct retailer shopping and a no-obligation referral quote request ----
 bulk_affiliates = [
