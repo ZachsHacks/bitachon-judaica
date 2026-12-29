@@ -102,6 +102,78 @@ book_cards = ''.join(f'<a href="https://moderntribe.com/{path}?aff=324" target="
 page("books.html", books_title, hero("Jewish learning", books_title, "Explore books for Jewish life, children and Yom Tov.") +
     '<section class="gift-discovery"><div class="wrap"><p class="holiday-disclosure">These books are affiliate recommendations. Check the retailer for edition, current price, and availability. Bitachon Judaica may earn a commission on qualifying purchases.</p><nav class="gift-buttons" aria-label="Jewish books">'+book_cards+'</nav><p><a class="collection-link" href="/contact.html">Looking for a particular sefer? Tell us.</a></p></div></section>')
 
+# New curated departments: affiliate products and clearly labeled direct retailer links.
+def shop_dept_cards(items):
+    return '<div class="holiday-grid">' + ''.join(
+        f'<article class="holiday-item"><h2>{title}</h2><p>{desc}</p><a href="{url}" target="_blank" rel="{"sponsored nofollow external noopener" if aff else "external noopener"}">View selection &amp; current price &rarr;</a><small>{seller} · {"Affiliate link" if aff else "Direct retailer link (no commission)"}</small></article>'
+        for title, desc, url, seller, aff in items
+    ) + '</div>'
+def mt_card(title, desc, path):
+    return (title, desc, 'https://moderntribe.com/' + path + '?aff=324', 'ModernTribe', True)
+def direct_card(title,desc,url,seller):
+    return (title,desc,url,seller,False)
+def dept_section(title,items):
+    return f'<h2 class="observance-title">{title}</h2>' + shop_dept_cards(items)
+dept_disclosure = '<p class="holiday-disclosure">Shop directly with the listed retailer for current prices, product details and delivery. Bitachon Judaica may earn a commission on qualifying purchases through links labeled affiliate. Direct retailer links are provided for convenience and do not earn us commission.</p>'
+dept_end = '<p><a class="holiday-all" href="/shop.html">Return to all categories &rarr;</a></p>'
+
+tallis_items = [
+    mt_card("Blue Woven Striped Tallit", "An affordable starting option for this collection; cotton blend with matching bag and kippah.", "products/blue-embroidered-tallit-with-atara-and-woven-stripes"),
+    mt_card("Black and Silver Shvotim Tallis", "Traditional striped design by Zion Tallis; choose the appropriate size.", "products/black-and-silver-stripe-shvotim-talis"),
+    mt_card("Blue and Silver Shvotim Tallis", "Explore the two sizes of this woven tallis by Zion Tallis.", "products/blue-and-silver-stripe-shvotim-talis"),
+    mt_card("Choshen Tallit", "A premium artisan design by Goren Judaica.", "products/choshen-tallit"),
+    mt_card("Watercolor Pomegranate Tallit", "Fine artisan tallis with decorative beading for a special occasion.", "products/watercolor-pomegranate-with-seafoam-beading-tallit"),
+    mt_card("Browse All Tallis Options", "Compare styles, materials and prices across the full collection.", "collections/tallis"),
+]
+tefillin_items = [
+    direct_card("Basic Ashkenazi Tefillin", "An entry-level set from a specialist retailer. Confirm the writing style, handedness and certification.", "https://mezuzahstore.com/products/basic-kosher-tefillin", "Mezuzah Store"),
+    direct_card("Mehudar Gassot Ashkenazi Tefillin", "A premium set; review the retailer’s exact details and supervision.", "https://mezuzahstore.com/products/mehudar-tefillin", "Mezuzah Store"),
+    direct_card("Compare Tefillin Sets", "Browse Ashkenazi, Sephardi and Chabad options, including Gassot, bar mitzvah sets and accessories.", "https://mezuzahstore.com/collections/tefillin", "Mezuzah Store"),
+]
+page("tallis-tefillin.html","Tallis &amp; Tefillin",hero("Prayer essentials","Tallis &amp; Tefillin","Explore everyday and premium choices, from first purchases to meaningful gifts.") + '<section class="wrap holiday-shop">'+dept_disclosure+'<p class="holiday-disclosure">Ask your Rav or a trusted sofer which tallis and tefillin meet your minhag and halachic requirements. Confirm Kashrus and the actual product specifications before purchase.</p>'+dept_section("Tallis",tallis_items)+dept_section("Tefillin",tefillin_items)+dept_end+'</section>')
+
+music_items = [
+    direct_card("Buy Jewish Albums &amp; Downloads", "Shop Jewish music for children and adults, including albums, CDs, USBs and licensed downloads.", "https://mostlyshop.com/pages/music", "Mostly Music"),
+    direct_card("Yiddish Music", "Shop Yiddish albums and USB collections.", "https://mostlyshop.com/collections/yiddish-music", "Mostly Music"),
+    direct_card("Cantorial Music", "Browse chazzanus and cantorial recordings available for purchase.", "https://mostlyshop.com/collections/cantorial", "Mostly Music"),
+    direct_card("Music Players &amp; Electronics", "Compare listening devices and music accessories for the home and travel.", "https://mostlyshop.com/collections/all-electronics", "Mostly Music"),
+    direct_card("24Six Music &amp; Family Audio", "Jewish music, stories, and podcasts through the official streaming service.", "https://24six.app/", "24Six"),
+    direct_card("24Six Solo SELECT", "Explore a dedicated player and the available subscription options.", "https://shop.24six.app/products/24six-solo-select", "24Six"),
+    direct_card("Naki Screen-Free Audio", "Jewish music, children's stories, Torah shiurim and screen-free listening devices.", "https://naki.audio/", "Naki"),
+    direct_card("Spotify", "General streaming service, not exclusively Jewish. Search for your favorite Jewish artists and albums; subscriptions do not purchase individual recordings.", "https://www.spotify.com/us/premium/", "Spotify"),
+]
+page("jewish-music.html","Jewish Music",hero("Listen and learn","Jewish Music","Music, stories and audio for the Jewish family.")+'<section class="wrap holiday-shop">'+dept_disclosure+dept_section("Buy Music &amp; Listening Devices", music_items[:4])+dept_section("Streaming Services &amp; Players", music_items[4:])+dept_end+'</section>')
+
+education_letters = [
+    mt_card("Magnetic Hebrew Alphabet Kit", "Practice letters and sounds; suitable for Hebrew learners of different ages.", "products/magnetic_hebrew_alphabet_kit"),
+    mt_card("Alef-Beis Blocks and Train Set", "Hands-on letter learning through wooden blocks and play.", "products/alef-bet-blocks-and-train-set"),
+    mt_card("Personalized Hebrew Name Puzzle", "Learn to recognize Hebrew letters in a child’s own name.", "products/personalized_hebrew_name_puzzle"),
+    direct_card("Alef-Beis &amp; Rashi Script Materials","Classroom flashcards, charts, script and reading aids.", "https://yeshivasupplies.com/aleph-bais-learning-materials/", "Yeshiva Supplies"),
+]
+education_middos = [
+    mt_card("It's a Mitzvah! Board Book", "Introduce little children to kindness and everyday good deeds.", "products/its-a-mitzvah-board-book"),
+    mt_card("It's a Mitzvah! Baby Book", "A first introduction to mitzvos, respect and doing good.", "products/its-a-mitzvah-baby-book"),
+    direct_card("Journey to the Land of Anger", "An illustrated children’s story about middos and derech eretz.", "https://menuchapublishers.com/products/journey-to-the-land-of-anger", "Menucha Publishers"),
+    direct_card("Brachos, Middos &amp; Mitzvos", "Explore stickers, posters, good-deed charts and learning resources.", "https://yeshivasupplies.com/brochos-middos-mitzvos/", "Yeshiva Supplies"),
+]
+education_posters = [
+    mt_card("Colorful Alef-Beis Poster", "A bright personalized Hebrew alphabet chart for a child’s room.", "products/personalized-alef-bet-colorful"),
+    direct_card("Jewish Classroom Posters", "Hebrew alphabet, holidays, parsha, maps and classroom displays.", "https://www.tjssc.com/jewish-israeli-classroom-posters/", "Benny's Educational Toys"),
+]
+education_play = [
+    mt_card("Jewish Holiday Activity Book", "Interactive cloth book introducing the holidays through play.", "products/jewish-holiday-book"),
+    mt_card("Soft Shabbos Play Set", "Pretend-play Shabbos meal for young children.", "products/soft-shabbat-play-set-ages-3"),
+    mt_card("JET Jewish Educational Toys", "Explore games, puzzles, play sets and Jewish educational activities.", "collections/jet"),
+    mt_card("Jewish Toys, Games &amp; Crafts", "Activities for home, classroom and Yom Tov.", "collections/toys-and-crafts"),
+]
+education_torah = [
+    mt_card("Jewish Books", "Books for children, adults and family learning.", "collections/jewish-books"),
+    direct_card("Chumash with Rashi", "Compare Torah text and commentary editions for different levels of study.", "https://korenpub.com/collections/humash-rashi", "Koren Publishers"),
+    direct_card("The Steinsaltz Chumash", "Hebrew and English Torah text and explanatory commentary.", "https://korenpub.com/collections/hebrew-english-humash/products/the-steinsaltz-humash-2nd-editionhardcoverlarge", "Koren Publishers"),
+]
+page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">For Jewish schools and groups &rarr;</a></p>'+dept_end+'</section>')
+
+
 # A community service, deliberately separate from the affiliate shopping program.
 charities = [
     ("ChesedChicago", "Local food, household essentials, and family assistance.", "https://www.chesedchicago.org/donate", "Chicago area"),
@@ -145,6 +217,7 @@ SURI_AMAZON_RECOMMENDATION = """
 # Shopping shortcuts use the existing catalog without changing product records.
 shopping_groups = [
     ("books", "Seforim &amp; Jewish Books"),
+    ("tallis-tefillin", "Tallis &amp; Tefillin"),
     ("shabbos", "Shabbos &amp; Yom Tov"),
     ("holidays", "Jewish Holidays &amp; Observances"),
     ("mezuzahs", "Mezuzahs"),
@@ -154,6 +227,8 @@ shopping_groups = [
     ("clothing", "Clothing &amp; Accessories"),
     ("baby", "Baby &amp; Pregnancy"),
     ("children", "Children's Gifts"),
+    ("learning", "Jewish Learning &amp; Education"),
+    ("music", "Jewish Music"),
     ("personalized", "Personalized Gifts"),
     ("simchas", "Weddings &amp; Simchas"),
     ("under25", "Gifts Under $25"),
@@ -162,7 +237,7 @@ shopping_groups = [
 ]
 shopping_links = ""
 for key, label in shopping_groups:
-    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html"}.get(key, f"/browse.html?group={key}")
+    href = {"books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "music": "/jewish-music.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
 
 # Seasonal partner collections use our registered affiliate referral ID.
