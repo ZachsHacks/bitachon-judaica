@@ -7,6 +7,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 NAV_GROUPS = [
     ("Gifts &amp; Judaica", [
         ("Jewish Gift Catalog", "/gifts.html"),
+        ("Unique Gifts for the Person Who Has Everything", "/unique-gifts.html"),
         ("Seforim &amp; Jewish Books", "/books.html"),
         ("Tallis &amp; Tefillin", "/tallis-tefillin.html"),
         ("Shabbos &amp; Yom Tov", "/shabbos.html"),
@@ -697,6 +698,7 @@ shopping_groups = [
     ("simchas", "Weddings &amp; Simchas"),
     ("under25", "Gifts Under $25"),
     ("luxury", "Luxury Gifts"),
+    ("unique-gifts", "Unique Gifts for the Person Who Has Everything"),
     ("tzedakah", "Tzedakah &amp; Maaser"),
     ("tefillah-torah", "Tefillah &amp; Torah Learning"),
     ("keeping-kosher", "Keeping Kosher &amp; Kosher Food"),
@@ -706,14 +708,16 @@ shopping_groups = [
 shopping_links = ""
 shopping_picture_links = ""
 for index, (key, label) in enumerate(shopping_groups):
-    href = {"baby": "/maternity-baby.html", "mezuzahs": "/handmade.html", "books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
+    href = {"unique-gifts": "/unique-gifts.html", "baby": "/maternity-baby.html", "mezuzahs": "/handmade.html", "books": "/books.html", "shabbos": "/shabbos.html", "tzedakah": "/tzedakah.html", "holidays": "/holidays.html", "tallis-tefillin": "/tallis-tefillin.html", "learning": "/jewish-learning.html", "flash-cards": "/shop-flash-cards.html", "schools": "/jewish-schools.html", "sheitels": "/sheitels.html", "music": "/jewish-music.html", "tefillah-torah": "/tefillah-torah.html", "keeping-kosher": "/keeping-kosher.html", "shul-directory": "/shul-directory.html", "shabbos-appliances": "/shabbos-appliances.html"}.get(key, f"/browse.html?group={key}")
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
-    original_keys = [k for k, _ in shopping_groups if k not in ("sheitels", "flash-cards", "schools")]
+    original_keys = [k for k, _ in shopping_groups if k not in ("sheitels", "flash-cards", "schools", "unique-gifts")]
     original_index = original_keys.index(key) if key in original_keys else 0
     sheet = original_index // 9 + 1
     tile = original_index % 9
     x, y = (tile % 3) * 50, (tile // 3) * 50
-    if key == "sheitels":
+    if key == "unique-gifts":
+        picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-unique-gifts.svg);background-size:cover;background-position:center"></span>'
+    elif key == "sheitels":
         picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-sheitels.svg);background-size:cover;background-position:center"></span>'
     elif key == "flash-cards":
         picture = '<span class="category-picture" aria-hidden="true" style="background-image:url(/assets/category-flash-cards.svg);background-size:cover;background-position:center"></span>'
@@ -1297,6 +1301,17 @@ mezuzah_collection = [item for item in all_gift_items if re.search(r"mezu[zs]",h
 other_handmade_gifts = [item for item in all_gift_items if item not in mezuzah_collection and re.search(r"handmade|hand-painted|hand painted|handcrafted",html.unescape(item[0]),re.I)][:16]
 handmade_body = '<section class="wrap holiday-shop"><p class="charity-intro">Explore beautiful mezuzah cases and Jewish artisan gifts from independent retailers, along with available original Bitachon Judaica handmade pieces.</p><nav class="gift-buttons" aria-label="Handmade Jewish items"><a href="#retailer-mezuzahs">Browse the Mezuzah Collection</a><a href="#artisan-gifts">More Handmade &amp; Artisan Gift Ideas</a><a href="#original-handmade">Original Handmade Pieces</a></nav><p class="holiday-disclosure">Retailer listings are fulfilled by the seller. Confirm materials and whether an item is actually handmade in its product description. Mezuzah cases do not generally include a kosher scroll; confirm the exact contents and ask your Rav or sofer about the parchment.</p>'+dept_disclosure+'<h2 class="observance-title" id="retailer-mezuzahs">Mezuzahs &amp; Mezuzah Cases from Retailers</h2><p><a class="holiday-all" href="https://moderntribe.com/collections/mezuzah-cases?aff=324" target="_blank" rel="sponsored nofollow external noopener">Explore all ModernTribe mezuzah cases &rarr;</a></p>'+shop_dept_cards(mezuzah_collection)+'<h2 class="observance-title" id="artisan-gifts">Handmade &amp; Artisan Gift Ideas</h2>'+shop_dept_cards(other_handmade_gifts)+'<h2 class="observance-title" id="original-handmade">Original Bitachon Judaica Handmade Pieces</h2><p class="holiday-disclosure">Our existing one-of-a-kind pieces are a limited collection; availability must be confirmed before ordering. We do not promise to make new pieces or accept custom manufacturing orders. Ask about the item pictured.</p><div id="handmade-products" class="cats"></div><p><a class="collection-link" href="/shop.html">View all shopping categories &rarr;</a></p></section><script src="/assets/store.js?v=20261229-handmade"></script><script>BJStore.renderHandmade("handmade-products");</script>'
 page("handmade.html", "Handmade Jewish Items &amp; Mezuzahs", hero("Beautiful Jewish craftsmanship", "Handmade Jewish Items &amp; Mezuzahs", "Browse many retailer mezuzah cases, artisan gifts and the limited original handmade collection.") + handmade_body)
+
+# Curated unusual gifts using the existing approved retailer product links.
+def unique_selection(titles):
+    lookup = {html.unescape(x[0]): x for x in all_gift_items if x[4]}
+    return [lookup[t] for t in titles]
+unique_fun = unique_selection(["Jewish Wisdom Ball", "Yiddish Word Magnets", "Two Jews Three Opinions Game", "Yiddish Insults Mug", "Kvetch Notepad", "The 100 Most Jewish Foods: 500-Piece Circular Puzzle", "Handmade Star of David Kaleidoscope by Israel Museum", "Pawsitively Jewish 2027 Dog Calendar"])
+unique_personal = unique_selection(["Personalized Hebrew Name Puzzle", "Personalized Alef-Beis Print", "Song of Songs 3:4 Personalized Love Heart Print", "Personalized Mosaic Blessing for a Daughter Print", "Personalized Potato Latkes Hanukkah Platter With Family Name", "Hebrew Small Initial Link Necklace - (Sterling Silver, Gold-Plated or Two-Tone)"])
+unique_luxury = unique_selection(["Healing Prayer Wheel Necklace by Emily Rosenfeld", "Seven Species Lazy Susan", "Ancient Israel Coin Dreidel", "24k Gold and Silver-Plated Carousel Dreidel", "Pro Baseball Bat Menorah", "Darth Vader PEZuzah", "Handmade Walnut Challah Tray", "Porcelain Blue Bird Menorah"])
+unique_practical = unique_selection(["KosherLamp 360", "Shabbos Toothbrush", "Jewish Foods Kitchen Towel", "Mahjong Bowl with Heart Spoon", "Mahjong Kitchen Towel", "Full Circle Walnut Matchbox by Interplay Designs - (Choice of Design)"])
+unique_body = '<section class="wrap holiday-shop"><p class="charity-intro">What do you give someone who already has everything? Something wonderfully unexpected, personally meaningful, or simply fun.</p><nav class="gift-buttons" aria-label="Unique gift departments"><a href="#clever-gifts">Clever &amp; Fun Finds</a><a href="#personal-gifts">Personalized Treasures</a><a href="#unexpected-gifts">Unexpected Showpieces</a><a href="#useful-gifts">Practical Surprises</a></nav>'+dept_disclosure+music_learning_section("clever-gifts","Clever, Fun &amp; Conversation-Starters",unique_fun)+music_learning_section("personal-gifts","Personalized &amp; Meaningful Gifts",unique_personal)+music_learning_section("unexpected-gifts","Unusual Showpieces &amp; Collectibles",unique_luxury)+music_learning_section("useful-gifts","Surprisingly Useful Jewish Home Gifts",unique_practical)+'<p><a class="collection-link" href="/gifts.html">Explore hundreds more gifts &rarr;</a></p>'+dept_end+'</section>'
+page("unique-gifts.html","Unique Gifts for the Person Who Has Everything",hero("Delight them with something unexpected","For the Person Who Has Everything","Unique gifts, clever finds, personal keepsakes and extraordinary conversation pieces.")+unique_body)
 
 # ---- Bulk: direct retailer shopping and a no-obligation referral quote request ----
 bulk_affiliates = [
