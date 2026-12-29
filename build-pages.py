@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261229-partner-status">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-holiday-collections">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -26,7 +26,7 @@ window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https:
 <script src="/assets/external-links.js" defer></script>
 </head>
 <body>\n
-<div class="shabbos-notice" data-persistent-notice role="note" aria-label="Shabbos and Yom Tov observance">OUR SHOP IS CLOSED FOR SHABBOS AND YOM TOV. PLEASE VISIT US AGAIN AFTERWARD.</div>
+<div class="shabbos-notice" data-persistent-notice role="note" aria-label="Shabbos and Yom Tov observance">OUR SHOP IS CLOSED ON SHABBOS AND YOM TOV. PLEASE VISIT US AGAIN AFTERWARD.</div>
 <div class="local-zmanim-notice" role="region" aria-label="Local Shabbos and Yom Tov times" style="padding:9px 16px;background:#eef4fb;color:#26303C;font-family:Jost,sans-serif;font-size:clamp(18px,2vw,21px);line-height:1.5;text-align:center;border-bottom:1px solid #B8923D">
   <span>Enter your ZIP code or city at <a href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="noopener" style="color:#203F69;font-weight:600;text-decoration:underline;text-underline-offset:3px">MyZmanim.com</a> for Shabbos and Yom Tov times.</span>
 </div>
@@ -144,6 +144,92 @@ for key, label in shopping_groups:
     href = "/books.html" if key == "books" else f"/browse.html?group={key}"
     shopping_links += f'<a href="{href}" data-group="{key}">{label}</a>'
 
+
+# Seasonal partner collections use our registered affiliate referral ID.
+# Prices and availability are intentionally checked at the retailer rather than cached here.
+holiday_collections = [
+    {
+        "slug": "purim", "title": "Purim", "sub": "Festive gifts, costumes, and activities",
+        "collection": "purim",
+        "items": [
+            ("Rainbow Hamantaschen Pin", "rainbow-hamantaschen-pin", "A colorful little Purim gift."),
+            ("Purim Painting Set", "purim-plaster-painting-set-for-kids", "A holiday craft for children."),
+            ("Happy Purim Balloons", "happy-purim-balloon-banner", "Festive decoration for the celebration."),
+            ("Purim Baby Onesie", "purim-costume-baby-oneise", "A playful outfit for the youngest guests."),
+            ("Purim Youth T-Shirt", "purim-costume-youth-short-sleeve-t-shirt", "A fun holiday outfit for children."),
+            ("Jewish Holiday Book", "jewish-holiday-book", "An activity book for family learning."),
+            ("Reusable Gift Bags", "moderntribe-gift-bags-set-of-four", "Dress up a thoughtful mishloach manot gift."),
+            ("Jewish Foods Kitchen Towel", "jewish-foods-kitchen-towel", "A practical gift for a host."),
+        ],
+    },
+    {
+        "slug": "passover", "title": "Passover (Pesach)", "sub": "Seder essentials, gifts, and family activities",
+        "collection": "passover",
+        "items": [
+            ("Seder Traditions Melamine Plate", "seder-traditions-melamine-seder-plate", "A practical centerpiece for the Seder table."),
+            ("Soft Blue Porcelain Matzah Plate", "handmade-porcelain-matzah-plate", "A serving piece for the matzah."),
+            ("Express Haggadah", "express-haggadah-1", "Review the edition and format on the retailer’s page."),
+            ("Express Haggadah Set of 10", "express-haggadah-set-of-10", "A multipack for groups; review the edition."),
+            ("Acrylic Matzah Box", "acrylic-passover-matzah-box-by-sketch-blue-studio", "An acrylic container for your Seder table."),
+            ("10 Plagues Coasters", "10-plagues-passover-coasters-set-of-11", "A conversation starter at the Seder."),
+            ("Matzah Blanket", "matzah-blanket", "A cozy, playful Passover-themed gift."),
+            ("Matzah Ballers Jersey", "matzah-ballers-unisex-sports-jersey", "A lighthearted holiday outfit."),
+            ("Spode Seder Plate", "spode-seder-plate", "A traditional table gift."),
+            ("Gold and Blue Glass Seder Plate", "24k-gold-blue-seder-plate-by-israel-museum", "A decorative special-occasion gift."),
+            ("Wicked Afikomen Bag", "wicked-afikomen-bag", "A playful accessory for the Seder."),
+            ("Value Seder Plates — Case of 24", "melamine_seder_plate", "A multipack for school and community events."),
+
+        ],
+    },
+    {
+        "slug": "sukkos", "title": "Sukkos", "sub": "Sukkah décor, table gifts, and holiday essentials",
+        "collection": "sukkot",
+        "items": [
+            ("Premium Esrog & Lulav Set", "etrog-lulav-set", "Check the retailer for seasonal availability."),
+            ("Standard Esrog & Lulav Set", "etrog-lulav-set-from-israel", "Check current availability and shipping."),
+            ("Jewish Blessing Hamsa Garland", "jewish-blessing-hamsa-garland", "A decorative garland for the holiday."),
+            ("Star of David Tealight Holder", "star-shaped-tealight-candle-holder", "A decorative piece for the table."),
+            ("Blue Hamsa Serving Set", "bohemian-blue-hamsa-dipping-and-serving-set", "A shared serving piece for a holiday meal."),
+            ("Blue Marble Challah Board", "blue-marble-glass-challah-board", "A table accessory for Yom Tov."),
+            ("Floral Challah Cover", "embroidered-floral-and-birds-challah-cover-by-yair-emanuel-gold", "An embroidered table accessory."),
+            ("Star of David Serving Platter", "spode-oval-star-of-david-platter", "A serving piece for a festive meal."),
+        ],
+    },
+    {
+        "slug": "shabbos", "title": "Shabbos", "sub": "Candles, Kiddush cups, challah boards, and more",
+        "collection": "shabbat",
+        "items": [
+            ("Personalized Wood Challah Board", "tri-color-wood-challah-board-mixed-wood", "Explore engraving and wood options."),
+            ("Woman of Valor Candle Holders", "women-of-valor-candleholders-gold", "An elegant gift for the Shabbos table."),
+            ("Hammered Shabbos Candlesticks", "medium-silver-nickel-hammered-candlesticks-by-yair-emanuel", "A classic pair of candle holders."),
+            ("Hand-Painted Shabbos Candles", "hand-painted-sunset-shabbat-candles-pack-of-4", "A colorful set of candles."),
+            ("Glass Kiddush Cup & Candlestick Set", "shabbat-set", "Explore the coordinated glass pieces."),
+            ("Embroidered Floral Challah Cover", "embroidered-floral-and-birds-challah-cover-by-yair-emanuel-gold", "An embroidered cover for the table."),
+            ("Pink Oak Street Kiddush Cup", "pink-oak-street-kiddush-cup-by-kate-spade-new-york", "A modern Kiddush cup for the Shabbos table."),
+            ("Ocean Waves Shabbos Candles", "ocean-waves-shabbat-candles-12-pack-12-pack", "A decorative candle set."),
+        ],
+    },
+]
+
+def moderntribe_link(path):
+    return "https://moderntribe.com/" + path + "?aff=324"
+
+def holiday_home_links():
+    return '<div class="season-links">' + ''.join(
+        f'<a class="season-card" href="/{h["slug"]}.html"><strong>{h["title"]}</strong><span>{h["sub"]}</span><span class="season-action">Explore collection &rarr;</span></a>'
+        for h in holiday_collections
+    ) + '</div>'
+
+season_section = '<section class="season-section"><div class="wrap"><h2>Shop Shabbos &amp; Yom Tov</h2>' + holiday_home_links() + '</div></section>'
+
+for h in holiday_collections:
+    cards = ''.join(f'<article class="holiday-item"><h2>{label}</h2><p>{desc}</p><a href="{moderntribe_link("products/"+slug)}" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by ModernTribe</small></article>' for label, slug, desc in h["items"])
+    full_collection = f'<a class="holiday-all" href="{moderntribe_link("collections/"+h["collection"])}" target="_blank" rel="sponsored nofollow external noopener">Browse all {h["title"]} products at ModernTribe &rarr;</a>'
+    extra = ''
+    if h["slug"] == "shabbos":
+        extra = '<div class="holiday-grid"><article class="holiday-item"><h2>KosherLamp® 360</h2><p>Compact Shabbos lamp with color options.</p><a href="https://kosher-innovations.com/kosherlamp360/?wpam_id=8" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by Kosher Innovations</small></article><article class="holiday-item"><h2>Shabbos Toothbrush</h2><p>See the manufacturer’s product details and options.</p><a href="https://kosher-innovations.com/toothbrush/?wpam_id=8" target="_blank" rel="sponsored nofollow external noopener">See price &amp; availability &rarr;</a><small>Sold by Kosher Innovations</small></article></div>'
+    page(h["slug"]+".html", h["title"], hero("Holiday shopping", h["title"], h["sub"]) + '<section class="wrap holiday-shop"><p class="holiday-disclosure">These are affiliate recommendations. Bitachon Judaica may earn a commission on qualifying purchases. The retailer provides current prices, checkout, shipping and returns. Please confirm availability and suitability with the retailer before ordering.</p>' + full_collection + '<div class="holiday-grid">' + cards + '</div>' + extra + '<a class="holiday-all" href="/shop.html">Continue shopping at Bitachon Judaica &rarr;</a></section>')
+
 home = """
 <div class="home-hero">
   <div class="wrap">
@@ -154,6 +240,7 @@ home = """
     <div id="search" class="searchwrap"></div>
   </div>
 </div>
+""" + season_section + """
 
 <section class="gift-discovery" aria-label="Explore gifts on Amazon and Etsy">
   <div class="wrap">
@@ -313,7 +400,7 @@ directory = f"""
   <h2 class="catalog-group-title">Explore the full collection</h2>
 </div>
 """
-shop = (directory + grid(None)
+shop = (season_section + directory + grid(None)
         + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote"))
 page("shop.html", "Shop", shop)
 
