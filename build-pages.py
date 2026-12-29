@@ -926,7 +926,7 @@ home = """
           <a href="/shul-directory.html">Donate or Add Your Favorite Shul <span aria-hidden="true">&rarr;</span></a>
           <a href="/gifts.html">Find Something Special — Gift Catalog <span aria-hidden="true">&rarr;</span></a>
           <a href="/shop.html">All Shopping Categories <span aria-hidden="true">&rarr;</span></a>
-          <a href="/bulk.html">Jewish Schools &amp; Organizations <span aria-hidden="true">&rarr;</span></a>
+          <a href="/bulk.html">Bulk &amp; Custom Orders for Schools, Shuls &amp; Groups <span aria-hidden="true">&rarr;</span></a>
           <a href="/contact.html">Looking for Something? Tell Us <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
@@ -1103,25 +1103,71 @@ about = """
 """
 page("about.html", "Our Story", about)
 
-# ---- Bulk ----
-bulk = hero("Schools, Shuls &amp; Organizations", "Bulk &amp; Custom Orders",
-            "Custom tees and gifts for your group, in any quantity.") + """
-<div class="prose">
-  <p>Outfitting a school, shul, camp, or organization? We produce custom apparel and gifts in any size run, with personal guidance from the first idea to the final box. Tell us what you are celebrating and we will make it simple.</p>
-</div>
-<div class="btn-row"><a class="btn" href="/contact.html">Request a Quote</a></div>
+# ---- Bulk: direct retailer shopping and a no-obligation referral quote request ----
+bulk_affiliates = [
+    mt_card("Personalized Jewish Gifts", "For simchas, weddings, family gifts and recognition. Personalization is arranged with the seller.", "collections/personalized-gifts"),
+    mt_card("Jewish Corporate &amp; Organization Gifts", "Explore gifts for employees, supporters, schools and congregations. Confirm quantity and delivery with the seller.", "collections/corporate-gifts"),
+    ("Shabbos Lamps &amp; Practical Gifts", "Shop Shabbos lamps for families and gift programs. Confirm the available quantities and shipping before placing a large order.", "https://kosher-innovations.com/product-category/kosherlamp/?wpam_id=8", "Kosher Innovations", True),
+]
+bulk = hero("Schools, Shuls, Businesses &amp; Organizations", "Bulk &amp; Custom Orders", "Group gifts, school supplies, event favors, personalized Judaica and custom apparel.") + r"""
+<section class="wrap holiday-shop">
+  <div class="charity-disclaimer" style="text-align:left;max-width:900px">
+    <h2 style="font:600 24px/1.35 Jost,Arial,sans-serif;color:#203f69;margin:0 0 8px">A simple way to order for your group</h2>
+    <ol style="margin:0;padding-left:24px;font:400 18px/1.65 Jost,Arial,sans-serif">
+      <li>Choose an existing retailer link below, or tell us what you need for a larger or more customized project.</li>
+      <li>For a special quote, we look for a suitable supplier. It is an inquiry, not an order or a guarantee of availability.</li>
+      <li>If a suitable supplier is available, the supplier provides your quote, artwork proofs if needed, payment instructions, delivery and return terms. You approve and pay the supplier directly.</li>
+      <li>The supplier produces, packs and ships directly to your chosen destination. Bitachon Judaica does not collect deposits or hold inventory for these requests.</li>
+    </ol>
+    <p style="margin:10px 0 0;font-size:16px">We may earn a commission from qualifying retailer-link purchases or agreed supplier referrals. Custom-project availability, minimums, volume rates, and commission-eligible terms must be confirmed before any order; we cannot guarantee a quote or deadline.</p>
+  </div>
+  <nav class="gift-buttons" aria-label="Choose how to shop for groups"><a href="#bulk-quote">Request a Bulk or Custom Quote &rarr;</a><a href="#ready-to-shop">Shop Existing Retailer Collections &rarr;</a></nav>
+  <h2 class="observance-title" id="ready-to-shop">Ready to Shop: Personalized &amp; Group Gifts</h2>
+  """ + dept_disclosure + shop_dept_cards(bulk_affiliates) + r"""
+  <h2 class="observance-title" id="bulk-quote">Request a Bulk or Custom Quote</h2>
+  <p class="charity-intro">Tell us about your school, synagogue, simcha, business, class or community event. A supplier must confirm pricing, customization and fulfillment before any purchase.</p>
+  <form class="form" id="bulk-quote-form" style="max-width:700px;text-align:left;padding-bottom:24px">
+    <label for="bulk_name">Contact name *</label><input id="bulk_name" name="Contact name" autocomplete="name" required maxlength="120">
+    <label for="bulk_email">Contact email *</label><input id="bulk_email" name="Contact email" type="email" autocomplete="email" required maxlength="200">
+    <label for="bulk_org">School, Shul, Business or Organization (optional)</label><input id="bulk_org" name="Organization" autocomplete="organization" maxlength="160">
+    <label for="bulk_item">What would you like to order? *</label><textarea id="bulk_item" name="Items requested" required maxlength="650" rows="4" placeholder="Examples: custom shirts, personalized kippot, gifts for teachers, flash cards, benchers, school supplies"></textarea>
+    <label for="bulk_qty">Approximate quantity *</label><input id="bulk_qty" name="Estimated quantity" type="number" min="1" max="1000000" step="1" required>
+    <label for="bulk_budget">Budget (optional, specify currency and per-item or total)</label><input id="bulk_budget" name="Budget" maxlength="120" placeholder="e.g. $15 each or $1,500 total">
+    <label for="bulk_due">Desired delivery date (optional)</label><input id="bulk_due" name="Desired date" type="date">
+    <label for="bulk_location">Delivery city, region and country *</label><input id="bulk_location" name="Delivery city and country" required maxlength="200" placeholder="City, state/province, country">
+    <label for="bulk_custom">Customization and other details (optional)</label><textarea id="bulk_custom" name="Customization details" rows="4" maxlength="650" placeholder="Names, colors, logo requirements, recipient type, size range or other preferences. Do not include artwork files or private financial details here."></textarea>
+    <label for="bulk_ship">Shipping preference (optional)</label><input id="bulk_ship" name="Shipping preference" maxlength="200" placeholder="One group address or individual shipments (subject to supplier availability)">
+    <p style="font:400 16px/1.5 Jost,Arial,sans-serif;color:#536175">This is an inquiry only. Do not provide credit card details, banking information, or full delivery addresses. We use your information to review your inquiry; we will ask before sharing personal details with a supplier.</p>
+    <div class="center"><button type="submit">Prepare Quote Request</button></div>
+    <p class="alt">Review and send the prepared email from your email app. If it does not open, copy the request below and email <a href="mailto:bitachonjudaica@gmail.com?subject=Bulk%20or%20custom%20quote%20request%3A" style="color:#2B5C99">bitachonjudaica@gmail.com</a>. Nothing is charged or ordered by submitting this form.</p>
+    <div id="bulk-quote-preview" hidden><label for="bulk-quote-copy">Copy your prepared quote request</label><textarea readonly id="bulk-quote-copy" rows="12"></textarea></div>
+  </form>
+  <p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p>
+</section>
+<script>
+document.getElementById("bulk-quote-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var form=e.currentTarget, org=document.getElementById("bulk_org").value.trim(), name=document.getElementById("bulk_name").value.trim();
+  var subject="Bulk or custom quote request: "+(org||name);
+  var fields=Array.from(new FormData(form)).map(function(pair){return pair[0]+": "+String(pair[1]).trim();}).join("\n");
+  var body="I would like help finding a supplier for this quote request. No order is being placed.\n\n"+fields;
+  document.getElementById("bulk-quote-copy").value="Subject: "+subject+"\n\n"+body;
+  document.getElementById("bulk-quote-preview").hidden=false;
+  location.href="mailto:bitachonjudaica@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+});
+</script>
 """
-page("bulk.html", "Bulk & Custom Orders", bulk)
+page("bulk.html", "Bulk &amp; Custom Orders", bulk)
 
 # ---- Shipping ----
 ship = hero("Help", "Shipping &amp; Returns") + """
 <div class="prose">
   <h2>Shipping</h2>
-  <p>We ship worldwide. Because every piece is handmade, please allow time for your order to be prepared with care before it ships. You will receive tracking once it is on its way.</p>
+  <p>For affiliate purchases and supplier-fulfilled bulk or custom orders, the retailer or supplier you pay provides shipping, tracking, delivery timing and return policies. Check those terms with the seller before ordering. For any separately arranged handmade item sold directly by Bitachon Judaica, confirm shipping destination, preparation time and tracking with us before paying.</p>
   <h2>Handmade, one of a kind</h2>
-  <p>Small variations are part of the beauty of handcrafted work and are not defects. Each piece is unique.</p>
+  <p>For our separately arranged handmade items, small variations are part of the beauty of handcrafted work and are not defects. Each piece is unique.</p>
   <h2>Returns</h2>
-  <p>If something arrives damaged, reach out within seven days and we will make it right.</p>
+  <p>For independent retailer orders, contact the seller according to its return, cancellation and damage policies. For items purchased directly from Bitachon Judaica, report damage to us within seven days so we can help.</p>
 </div>
 <div class="btn-row"><a class="btn" href="/contact.html">Questions? Contact us</a></div>
 """
