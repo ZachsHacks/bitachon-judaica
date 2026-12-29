@@ -41,3 +41,17 @@ nav.picture-categories a:focus-visible{outline:3px solid #2b5c99;outline-offset:
 .jewishness-group a:hover,.jewishness-group a:focus-visible{color:#203F69;background:#f8f3e6;text-decoration:underline;text-underline-offset:3px}
 .jewishness-group a span{flex-shrink:0;color:#b8923d}
 @media(max-width:840px){.jewishness-links{grid-template-columns:1fr;gap:10px}.jewishness-group a{font-size:17px;min-height:44px}}
+
+/* Large, inviting introductory pathways beneath Discover Your Jewishness. */
+.beginner-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 auto 17px}
+.beginner-card{display:grid;grid-template-columns:minmax(105px,36%) minmax(0,1fr);align-items:stretch;overflow:hidden;border:2px solid #b8923d;border-radius:11px;background:#fff;text-decoration:none;box-shadow:0 3px 12px #203f6913;text-align:left;color:#203F69}
+.beginner-card:hover,.beginner-card:focus-visible{border-color:#203F69;box-shadow:0 6px 15px #203f6929;color:#203F69}
+.beginner-card:focus-visible{outline:3px solid #2b5c99;outline-offset:3px}
+.beginner-picture{display:block;min-height:155px;background-position:center;background-repeat:no-repeat;background-color:#faf7ef}
+.beginner-kosher{background-image:url(/assets/category-keeping-kosher.webp);background-size:cover}
+.beginner-shabbos{background-image:url(/assets/category-sheet-1.webp);background-size:300% 300%;background-position:100% 0%}
+.beginner-copy{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 12px;min-width:0;font:400 15px/1.38 Jost,Arial,sans-serif;color:#536175}
+.beginner-copy strong{color:#203F69;font:600 clamp(20px,2.4vw,26px)/1.2 Jost,Arial,sans-serif}
+.beginner-action{color:#2B5C99;font:600 16px/1.3 Jost,Arial,sans-serif}
+@media(max-width:760px){.beginner-guides{grid-template-columns:1fr}.beginner-card{grid-template-columns:125px minmax(0,1fr)}.beginner-picture{min-height:125px}.beginner-copy{padding:12px}}
+@media(max-width:400px){.beginner-card{grid-template-columns:92px minmax(0,1fr)}.beginner-picture{min-height:120px}.beginner-copy strong{font-size:20px}}
