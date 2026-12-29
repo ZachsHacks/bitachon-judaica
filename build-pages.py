@@ -69,6 +69,8 @@ def page(filename, title, body, full_title=None):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/gift-example-cards.css?v=1">\n</head>', 1)
     if filename in ("index.html", "shop.html"):
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/category-pictures.css?v=7">\n</head>', 1)
+    if filename in ("index.html", "jewish-listening.html", "jewish-flash-cards.html"):
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/jewish-learning-tools.css?v=1">\n</head>', 1)
     if filename == "index.html":
         html = html.replace('<span class="brand-text">Bitachon Judaica</span>', '<h1 class="brand-text">Bitachon Judaica</h1>', 1)
     if full_title:
@@ -227,7 +229,7 @@ education_torah = [
     direct_card("Chumash with Rashi", "Compare Torah text and commentary editions for different levels of study.", "https://korenpub.com/collections/humash-rashi", "Koren Publishers"),
     direct_card("The Steinsaltz Chumash", "Hebrew and English Torah text and explanatory commentary.", "https://korenpub.com/collections/hebrew-english-humash/products/the-steinsaltz-humash-2nd-editionhardcoverlarge", "Koren Publishers"),
 ]
-page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">For Jewish schools and groups &rarr;</a></p>'+dept_end+'</section>')
+page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow and discover","Jewish Learning &amp; Education","Resources for children, teens, adults, families, teachers and Jewish schools.")+'<section class="wrap holiday-shop">'+'<nav class="gift-buttons" aria-label="Learning tools"><a href="/jewish-listening.html#spoken-hebrew">Listen &amp; Learn Conversational Hebrew &rarr;</a><a href="/jewish-flash-cards.html">Jewish Flash Cards &rarr;</a></nav>'+dept_disclosure+dept_section("Alef-Beis &amp; Hebrew",education_letters)+dept_section("Middos, Brachos &amp; Mitzvos",education_middos)+dept_section("Learning Posters &amp; Classroom Charts",education_posters)+dept_section("Educational Games &amp; Holiday Activities",education_play)+dept_section("Torah, Seforim &amp; Jewish Books",education_torah)+'<p><a class="holiday-all" href="/books.html">Explore Seforim &amp; Jewish Books &rarr;</a></p><p><a class="holiday-all" href="/bulk.html">For Jewish schools and groups &rarr;</a></p>'+dept_end+'</section>')
 
 
 # A community service, deliberately separate from the affiliate shopping program.
@@ -271,6 +273,62 @@ def resource_grid(items, cta="Visit resource"):
         for kind, title, description, url in items
     ) + '</div>'
 
+
+# Independent listening links, not hosted audio.
+listening_hebrew = [
+    ("Everyday Hebrew", "Conversational Hebrew", "Listen to everyday conversations and follow the English translations. A free sample is available; additional lessons may require an account.", "https://www.hebrewpod101.com/hebrew-conversation/"),
+    ("Absolute beginner", "Survival Hebrew", "Short lessons in useful phrases and practical conversations. Provider offers free access to this pathway; registration may be required.", "https://www.hebrewpod101.com/survival-pathway/"),
+    ("Audio practice", "Beginner Hebrew Podcast", "Hear native speakers and practice phrases at your own pace. Selected episodes are free.", "https://www.hebrewpod101.com/hebrew-podcast/"),
+]
+listening_food = [
+    ("Before eating", "Food Brachos — listen to all six", "Learn HaMotzi, Mezonos, HaGafen, HaEtz, HaAdamah and Shehakol, plus the handwashing blessing.", "https://www.chabad.org/multimedia/music_cdo/aid/5618140/jewish/Food-Blessings-Audio.htm"),
+    ("After eating", "Birkat HaMazon — Bentching", "The Shabbos Table Companion includes the full Grace After Meals as well as Kiddush and Havdalah.", "https://www.chabad.org/multimedia/media_cdo/aid/265769/jewish/Shabbat-Table-Songs.htm"),
+    ("After eating", "Al HaMichya", "Hear the after-blessing and read the text and transliteration, including variations for wine and special fruits.", "https://www.chabad.org/library/article_cdo/aid/136675/jewish/Al-Hamichyah-The-After-Blessing-on-Special-Foods.htm"),
+    ("Before &amp; after eating", "Food blessing guide", "Find the correct brachos, audio and text, including Borei Nefashos.", "https://www.chabad.org/library/article_cdo/aid/278538/jewish/Blessings-Prayers.htm"),
+]
+listening_prayers = [
+    ("Daily prayer", "Morning blessings &amp; daily Tefillah", "Hear Modeh Ani, Asher Yatzar, Birchos HaTorah and the prayers for morning, afternoon and evening in Hebrew.", "https://www.chabad.org/multimedia/music_cdo/aid/4463508/jewish/Tefillah-Audio.htm"),
+    ("Daily prayer", "The Complete Shema", "Listen to the Shema and practice the words using your family's nusach.", "https://www.chabad.org/multimedia/music_cdo/aid/5101067/jewish/The-Complete-Shema-Prayer.htm"),
+    ("Daily words of prayer", "Tehillim — Psalms in Hebrew", "Choose a chapter and listen to its Hebrew recitation.", "https://www.chabad.org/multimedia/music_cdo/aid/3995914/jewish/Tehillim-Audio.htm"),
+    ("Shabbos preparation", "Kiddush, Bentching &amp; Havdalah", "Practice the Shabbos table prayers on weekdays before Shabbos.", "https://www.chabad.org/multimedia/media_cdo/aid/265769/jewish/Shabbat-Table-Songs.htm"),
+    ("Additional prayers", "Listen to Liturgy", "Explore blessings, daily prayers, Shabbos and additional recordings.", "https://www.chabad.org/multimedia/music_cdo/aid/888516/jewish/Liturgy.htm"),
+]
+listening_page = '<section class="wrap charity-directory"><p class="charity-intro">Listen, read along and repeat at your own pace. Start with a few minutes each weekday.</p><nav class="gift-buttons" aria-label="Find listening lessons"><a href="#spoken-hebrew">Conversational Hebrew</a><a href="#food-brachos">Food Brachos</a><a href="#important-prayers">Important Prayers</a><a href="/jewish-flash-cards.html">Jewish Flash Cards</a></nav><h2 id="spoken-hebrew" class="observance-title">Learn to Speak Conversational Hebrew</h2>' + resource_grid(listening_hebrew, "Listen &amp; learn") + '<h2 id="food-brachos" class="observance-title">Listen &amp; Learn Brachos for Food</h2>' + resource_grid(listening_food, "Listen &amp; learn") + '<h2 id="important-prayers" class="observance-title">Listen &amp; Learn Important Hebrew Prayers</h2>' + resource_grid(listening_prayers, "Listen &amp; learn") + '<p class="charity-disclaimer">Audio is provided by independent external sites, not hosted by Bitachon Judaica. These are noncommissioned community resources; some language courses offer optional paid lessons. Follow your family’s nusach and ask your Rav which blessing to say and how to practice sacred names. Use electronic lessons on weekdays, not Shabbos or Yom Tov.</p><p><a class="collection-link" href="/jewish-flash-cards.html">Practice with Jewish Flash Cards &rarr;</a></p><p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
+page("jewish-listening.html", "Listen &amp; Learn Hebrew &amp; Prayers", hero("Learning by listening", "Listen &amp; Learn Hebrew &amp; Prayers", "Conversational Hebrew, food brachos and essential daily prayers.") + listening_page)
+
+# Original bite-sized educational prompts; tap/click or keyboard-open to reveal.
+flash_sets = [
+    ("alef-beis", "Beginning Hebrew — Alef-Beis", "Recognize the Hebrew letters. Hebrew is read from right to left.", [
+        ("א", "Alef — often silent on its own."), ("בּ", "Bet — b as in book."), ("ב", "Vet — v as in vine."), ("ג", "Gimel — g as in gold."), ("ד", "Dalet — d as in door."), ("ה", "He — h as in hello."), ("ו", "Vav — usually v, also used with vowel marks."), ("ז", "Zayin — z as in zebra."), ("ח", "Chet — a throaty ch sound."), ("ט", "Tet — t as in time."), ("י", "Yud — y as in yes; also used with vowels."), ("כּ", "Kaf — k as in key."), ("ל", "Lamed — l as in lamp."), ("מ", "Mem — m as in moon."), ("נ", "Nun — n as in night."), ("ס", "Samech — s as in sun."), ("ע", "Ayin — often silent in modern Israeli Hebrew."), ("פּ", "Pe — p as in pen."), ("צ", "Tsadi — ts as in cats."), ("ק", "Kuf — k as in king."), ("ר", "Resh — r sound."), ("שׁ", "Shin — sh as in shop."), ("שׂ", "Sin — s as in sun."), ("ת", "Tav — t in modern Hebrew; varies by tradition."), ("ך ם ן ף ץ", "Final forms of kaf, mem, nun, pe and tsadi, used at the end of words.")
+    ]),
+    ("spoken-hebrew", "Learn to Speak Hebrew — Everyday Conversation", "Read aloud, reveal the meaning, then listen to native speakers.", [
+        ("שָׁלוֹם", "Shalom — hello, goodbye, or peace."), ("בּוֹקֶר טוֹב", "Boker tov — good morning."), ("עֶרֶב טוֹב", "Erev tov — good evening."), ("לַיְלָה טוֹב", "Layla tov — good night."), ("תּוֹדָה", "Todah — thank you."), ("תּוֹדָה רַבָּה", "Todah rabah — thank you very much."), ("בְּבַקָּשָׁה", "Bevakashah — please or you're welcome."), ("סְלִיחָה", "Slichah — excuse me or sorry."), ("כֵּן", "Ken — yes."), ("לֹא", "Lo — no."), ("מָה שְׁלוֹמְךָ?", "Ma shlomcha? — how are you? (to a man)"), ("מָה שְׁלוֹמֵךְ?", "Ma shlomech? — how are you? (to a woman)"), ("בְּסֵדֶר", "Beseder — okay, fine."), ("אֵיפֹה?", "Eifo? — where?"), ("כַּמָּה זֶה עוֹלֶה?", "Kamah zeh oleh? — how much does this cost?"), ("אֲנִי לֹא מֵבִין / מְבִינָה", "Ani lo mevin / mevinah — I do not understand (male / female speaker).")
+    ]),
+    ("brachos", "Brachos &amp; Food Blessings", "Match the basic blessing names to common foods. Actual brachos depend on ingredients, preparation and circumstances; ask your Rav.", [
+        ("Bread made from the five grains?", "HaMotzi — for ordinary bread."), ("Typical cake or crackers?", "Mezonos — for many grain foods other than bread; exceptions apply."), ("Wine or grape juice?", "HaGafen — blessing on the vine."), ("An apple?", "HaEtz — the fruit of the tree."), ("A carrot?", "HaAdamah — produce of the ground."), ("Plain water when thirsty?", "Shehakol — blessing for many drinks and other foods."), ("What is bentching?", "Birkat HaMazon — grace after a bread meal, when required."), ("What is Al HaMichya?", "An after-blessing on certain grain foods; there are variants for wine and special fruits."), ("What is Borei Nefashos?", "An after-blessing for many other foods and drinks when required.")
+    ]),
+    ("jewish-life", "How to Live Jewish — Everyday Mitzvos, Middos &amp; Prayer", "Learn essential concepts, then use the beginner guides and trusted Torah resources for details.", [
+        ("Bitachon", "Trust in Hashem."), ("Tzedakah", "Giving to those in need and worthy charitable causes."), ("Maaser Kesafim", "The practice of setting aside a tenth of qualifying income for tzedakah; ask a Rav about the details."), ("Chesed", "Acts of lovingkindness."), ("Middos", "Character traits; cultivate patience, kindness and honesty."), ("Derech Eretz", "Respectful and appropriate behavior toward others."), ("Modeh Ani", "A short prayer of gratitude upon waking."), ("Shema", "A central declaration of Hashem's oneness."), ("Asher Yatzar", "A blessing thanking Hashem for the body's functioning, recited after using the restroom."), ("Tefillah", "Prayer."), ("Tehillim", "The Book of Psalms."), ("Mezuzah", "A kosher parchment with Torah passages, placed on a qualifying doorway."), ("Tallis", "A prayer garment with tzitzis."), ("Tefillin", "Sacred boxes containing Torah passages, worn for the mitzvah according to halacha."), ("Shmiras halashon", "Guarding one's speech."), ("Hachnasas orchim", "Welcoming guests.")
+    ]),
+    ("shabbos-kosher", "Shabbos &amp; Keeping Kosher", "These cards are learning prompts, not a complete halachic guide.", [
+        ("When does Shabbos begin and end?", "Use your local zmanim: prepare before Friday sunset and follow your community's Saturday night end time."), ("Kiddush", "Sanctifying Shabbos or Yom Tov over wine or grape juice according to halacha."), ("Havdalah", "The ceremony separating Shabbos or Yom Tov from the weekday."), ("Challah", "A traditional Shabbos bread; the word also refers to the mitzvah of separating a portion of dough."), ("Hechsher", "A kosher certification mark. Verify the exact product and reliable certifier."), ("Fleishig", "Meat."), ("Milchig", "Dairy."), ("Pareve", "Neither meat nor dairy, subject to halachic preparation and equipment rules."), ("Kashering", "Preparing eligible utensils or equipment for kosher use according to halacha. Ask a Rav first.")
+    ]),
+    ("holidays", "Jewish Holidays &amp; Observances", "Match each holiday to its meaning or practice.", [
+        ("Rosh Hashanah", "Jewish New Year, a time of judgment and prayer; shofar is sounded according to halacha."), ("Yom Kippur", "Day of Atonement; fasting and prayer for those required to fast."), ("Sukkos", "Festival of booths; the sukkah and four species are central mitzvos."), ("Simchas Torah", "Celebrating the completion and renewal of the annual Torah reading cycle."), ("Chanukah", "Eight-day festival commemorating the rededication of the Temple; lights are kindled."), ("Purim", "Commemorates the salvation told in Megillas Esther."), ("Pesach", "Commemorates the Exodus from Egypt; the seder and matzah are central."), ("Shavuos", "Festival celebrating the giving of the Torah."), ("Tisha B'Av", "A fast and mourning day commemorating the destruction of the Temples.")
+    ]),
+]
+def flash_card(question, answer):
+    hebrew = bool(re.search(r"[֐-׿]", question))
+    attrs = ' lang="he" dir="rtl"' if hebrew else ""
+    return f'<details class="study-flash-card"><summary><span class="flash-question"{attrs}>{html.escape(question)}</span><span class="flash-reveal">Tap to reveal answer <span aria-hidden="true">+</span></span></summary><div class="flash-answer"><strong>Answer</strong><p>{html.escape(answer)}</p></div></details>'
+
+flash_nav = '<nav class="gift-buttons" aria-label="Jewish flash card topics">' + ''.join(f'<a href="#{anchor}">{title.split(" — ")[0]}</a>' for anchor,title,_,_ in flash_sets) + '</nav>'
+flash_body = '<section class="wrap charity-directory"><p class="charity-intro">Choose a topic. Think of the answer, then tap the card to reveal it. Tap again to hide it. Practice for a few minutes every weekday.</p>' + flash_nav + '<p><a class="collection-link" href="/jewish-listening.html">Listen &amp; Learn Hebrew &amp; Prayers &rarr;</a></p>'
+for anchor, title, intro, cards in flash_sets:
+    flash_body += f'<section class="flash-deck"><h2 id="{anchor}" class="observance-title">{title}</h2><p class="flash-intro">{intro}</p><div class="study-flash-grid">' + ''.join(flash_card(q,a) for q,a in cards) + '</div></section>'
+flash_body += '<p class="charity-disclaimer">Use these introductory cards for study; ask a Rav about halachic questions, your nusach and individual situations. Children can practice with an adult. For complete lessons, follow the linked learning resources. Do not use electronic flash cards on Shabbos or Yom Tov.</p><p><a class="collection-link" href="/begin-keeping-kosher.html">Begin keeping kosher &rarr;</a> &nbsp; <a class="collection-link" href="/begin-keeping-shabbos.html">Begin keeping Shabbos &rarr;</a></p><p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
+page("jewish-flash-cards.html", "Jewish Flash Cards", hero("Tap, learn and remember", "Jewish Flash Cards", "Hebrew letters, spoken Hebrew, brachos, Jewish life, Shabbos, kosher and holidays.") + flash_body)
+
 tefillah_links = [
     ("Daily tefillah", "Online Siddur — choose your nusach", "Choose your tradition, including Ashkenaz, Sefard, Edot HaMizrach and Chabad.", "https://www.sefaria.org/texts/Liturgy"),
     ("Daily tefillah", "Weekday Siddur — Ashkenaz", "Shacharis, Mincha and Maariv in Hebrew and available translations.", "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday"),
@@ -297,7 +355,7 @@ jewish_shiurim_links = [
     ("Daily learning", "Chabad Daily Torah Study", "Daily Chumash, Tehillim, Tanya, Rambam and other study schedules.", "https://www.chabad.org/dailystudy/default_cdo/jewish/Daily-Study.htm"),
     ("Short shiurim", "YU Torah — Five Minute Parsha", "Short weekly Torah talks for a busy day.", "https://www.yutorah.org/series/Five-Minute-Parsha/"),
 ]
-tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + '<nav class="gift-buttons" aria-label="Jump to learning resources"><a href="#daily-tefillah">Daily Tefillah &amp; Torah</a><a href="#jewish-thought">Jewish Thought &amp; Mussar</a><a href="#jewish-shiurim">Jewish Shiurim</a></nav><h2 class="observance-title" id="daily-tefillah">Daily Tefillah &amp; Torah Learning</h2>' + resource_grid(tefillah_links) + '<h2 class="observance-title" id="jewish-thought">Jewish Thought, Hashkafa &amp; Mussar</h2>' + resource_grid(jewish_thought_links) + '<h2 class="observance-title" id="jewish-shiurim">Jewish Shiurim &amp; Torah Classes</h2>' + resource_grid(jewish_shiurim_links) + '<p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
+tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + '<nav class="gift-buttons" aria-label="Jump to learning resources"><a href="/jewish-listening.html#food-brachos">Listen to Brachos &amp; Prayers</a><a href="/jewish-flash-cards.html">Jewish Flash Cards</a><a href="#daily-tefillah">Daily Tefillah &amp; Torah</a><a href="#jewish-thought">Jewish Thought &amp; Mussar</a><a href="#jewish-shiurim">Jewish Shiurim</a></nav><h2 class="observance-title" id="daily-tefillah">Daily Tefillah &amp; Torah Learning</h2>' + resource_grid(tefillah_links) + '<h2 class="observance-title" id="jewish-thought">Jewish Thought, Hashkafa &amp; Mussar</h2>' + resource_grid(jewish_thought_links) + '<h2 class="observance-title" id="jewish-shiurim">Jewish Shiurim &amp; Torah Classes</h2>' + resource_grid(jewish_shiurim_links) + '<p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
 page("tefillah-torah.html", "Tefillah &amp; Torah Learning", hero("Connect with Hashem", "Tefillah &amp; Torah Learning", "Daily prayer, Tehillim, Torah study and shiurim.") + tefillah_content)
 
 kosher_education = [
@@ -454,6 +512,7 @@ begin_kosher = """
   </div>
   <h2 class="observance-title">Trusted Resources for Your Next Steps</h2>
   """ + resource_grid(begin_kosher_resources) + """
+  <p><a class="collection-link" href="/jewish-listening.html#food-brachos">Listen and learn food brachos &rarr;</a> &nbsp; <a class="collection-link" href="/jewish-flash-cards.html#brachos">Practice with flash cards &rarr;</a></p>
   <p><a class="collection-link" href="/keeping-kosher.html">Explore kosher food and certification symbols &rarr;</a></p>
   <p><a class="collection-link" href="/shabbos-appliances.html">Explore color-coded kitchen tools &rarr;</a></p>
   <p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p>
@@ -477,6 +536,7 @@ begin_shabbos = """
   </div>
   <h2 class="observance-title">Trusted Resources for Your Next Steps</h2>
   """ + resource_grid(begin_shabbos_resources) + """
+  <p><a class="collection-link" href="/jewish-listening.html#important-prayers">Hear important prayers &rarr;</a> &nbsp; <a class="collection-link" href="/jewish-flash-cards.html#shabbos-kosher">Practice with flash cards &rarr;</a></p>
   <p><a class="collection-link" href="/tefillah-torah.html">Explore prayer and Torah learning &rarr;</a></p>
   <p><a class="collection-link" href="/shabbos.html">Explore Shabbos and Yom Tov essentials &rarr;</a></p>
   <p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p>
@@ -793,6 +853,15 @@ home = """
     <section class="jewishness-directory" id="discover-jewishness" aria-labelledby="jewishness-title">
       <h2 id="jewishness-title">Discover Your Jewishness</h2>
       <p>Explore, learn, celebrate and connect. Choose a link to go straight to the part of our Jewish destination that interests you.</p>
+      <div class="listen-spotlight" aria-labelledby="listen-spotlight-title">
+        <h3 id="listen-spotlight-title">Listen, Learn &amp; Practice</h3>
+        <div class="listen-shortcuts">
+          <a href="/jewish-listening.html#spoken-hebrew"><span class="listen-mark" aria-hidden="true">▶</span><strong>Learn to Speak Hebrew</strong><span>Conversational Hebrew audio</span><span class="listen-action">Listen &amp; learn &rarr;</span></a>
+          <a href="/jewish-listening.html#food-brachos"><span class="listen-mark" aria-hidden="true">▶</span><strong>Learn Brachos for Food</strong><span>Hear blessings before and after eating</span><span class="listen-action">Listen &amp; learn &rarr;</span></a>
+          <a href="/jewish-listening.html#important-prayers"><span class="listen-mark" aria-hidden="true">▶</span><strong>Learn Hebrew Prayers</strong><span>Shema, Modeh Ani, Tehillim and more</span><span class="listen-action">Listen &amp; learn &rarr;</span></a>
+          <a href="/jewish-flash-cards.html"><span class="listen-mark" aria-hidden="true">א</span><strong>Jewish Flash Cards</strong><span>Hebrew, brachos, mitzvos and Jewish life</span><span class="listen-action">Tap &amp; practice &rarr;</span></a>
+        </div>
+      </div>
       <div class="beginner-guides" aria-label="Beginning a Jewish journey">
         <a href="/begin-keeping-kosher.html" class="beginner-card">
           <span class="beginner-picture beginner-kosher" aria-hidden="true"></span>
