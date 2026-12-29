@@ -16,7 +16,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=quick-15">
-<link rel="stylesheet" href="/assets/refinement.css?v=20261229-active-category-links">
+<link rel="stylesheet" href="/assets/refinement.css?v=20261229-gift-catalog-pagination">
 <script>/* On the live site read our own API. Anywhere else (Vercel preview, localhost) read the
 live API so previews show the real products. */
 window.BJ_API=/(^|\\.)bitachonjudaica\\.com$/.test(location.hostname)?"":"https://bitachonjudaica.com";</script>
@@ -358,6 +358,68 @@ all_holiday_shopping = holiday_home_links() + '<div class="season-links extra-se
     for _,title,sub,collection in extra_holidays
 ) + '</div>'
 page("holidays.html", "Jewish Holidays", hero("The Jewish calendar", "Jewish Holidays &amp; Observances", "Explore Shabbos and Yom Tov throughout the year.") + '<section class="wrap holiday-shop"><p class="holiday-disclosure">Shop through our affiliate partner ModernTribe, or explore the Jewish calendar and resources below. We may earn a commission on qualifying affiliate purchases. Educational and charitable links are not affiliate links.</p>' + all_holiday_shopping + '<h2 class="observance-title">Other Holidays &amp; Observances</h2><div class="season-links">' + resource_cards() + '</div><p><a class="holiday-all" href="https://www.myzmanim.com/search.aspx?lang=en" target="_blank" rel="external noopener">Find local Shabbos &amp; Yom Tov times &rarr;</a></p><p><a class="collection-link" href="/tzedakah.html">Tzedakah &amp; Maaser</a> · <a class="collection-link" href="/shop.html">Return to shopping</a></p></section>')
+# A paginated cross-retailer gift catalog, drawn from verified purchase destinations.
+# No product images are copied; the existing authorized Kosher Innovations photos stay on the homepage.
+home_featured_gifts = [
+    mt_card("Jewish Foods Kitchen Towel", "A cheerful gift for the kitchen or a Shabbos host.", "products/jewish-foods-kitchen-towel"),
+    mt_card("Sterling Silver Star of David Necklace", "A meaningful piece for a bar or bas mitzvah, birthday or simcha.", "products/unisex-star-of-david-necklace-sterling-silver"),
+    direct_card("Alef-Beis Classroom Poster", "A colorful introductory Hebrew letter chart.", "https://www.tjssc.com/hebrew-aleph-bet-ot-potachat-poster/", "Benny's Educational Toys"),
+    mt_card("Personalized Hearts Mezuzah Case", "A name-personalized gift for a child's room. Confirm scroll requirements separately.", "products/customizable-hearts-mezuzah-choose-name-and-color"),
+    mt_card("Woman of Valor Candlesticks", "An elegant gift for a Shabbos or simcha table.", "products/women-of-valor-candleholders-gold"),
+    direct_card("The Music of Shabbos – Double Album", "Purchase the licensed album directly from the music retailer.", "https://mostlyshop.com/products/the-music-of-shabbos-the-double-album", "Mostly Music"),
+    mt_card("Magnetic Hebrew Alphabet Kit", "Letters and pronunciation practice for children or adults.", "products/magnetic_hebrew_alphabet_kit"),
+    mt_card("Jewish Holiday Activity Book", "Interactive holiday learning for little hands.", "products/jewish-holiday-book"),
+    direct_card("Heartwood Mahogany Mezuzah Case", "A wood case for the home. Confirm the correct kosher scroll separately.", "https://mezuzahstore.com/products/heartwood-mahogany-wood-mezuzah-case", "Mezuzah Store"),
+    mt_card("Blue Marble Challah Board", "A decorative gift for the Shabbos table.", "products/blue-marble-glass-challah-board"),
+    mt_card("Personalized Hebrew Name Puzzle", "A child's name in Hebrew or English letters.", "products/personalized_hebrew_name_puzzle"),
+    direct_card("Journey to the Land of Anger", "A children's story teaching middos and derech eretz.", "https://menuchapublishers.com/products/journey-to-the-land-of-anger", "Menucha Publishers"),
+    mt_card("Soft Shabbos Play Set", "Pretend-play Shabbos for ages three and up.", "products/soft-shabbat-play-set-ages-3"),
+    mt_card("Star of David Serving Platter", "An attractive serving piece for host gifts.", "products/spode-oval-star-of-david-platter"),
+    direct_card("24Six Solo SELECT Player", "A dedicated device for Jewish music and stories.", "https://shop.24six.app/products/24six-solo-select", "24Six"),
+    mt_card("Personalized Alef-Beis Print", "Hebrew alphabet wall art with personalization options.", "products/personalized-alef-bet-colorful"),
+    mt_card("Blue Woven Striped Tallit", "A tallis with matching bag and kippah; check suitability.", "products/blue-embroidered-tallit-with-atara-and-woven-stripes"),
+    direct_card("Large Alef-Beis Flash Cards", "Hebrew learning cards with a vowel wheel.", "https://www.tjssc.com/large-aleph-bet-flash-cards-letters-with-vowel-wheel/", "Benny's Educational Toys"),
+    mt_card("Blue Hamsa Serving Set", "A serving dish for entertaining and gifts.", "products/bohemian-blue-hamsa-dipping-and-serving-set"),
+    mt_card("It's a Mitzvah! Board Book", "Introduce young children to kindness and good deeds.", "products/its-a-mitzvah-board-book"),
+    mt_card("Hand-Painted Shabbos Candles", "A colorful gift of four candles.", "products/hand-painted-sunset-shabbat-candles-pack-of-4"),
+    direct_card("The Steinsaltz Chumash", "Hebrew and English Torah commentary.", "https://korenpub.com/collections/hebrew-english-humash/products/the-steinsaltz-humash-2nd-editionhardcoverlarge", "Koren Publishers"),
+    mt_card("Choshen Tallit", "A premium artisan prayer shawl.", "products/choshen-tallit"),
+    mt_card("Watercolor Pomegranate Tallit", "A premium artistic design with decorative beading.", "products/watercolor-pomegranate-with-seafoam-beading-tallit"),
+]
+catalog_extra = [
+    ("KosherLamp 360", "Compact Shabbos lamp for home and travel.", "https://kosher-innovations.com/kosherlamp360/?wpam_id=8", "Kosher Innovations", True),
+    ("Shabbos Toothbrush", "A practical separate toothbrush for Shabbos; contains latex.", "https://kosher-innovations.com/toothbrush/?wpam_id=8", "Kosher Innovations", True),
+]
+for h in holiday_collections:
+    for title, slug, desc in h["items"]:
+        if slug not in ("etrog-lulav-set","etrog-lulav-set-from-israel"):
+            catalog_extra.append(mt_card(title,desc,"products/"+slug))
+for group in (tallis_items,tefillin_items,music_items,education_letters,education_middos,education_posters,education_play,education_torah):
+    catalog_extra.extend(x for x in group if "/products/" in x[2])
+catalog_extra += [mt_card(title,"Explore the book and its current edition.",path) for title,path in book_options if path.startswith("products/")]
+all_gift_items = list(dict((item[2],item) for item in reversed(home_featured_gifts + catalog_extra)).values())[::-1]
+# Preserve the curated homepage ordering and add remaining individual products, without duplicates.
+all_gift_items = list(dict((item[2],item) for item in home_featured_gifts).values()) + [item for item in all_gift_items if item[2] not in {i[2] for i in home_featured_gifts}]
+GIFT_PAGE_SIZE = 16
+def gift_path(n):
+    return "/gifts.html" if n==1 else f"/gifts-{n}.html"
+gift_pages = (len(all_gift_items)+GIFT_PAGE_SIZE-1)//GIFT_PAGE_SIZE
+def gift_page_nav(current):
+    def link(n,label):
+        current_attr = ' aria-current="page"' if n==current else ''
+        return f'<a href="{gift_path(n)}"{current_attr}>{label}</a>'
+    previous=link(current-1,"&larr; Previous") if current>1 else ""
+    following=link(current+1,"Next &rarr;") if current<gift_pages else ""
+    return '<nav class="gift-pagination" aria-label="Gift catalog pages">'+previous+''.join(link(n,str(n)) for n in range(1,gift_pages+1))+following+'</nav>'
+def gift_catalog_slice(n):
+    begin=(n-1)*GIFT_PAGE_SIZE
+    return '<p class="gift-catalog-count">Showing '+str(begin+1)+'–'+str(min(begin+GIFT_PAGE_SIZE,len(all_gift_items)))+' of '+str(len(all_gift_items))+' items</p>'+shop_dept_cards(all_gift_items[begin:begin+GIFT_PAGE_SIZE])+gift_page_nav(n)
+gift_catalog_disclosure = '<p class="holiday-disclosure">Browse individual items from a growing selection of retailers. Each link opens the exact item page in a new tab for purchase, current pricing and availability. Bitachon Judaica may earn a commission through affiliate links; other retailer links are provided for convenience.</p>'
+for n in range(1,gift_pages+1):
+    page(gift_path(n)[1:],f"Jewish Gifts – Page {n}",hero("Discover Jewish Gifts","Jewish Gift Catalog","Gifts for every occasion, interest and budget.")+'<section class="wrap holiday-shop gift-catalog">'+gift_catalog_disclosure+gift_catalog_slice(n)+'<p><a class="collection-link" href="/">Return to Bitachon Judaica home</a></p></section>')
+home_gift_catalog = '<section class="gift-catalog home-gift-catalog" aria-label="Individual gifts and catalog pages"><h3>Find Something Special</h3>'+gift_catalog_disclosure+gift_catalog_slice(1)+'</section>'
+
+
 # The full calendar is reached through the single holiday category box.
 
 home = """
@@ -374,7 +436,7 @@ home = """
 <section class="gift-discovery" aria-label="Explore gifts from our partners">
   <div class="wrap">
     <h2>Discover Jewish Gifts</h2>
-    <p class="gift-shopping-note">Shop directly with ModernTribe. Bitachon Judaica may earn a commission on qualifying purchases. The retailer provides checkout, shipping, returns and current prices.</p>
+    <p class="gift-shopping-note">Explore Jewish gifts from many retailers. Buy directly from the seller; Bitachon Judaica may earn a commission through eligible affiliate links.</p>
     <nav class="gift-buttons" aria-label="Shop gift collections through ModernTribe">
       <a href="https://moderntribe.com/collections/jewish-gift-ideas?aff=324" target="_blank" rel="sponsored nofollow external noopener">Jewish Gifts <span aria-hidden="true">&#8599;</span></a>
       <a href="https://moderntribe.com/collections/under-25?aff=324" target="_blank" rel="sponsored nofollow external noopener">Gifts Under $25 <span aria-hidden="true">&#8599;</span></a>
@@ -440,6 +502,7 @@ home = """
       </article>
       <p class="gift-shopping-note">Active shopping links open in a new tab, where you purchase directly from the retailer. Prices and availability may change. Bitachon Judaica may earn a commission on qualifying purchases through ModernTribe and Kosher Innovations affiliate links.</p>
     </div>
+    """+home_gift_catalog+"""
 
   </div>
 </section>
