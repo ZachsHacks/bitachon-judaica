@@ -176,7 +176,7 @@ page("jewish-learning.html","Jewish Learning &amp; Education",hero("Learn, grow 
 
 # A community service, deliberately separate from the affiliate shopping program.
 charities = [
-    ("ChesedChicago", "Local food, household essentials, and family assistance.", "https://www.chesedchicago.org/donate", "Chicago area"),
+    ("ChesedChicago (Chicago Chesed Fund)", "Local food, household essentials, and family assistance.", "https://www.chesedchicago.org/donate", "Chicago area"),
     ("Maot Chitim of Greater Chicago", "Shabbos and Yom Tov food assistance for local families.", "https://maotchitim.org/", "Chicago area"),
     ("Jewish United Fund", "Jewish community services and support for people in need.", "https://www.juf.org/donor-resources/", "Chicago area"),
     ("Chai Lifeline", "Support for children and families experiencing serious illness.", "https://www.chailifeline.org/support", "Health and family support"),
@@ -189,8 +189,15 @@ charity_cards = "".join(
     f'<article class="charity-card"><span class="charity-kind">{category}</span><h2>{name}</h2><p>{description}</p><a href="{url.replace("&","&amp;")}" target="_blank" rel="external noopener">Visit donation page &rarr;</a></article>'
     for name,description,url,category in charities
 )
+maaser_values = """
+<div class="charity-disclaimer" style="background:#faf6eb;border-color:#d9c79b;text-align:center">
+  <h2 style="color:#203F69;font:600 25px/1.3 Jost,Arial,sans-serif;margin:0 0 10px">Our Commitment to Tzedakah</h2>
+  <p style="margin:0 0 10px">Inspired by Torah values and the practice of maaser kesafim, our intention, bli neder (without a vow), is to set aside 10% of Bitachon Judaica's net profits for Jewish charitable causes in Chicago, Jerusalem and beyond, as profits become available and with guidance from our Rav.</p>
+  <p style="margin:0;font-size:15px">This is our own giving intention, not a donation collected from shoppers or a purchase-linked fundraising promotion. No charitable partnership or past donation is implied.</p>
+</div>
+"""
 charity_content = """
-<section class="wrap charity-directory">
+<section class="wrap charity-directory">""" + maaser_values + """
   <p class="charity-intro"><strong>Maaser kesafim</strong> is the Jewish practice of setting aside a tenth of eligible earnings for tzedakah. Please ask your own Rav for guidance on how to calculate maaser and which donations qualify. You can also give a donation of any amount.</p>
   <p class="charity-disclaimer">These are independent organizations. All gifts are made directly through their websites. Bitachon Judaica does not collect donations, receive commissions, or claim a partnership with these organizations. For tax deductibility, check with the organization or your tax adviser.</p>
   <div class="charity-grid">""" + charity_cards + """</div>
@@ -601,6 +608,8 @@ about = """
     <p>Bitachon means knowing that Hashem is always there. That He created us, watches our every step, and knows everything before it happens. When you have bitachon, you don't have to worry, because even the hard is good. It is a lesson Hashem wants us to learn, and He is holding our hand through all of it.</p>
     <p>I shape every piece myself, from a lump of clay to a finished blessing for your home. No two are ever quite the same. My hope is simple: that each piece helps you remember Hashem and feel that He is with you.</p>
   </div>
+""" + maaser_values + """
+  <p class="center"><a href="/tzedakah.html">Explore Tzedakah &amp; Maaser</a></p>
   <p class="center" style="color:#2B5C99;font-family:'Playfair Display',serif;font-size:22px;margin-top:36px">Trust in Hashem.</p>
 
 </div>
