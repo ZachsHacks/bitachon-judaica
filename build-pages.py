@@ -466,14 +466,60 @@ jewish_thought_links = [
     ("Personal growth", "What Is Mussar? — Chabad", "An introduction to Jewish ethical study and the Mussar movement.", "https://www.chabad.org/library/article_cdo/aid/5198628/jewish/What-Is-Mussar.htm"),
 ]
 jewish_shiurim_links = [
-    ("Torah lectures", "TorahAnytime", "Browse Torah talks, classes by topic and speaker, and live events.", "https://torahanytime.com/"),
     ("Audio, video &amp; text", "YU Torah Online", "Find shiurim on parsha, halacha, Gemara and Jewish thought.", "https://www.yutorah.org/"),
     ("Daily Daf Yomi", "All Daf", "Daily Gemara learning through the Orthodox Union.", "https://alldaf.org/"),
     ("Torah study", "OU Torah", "Explore Torah classes, parsha, halacha, mussar and Jewish thought.", "https://outorah.org/"),
     ("Daily learning", "Chabad Daily Torah Study", "Daily Chumash, Tehillim, Tanya, Rambam and other study schedules.", "https://www.chabad.org/dailystudy/default_cdo/jewish/Daily-Study.htm"),
     ("Short shiurim", "YU Torah — Five Minute Parsha", "Short weekly Torah talks for a busy day.", "https://www.yutorah.org/series/Five-Minute-Parsha/"),
 ]
-tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + '<nav class="gift-buttons" aria-label="Jump to learning resources"><a href="/jewish-listening.html#food-brachos">Listen to Brachos &amp; Prayers</a><a href="/jewish-flash-cards.html">Jewish Flash Cards</a><a href="#daily-tefillah">Daily Tefillah &amp; Torah</a><a href="#jewish-thought">Jewish Thought &amp; Mussar</a><a href="#jewish-shiurim">Jewish Shiurim</a></nav><h2 class="observance-title" id="daily-tefillah">Daily Tefillah &amp; Torah Learning</h2>' + resource_grid(tefillah_links) + '<h2 class="observance-title" id="jewish-thought">Jewish Thought, Hashkafa &amp; Mussar</h2>' + resource_grid(jewish_thought_links) + '<h2 class="observance-title" id="jewish-shiurim">Jewish Shiurim &amp; Torah Classes</h2>' + resource_grid(jewish_shiurim_links) + '<p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
+# TorahAnytime subject links are the public, official topic directory destinations.
+# Classes stay on TorahAnytime; we neither embed nor rebroadcast their audio or video.
+torah_anytime_groups = [
+    ("Faith, Prayer &amp; Personal Growth", [
+        ("Emunah &amp; Bitachon", "topics/148"),
+        ("Bitachon in Five Minutes", "series/1354"),
+        ("Tefillah &amp; Prayer", "topics/107"),
+        ("Tehillim", "topics/108"),
+        ("Middos &amp; Character", "topics/106"),
+        ("Mussar &amp; Self Improvement", "topics/104"),
+        ("Jewish Thought &amp; Philosophy", "topics/146"),
+        ("Chesed", "topics/278"),
+        ("Happiness &amp; Gratitude", "topics/279"),
+        ("Teshuvah", "topics/109"),
+    ]),
+    ("Torah Study &amp; Jewish Observance", [
+        ("Weekly Parsha", "topics/parent/23"),
+        ("Halacha (Jewish Law)", "topics/parent/126"),
+        ("Shabbos", "topics/7"),
+        ("Kashrus (Keeping Kosher)", "topics/100049"),
+        ("Jewish Holidays", "topics/parent/8"),
+        ("Daf Yomi", "topics/parent/18"),
+        ("Gemara", "topics/parent/156"),
+        ("Mishnah", "topics/parent/270"),
+        ("Pirkei Avos", "topics/130"),
+        ("Navi (Prophets)", "topics/parent/125"),
+    ]),
+    ("Family, Community &amp; Jewish Life", [
+        ("Parenting", "topics/105"),
+        ("Dating &amp; Marriage", "topics/parent/99"),
+        ("Honoring Parents", "topics/150"),
+        ("Shmiras Halashon", "topics/149"),
+        ("Shmiras Einayim", "topics/100056"),
+        ("Jewish History", "topics/153"),
+        ("Eretz Yisrael", "topics/162"),
+        ("Children's Torah Stories", "topics/209"),
+        ("Jewish Understanding", "topics/102"),
+    ]),
+]
+def torah_anytime_buttons(links, label):
+    return '<nav class="gift-buttons" aria-label="' + label + '">' + ''.join(f'<a href="https://torahanytime.com/{path}" target="_blank" rel="external noopener">{name} &rarr;</a>' for name, path in links) + '</nav>'
+
+torah_anytime_content = '<section id="torah-anytime" aria-labelledby="torah-anytime-heading"><h2 class="observance-title" id="torah-anytime-heading">TORAH ANYTIME</h2><p class="charity-intro"><strong>Free streaming Torah classes for every stage of Jewish life.</strong> Listen and watch shiurim from many different Rabbis and educators. Choose a subject, browse the speakers, or watch a live event on the official TorahAnytime website.</p>' + torah_anytime_buttons([("All TorahAnytime Subjects", "topics"), ("Browse Rabbis &amp; Speakers", "speakers"), ("Live Shiurim &amp; Events", "live-events"), ("Browse Class Series", "series/page/1"), ("TorahAnytime Home", "")], "TorahAnytime main links")
+for title, links in torah_anytime_groups:
+    torah_anytime_content += f'<h3 class="observance-title">{title}</h3>' + torah_anytime_buttons(links, title)
+torah_anytime_content += '<p class="charity-disclaimer">These are free educational links to an independent nonprofit. Audio and video stream on TorahAnytime itself in a new tab, not on Bitachon Judaica. No commission is earned. Follow the provider’s audience guidance and use electronic learning on weekdays, not Shabbos or Yom Tov.</p></section>'
+
+tefillah_content = '<section class="wrap charity-directory"><p class="charity-intro">Make a little time every day for <strong>tefillah (prayer), Tehillim and Torah learning</strong>. These independent resources include daily readings and classes that are updated by their respective providers.</p><p class="charity-disclaimer">Choose the nusach, minhag and learning guidance appropriate to your family and community. For halachic questions, consult your Rav. These links are a community service, not affiliate shopping links.</p>' + '<nav class="gift-buttons" aria-label="Jump to learning resources"><a href="/jewish-listening.html#food-brachos">Listen to Brachos &amp; Prayers</a><a href="/jewish-flash-cards.html">Jewish Flash Cards</a><a href="#daily-tefillah">Daily Tefillah &amp; Torah</a><a href="#jewish-thought">Jewish Thought &amp; Mussar</a><a href="#jewish-shiurim">Streaming Shiurim</a><a href="#torah-anytime">Torah Anytime</a></nav><h2 class="observance-title" id="daily-tefillah">Daily Tefillah &amp; Torah Learning</h2>' + resource_grid(tefillah_links) + '<h2 class="observance-title" id="jewish-thought">Jewish Thought, Hashkafa &amp; Mussar</h2>' + resource_grid(jewish_thought_links) + '<h2 class="observance-title" id="jewish-shiurim">Streaming Shiurim &amp; Torah Classes</h2>' + torah_anytime_content + '<h2 class="observance-title">More Torah Learning Resources</h2>' + resource_grid(jewish_shiurim_links) + '<p><a class="collection-link" href="/#discover-jewishness">Return to Discover Your Jewishness &rarr;</a></p></section>'
 page("tefillah-torah.html", "Tefillah &amp; Torah Learning", hero("Connect with Hashem", "Tefillah &amp; Torah Learning", "Daily prayer, Tehillim, Torah study and shiurim.") + tefillah_content)
 
 kosher_education = [
@@ -1012,7 +1058,8 @@ home = """
           <h3>Learn &amp; Grow</h3>
           <a href="/tefillah-torah.html#daily-tefillah">Daily Tefillah, Tehillim &amp; Torah <span aria-hidden="true">&rarr;</span></a>
           <a href="/tefillah-torah.html#jewish-thought">Jewish Thought, Hashkafa &amp; Mussar <span aria-hidden="true">&rarr;</span></a>
-          <a href="/tefillah-torah.html#jewish-shiurim">Jewish Shiurim &amp; Torah Classes <span aria-hidden="true">&rarr;</span></a>
+          <a href="/tefillah-torah.html#jewish-shiurim">Streaming Shiurim &amp; Torah Classes <span aria-hidden="true">&rarr;</span></a>
+          <a href="/tefillah-torah.html#torah-anytime">Torah Anytime <span aria-hidden="true">&rarr;</span></a>
           <a href="/jewish-learning.html">Children's &amp; Jewish Education <span aria-hidden="true">&rarr;</span></a>
           <a href="/shop-flash-cards.html">Buy Jewish Flash Cards <span aria-hidden="true">&rarr;</span></a>
           <a href="/books.html">Seforim &amp; Jewish Books <span aria-hidden="true">&rarr;</span></a>
