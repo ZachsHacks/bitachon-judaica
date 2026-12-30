@@ -150,7 +150,7 @@ def grid(category):
             '<div id="products" class="cats"></div>'
             '</div></section>'
             '<script src="/assets/store.js?v=20261229-handmade"></script>'
-            f'<script>BJStore.renderSearch("search");BJStore.render("products", {arg});'
+            f'<script>BJStore.renderSearch("search");BJStore.render("products", {arg}, true);'
             f'BJStore.renderCats("catnav", {arg})</script>')
 
 books_title = "Seforim &amp; Jewish Books"
@@ -1173,9 +1173,9 @@ home = """
 </section>
 <section class="catalog-section" id="collection">
   <div class="wrap">
-    <p class="collection-eyebrow">Original pieces and retailer collections</p>
-    <div class="catalog-heading"><h2 class="sec-title collection-welcome" id="collection-heading">Handmade Jewish Items</h2><a class="collection-link" href="/handmade.html">Explore handmade items &amp; mezuzahs &rarr;</a></div>
-    <p class="collection-intro">A small selection of original handmade pieces. Find many more mezuzahs and Judaica from retailers, with independent seller checkout and delivery.</p>
+    <p class="collection-eyebrow">Our original collection</p>
+    <div class="catalog-heading"><h2 class="sec-title collection-welcome" id="collection-heading">Where It All Began</h2><a class="collection-link" href="/shop.html#original-collection">See our original items &rarr;</a></div>
+    <p class="collection-intro">These handmade pieces were the inspiration for Bitachon Judaica. They are part of our limited original collection and are handled separately from retailer orders. Please contact us to confirm availability.</p>
     <div id="products" class="cats"></div>
   </div>
 </section>
@@ -1205,11 +1205,12 @@ directory = f"""
   <h1>Categories to Choose From</h1>
   <nav class="shopping-groups picture-categories" aria-label="Categories to Choose From">{shopping_picture_links}</nav>
   <p class="category-picture-note">Category images are illustrative. See products for actual items and availability.</p>
-  <h2 class="catalog-group-title">Explore the full collection</h2>
+  <nav class="gift-buttons" aria-label="Retailer shopping"><a href="/gifts.html">Browse Gifts from Our Retailers &rarr;</a></nav>
 </div>
 """
-shop = (directory + grid(None)
-        + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote"))
+original_collection_intro = '<section class="wrap" id="original-collection"><p class="collection-eyebrow">Our original collection</p><h2 class="catalog-group-title">Where It All Began</h2><p class="collection-intro">These are the original Bitachon Judaica pieces and other limited items that inspired our store. They are fulfilled separately from our retailer links. Contact us to confirm availability, price and shipping before ordering.</p></section>'
+shop = (directory + band("For schools &amp; groups", "Bulk &amp; custom orders", "/bulk.html", "Request a quote")
+        + original_collection_intro + grid(None))
 page("shop.html", "All Categories", shop)
 
 # mezuzahs.html and apparel.html are intentionally gone. They hardcoded old category names
@@ -1384,7 +1385,7 @@ page("maternity-baby.html","Maternity, Nursing &amp; Baby",hero("Everything for 
 # Larger retailer-provided mezuzah selection grouped with the original handmade pieces.
 mezuzah_collection = [item for item in all_gift_items if re.search(r"mezu[zs]",html.unescape(item[0]),re.I)]
 other_handmade_gifts = [item for item in all_gift_items if item not in mezuzah_collection and re.search(r"handmade|hand-painted|hand painted|handcrafted",html.unescape(item[0]),re.I)][:16]
-handmade_body = '<section class="wrap holiday-shop"><p class="charity-intro">Explore beautiful mezuzah cases and Jewish artisan gifts from independent retailers, along with available original Bitachon Judaica handmade pieces.</p><nav class="gift-buttons" aria-label="Handmade Jewish items"><a href="#retailer-mezuzahs">Browse the Mezuzah Collection</a><a href="#artisan-gifts">More Handmade &amp; Artisan Gift Ideas</a><a href="#original-handmade">Original Handmade Pieces</a></nav><p class="holiday-disclosure">Retailer listings are fulfilled by the seller. Confirm materials and whether an item is actually handmade in its product description. Mezuzah cases do not generally include a kosher scroll; confirm the exact contents and ask your Rav or sofer about the parchment.</p>'+dept_disclosure+'<h2 class="observance-title" id="retailer-mezuzahs">Mezuzahs &amp; Mezuzah Cases from Retailers</h2><p><a class="holiday-all" href="https://moderntribe.com/collections/mezuzah-cases?aff=324" target="_blank" rel="sponsored nofollow external noopener">Explore all ModernTribe mezuzah cases &rarr;</a></p>'+shop_dept_cards(mezuzah_collection)+'<h2 class="observance-title" id="artisan-gifts">Handmade &amp; Artisan Gift Ideas</h2>'+shop_dept_cards(other_handmade_gifts)+'<h2 class="observance-title" id="original-handmade">Original Bitachon Judaica Handmade Pieces</h2><p class="holiday-disclosure">Our existing one-of-a-kind pieces are a limited collection; availability must be confirmed before ordering. We do not promise to make new pieces or accept custom manufacturing orders. Ask about the item pictured.</p><div id="handmade-products" class="cats"></div><p><a class="collection-link" href="/shop.html">View all shopping categories &rarr;</a></p></section><script src="/assets/store.js?v=20261229-handmade"></script><script>BJStore.renderHandmade("handmade-products");</script>'
+handmade_body = '<section class="wrap holiday-shop"><p class="charity-intro">Explore beautiful mezuzah cases and Jewish artisan gifts from independent retailers, along with available original Bitachon Judaica handmade pieces.</p><nav class="gift-buttons" aria-label="Handmade Jewish items"><a href="#retailer-mezuzahs">Browse the Mezuzah Collection</a><a href="#artisan-gifts">More Handmade &amp; Artisan Gift Ideas</a><a href="#original-handmade">Original Handmade Pieces</a></nav><p class="holiday-disclosure">Retailer listings are fulfilled by the seller. Confirm materials and whether an item is actually handmade in its product description. Mezuzah cases do not generally include a kosher scroll; confirm the exact contents and ask your Rav or sofer about the parchment.</p>'+dept_disclosure+'<h2 class="observance-title" id="retailer-mezuzahs">Mezuzahs &amp; Mezuzah Cases from Retailers</h2><p><a class="holiday-all" href="https://moderntribe.com/collections/mezuzah-cases?aff=324" target="_blank" rel="sponsored nofollow external noopener">Explore all ModernTribe mezuzah cases &rarr;</a></p>'+shop_dept_cards(mezuzah_collection)+'<h2 class="observance-title" id="artisan-gifts">Handmade &amp; Artisan Gift Ideas</h2>'+shop_dept_cards(other_handmade_gifts)+'<h2 class="observance-title" id="original-handmade">Where It All Began: Original Handmade Pieces</h2><p class="holiday-disclosure">These one-of-a-kind pieces inspired Bitachon Judaica. This is our limited original collection, fulfilled separately from retailer purchases. Please ask about the item pictured and confirm availability before ordering.</p><div id="handmade-products" class="cats"></div><p><a class="collection-link" href="/shop.html">View all shopping categories &rarr;</a></p></section><script src="/assets/store.js?v=20261229-handmade"></script><script>BJStore.renderHandmade("handmade-products");</script>'
 page("handmade.html", "Handmade Jewish Items &amp; Mezuzahs", hero("Beautiful Jewish craftsmanship", "Handmade Jewish Items &amp; Mezuzahs", "Browse many retailer mezuzah cases, artisan gifts and the limited original handmade collection.") + handmade_body)
 
 # Curated unusual gifts using the existing approved retailer product links.
