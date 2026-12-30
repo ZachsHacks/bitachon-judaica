@@ -61,16 +61,22 @@ footer .flogo{color:var(--navy)}footer nav ul{color:#5e6872}.fbtm{color:#68727e;
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-/* Visitors choose whether to leave the site. */
-.external-warning{position:fixed;inset:0;margin:auto;width:min(540px,calc(100% - 36px));max-height:calc(100dvh - 36px);overflow:auto;border:1px solid #ded8ca;border-radius:12px;padding:32px;background:var(--paper);color:var(--ink);box-shadow:0 18px 65px #26303c33}
-.external-warning::backdrop{background:#18233299}
-.external-warning h2{font-family:"Playfair Display",Georgia,serif;font-size:34px;font-weight:500;line-height:1.3;color:var(--navy);margin:0 0 18px}
-.external-warning p{font-size:22px;line-height:1.7;margin:0}
-.external-warning-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.external-warning-actions button,.external-continue{font:inherit;font-size:20px;line-height:1.5;padding:12px 18px;border-radius:6px;min-height:48px;cursor:pointer;text-align:center}
+/* A compact, accessible notice before each external navigation. */
+.external-warning{position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:auto;border:1px solid #b8923d;border-top:4px solid #b8923d;border-radius:12px;padding:26px;background:#faf9f4;color:var(--ink);box-shadow:0 12px 42px #26303c35;text-align:center}
+.external-warning::backdrop{background:#18233266}
+.external-warning-eyebrow{text-transform:uppercase;letter-spacing:.13em;color:#786024;font-size:12px;font-weight:600;margin-bottom:7px}
+.external-warning h2{font-family:"Playfair Display",Georgia,serif;font-size:27px;font-weight:600;line-height:1.25;color:var(--navy);margin:0 0 12px}
+.external-warning p{font-size:17px;line-height:1.55;margin:0}
+.external-warning .external-warning-destination{font-size:14px;color:#56616b;margin-top:10px;overflow-wrap:anywhere}
+.external-warning-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.external-warning-actions button,.external-continue{font:inherit;font-size:17px;font-weight:500;line-height:1.4;padding:10px 12px;border-radius:7px;min-height:46px;cursor:pointer;text-align:center;box-sizing:border-box;display:flex;justify-content:center;align-items:center}
 .external-warning-actions button{background:var(--navy);border:1px solid var(--navy);color:white}
-.external-continue{background:transparent;border:1px solid #aebbc9;color:var(--navy);display:inline-block}
-@media(max-width:520px){.external-warning{padding:25px}.external-warning h2{font-size:31px}.external-warning p{font-size:21px}.external-warning-actions{flex-direction:column}}
+.external-continue{background:#fff;border:1px solid #b8923d;color:var(--navy)}
+.external-warning-actions button:focus-visible,.external-continue:focus-visible{outline:3px solid #b8923d;outline-offset:3px}
+.external-note{max-width:900px;margin:14px auto 20px;padding:10px 14px;background:#fbf8ee;border:1px solid #d9c491;border-radius:7px;color:#26303c;font-size:16px;line-height:1.5;text-align:center;box-sizing:border-box}
+.holiday-item .external-media-label{display:table;margin:0 0 7px;padding:2px 7px;border-radius:4px;background:#faf7ed;border:1px solid #e4d1a1;color:#6a552a;font-size:12px;line-height:1.4}
+.external-note strong{color:#203f69;font-weight:600}
+@media(max-width:520px){.external-warning{padding:20px}.external-warning h2{font-size:25px}.external-warning p{font-size:17px}.external-warning-actions{gap:8px}.external-note{font-size:15px;padding:9px 11px}}
 
 /* Keep navigation at the left and the supporting copy discreet. */
 .topbar .header-links{justify-content:space-between}

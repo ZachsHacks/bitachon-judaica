@@ -4,12 +4,15 @@
   dialog.className = 'external-warning';
   dialog.setAttribute('aria-labelledby', 'external-warning-title');
   dialog.setAttribute('aria-describedby', 'external-warning-body');
-  dialog.innerHTML = `<h2 id="external-warning-title">You're leaving Bitachon Judaica</h2>
-    <p id="external-warning-body">For visitors who observe <strong>shmiras einayim</strong> (guarding one's eyes): outside stores and platforms, including TikTok, may display photos or videos of women or other imagery that does not meet your personal Torah standards. Bitachon Judaica does not control external content. If this is a concern for you, please choose Stay here.</p>
-    <div class="external-warning-actions"><button type="button" autofocus>Stay here</button><a class="external-continue" rel="noopener noreferrer">Continue to website</a></div>`;
+  dialog.innerHTML = `<div class="external-warning-eyebrow">Guarding our eyes</div>
+    <h2 id="external-warning-title">Shmiras Einayim</h2>
+    <p id="external-warning-body">The next website may show images or videos of women. Please follow your halachic guidance before continuing.</p>
+    <p class="external-warning-destination" aria-hidden="true"></p>
+    <div class="external-warning-actions"><button type="button" autofocus>Stay here</button><a class="external-continue" rel="noopener noreferrer">Continue &rarr;</a></div>`;
   document.body.appendChild(dialog);
   const stay = dialog.querySelector('button');
   const proceed = dialog.querySelector('a');
+  const destination = dialog.querySelector('.external-warning-destination');
   let originLink;
   function close() { dialog.close(); }
   stay.addEventListener('click', close);
@@ -38,6 +41,7 @@
     event.stopPropagation();
     if (dialog.open) return;
     originLink = anchor;
+    destination.textContent = "Visiting " + url.hostname.replace(/^www\./, "");
     proceed.href = url.href;
     proceed.target = anchor.target === '_blank' || event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1 ? '_blank' : '_self';
     proceed.rel = 'noopener noreferrer' + (anchor.relList.contains('sponsored') ? ' sponsored' : '');
