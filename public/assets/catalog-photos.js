@@ -66,6 +66,7 @@ window.BJPhoto = source => window.BJPhotoMap[source] || ((window.BJ_API || "") +
 (() => {
   const square = (sheet, tile, cells=3) => ({sheet, tile, cells});
   const dept = n => square('department-samples.webp', n, 4);
+  const jewel = n => square('jewelry-samples.webp', n, 4);
   const s1 = n => square('category-sheet-1.webp', n);
   const s2 = n => square('category-sheet-2.webp', n);
   const gift = n => square('gift-examples.webp', n, 4);
@@ -77,7 +78,9 @@ window.BJPhoto = source => window.BJPhotoMap[source] || ((window.BJ_API || "") +
     if (/wig|sheitel/.test(t) || path.includes('sheitels')) {
       if (/care|brush|storage|styling|stand|shampoo/.test(t)) return dept(3);
       if (/gray|grey|silver|salt.and.pepper/.test(t)) return dept(2);
-      if (/blond|blonde|synthetic|short|bob|fiber|blend/.test(t)) return dept(1);
+      if (/blond|blonde|ash blonde/.test(t)) return dept(1);
+      if (/brown|brunette|black|chocolate|copper/.test(t)) return dept(0);
+      if (/synthetic|short|bob|fiber|blend/.test(t)) return dept(1);
       return dept(0);
     }
     if (/stroller|car seat|travel system/.test(t)) return dept(7);
@@ -85,8 +88,19 @@ window.BJPhoto = source => window.BJPhotoMap[source] || ((window.BJ_API || "") +
     if (/nursing|postpartum|breastfeed/.test(t)) return dept(5);
     if (/maternity|pregnancy/.test(t)) return dept(4);
     if (/flash.?card|picture cards|picture learning|vocabulary cards|word cards/.test(t)) return dept(12);
-    if (/name.?plate|name necklace|initial necklace|hebrew name/.test(t)) return dept(14);
-    if (/necklace|jewel|pendant|earring|bracelet|brooch|\bring\b|charm/.test(t)) return s1(5);
+    if (/initial necklace|initial link/.test(t)) return jewel(6);
+    if (/name.?plate|name necklace|hebrew name/.test(t)) return /sterling silver or|silver/.test(t) ? jewel(4) : jewel(5);
+    if (/earring/.test(t)) return /stud|blue|crystal|enamel/.test(t) ? jewel(9) : jewel(8);
+    if (/bracelet/.test(t)) return /diamond/.test(t) ? jewel(12) : /bead|gemstone|woven|color|stretch/.test(t) ? jewel(11) : jewel(10);
+    if (/necklace|jewel|pendant|brooch|\bring\b|charm/.test(t)) {
+      if (/hamsa/.test(t)) return jewel(13);
+      if (/diamond/.test(t)) return jewel(2);
+      if (/heart|rainbow/.test(t)) return jewel(3);
+      if (/chai/.test(t)) return jewel(7);
+      if (/\bring\b/.test(t)) return jewel(15);
+      if (/sterling silver/.test(t) && !/gold/.test(t)) return jewel(0);
+      return /star of david/.test(t) ? jewel(1) : jewel(14);
+    }
     if (/mezuz|mezus/.test(t)) return /wood|mahogany/.test(t) ? gift(8) : s1(4);
     if (/tal+l?[iy][st]|tefillin|tzitzis|tzitzit/.test(t)) return s1(1);
     if (/oven|stove|induction|range\b|cooktop/.test(t)) return dept(9);
