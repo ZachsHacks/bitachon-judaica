@@ -60,3 +60,123 @@ window.BJPhotoMap = {
   "/assets/products/ff42587c-9a32-4083-8a8f-7dcd4035acef.jpg": "/assets/catalog-clean/ff42587c-9a32-4083-8a8f-7dcd4035acef.webp"
 };
 window.BJPhoto = source => window.BJPhotoMap[source] || ((window.BJ_API || "") + (source || ""));
+
+// Photo-style category samples for retailer listings. These are illustrative,
+// never merchant inventory photos. Keep the original purchase URL and disclosure.
+(() => {
+  const square = (sheet, tile, cells=3) => ({sheet, tile, cells});
+  const dept = n => square('department-samples.webp', n, 4);
+  const s1 = n => square('category-sheet-1.webp', n);
+  const s2 = n => square('category-sheet-2.webp', n);
+  const gift = n => square('gift-examples.webp', n, 4);
+  const single = sheet => square(sheet, 0, 1);
+  const path = location.pathname;
+  function select(title) {
+    const t = title.toLowerCase();
+    // Wig sample photos depict only mannequin stands, not people.
+    if (/wig|sheitel/.test(t) || path.includes('sheitels')) {
+      if (/care|brush|storage|styling|stand|shampoo/.test(t)) return dept(3);
+      if (/gray|grey|silver|salt.and.pepper/.test(t)) return dept(2);
+      if (/blond|blonde|synthetic|short|bob|fiber|blend/.test(t)) return dept(1);
+      return dept(0);
+    }
+    if (/stroller|car seat|travel system/.test(t)) return dept(7);
+    if (/crib|bassinet|mattress|nursery furniture/.test(t)) return dept(6);
+    if (/nursing|postpartum|breastfeed/.test(t)) return dept(5);
+    if (/maternity|pregnancy/.test(t)) return dept(4);
+    if (/flash.?card|picture cards|picture learning|vocabulary cards|word cards/.test(t)) return dept(12);
+    if (/name.?plate|name necklace|initial necklace|hebrew name/.test(t)) return dept(14);
+    if (/necklace|jewel|pendant|earring|bracelet|brooch|\bring\b|charm/.test(t)) return s1(5);
+    if (/mezuz|mezus/.test(t)) return /wood|mahogany/.test(t) ? gift(8) : s1(4);
+    if (/tal+l?[iy][st]|tefillin|tzitzis|tzitzit/.test(t)) return s1(1);
+    if (/oven|stove|induction|range\b|cooktop/.test(t)) return dept(9);
+    if (/warming tray|hot plate|blech|hotplate/.test(t)) return dept(11);
+    if (/cookware|utensil|cutting board|color.coded|spatula|kitchen tools/.test(t)) return dept(8);
+    if (/food gift|snack|gift basket|mishloach|mishloakh|marzipan|chocolate|kosher food|halva|gift pack/.test(t)) return dept(10);
+    if (/kitchen towel/.test(t)) return gift(0);
+    if (/piano|keyboard|sheet music|fake book/.test(t)) return dept(13);
+    if (/guitar|violin|flute|clarinet|ukulele|accordion|instrument/.test(t)) return s2(3);
+    if (/headphone|audio player|mp3|screen.free|music player|24six.*player|naki|radio/.test(t)) return gift(14);
+    if (/cd\b|music recording|album|streaming music/.test(t)) return gift(5);
+    if (/alef|aleph|alphabet|hebrew letter/.test(t)) return gift(6);
+    if (/puzzle|blocks|toy|game|craft kit/.test(t)) return s2(1);
+    if (/onesie|baby|infant|toddler|newborn/.test(t)) return s2(0);
+    if (/uniform|school supplies|school|classroom|teacher|pencil|backpack|notepad/.test(t)) return dept(15);
+    if (/kipp|yarmulk|hat\b|scarf|tie\b|clothing|apparel|shirt|hoodie|socks|sweater|dress|hairclip/.test(t)) return s1(8);
+    if (/candle|candlestick|tealight|tea light|yahrzeit|yizkor|matchbox/.test(t)) return gift(4);
+    if (/challah board|challah tray|serving board/.test(t)) return gift(9);
+    if (/challah|shabbos|shabbat|havdalah/.test(t)) return s1(2);
+    if (/kiddush|wedding|simcha|silver cup/.test(t)) return s2(5);
+    if (/seder|passover|pesach|matzah|matzo|afikomen|menorah|dreidel|shofar|purim|hamantaschen|holiday|hanuk|chanuk|sukkot|sukkos/.test(t)) return s1(3);
+    if (/plate|dish|platter|bowl|ceramic|vase|tableware|trivet|coaster|serving set|lazy susan|table runner|blanket|decor|décor/.test(t)) return s1(7);
+    if (/mug|cup|keychain|key ring/.test(t)) return s2(6);
+    if (/tzedaka|charity box/.test(t)) return s2(8);
+    if (/\bart\b|poster|wall print|painting|frame|plaque|wall hanging|wall hamsa|garland|home blessing|business blessing|birkat|panel|hanging sign|ketubah/.test(t)) return s1(6);
+    if (/book|seforim|siddur|haggad|tehillim|torah study|chumash|hardcover|journal|calendar|recipes|desserts|jewish cuisine/.test(t)) return s1(0);
+    if (/personaliz|custom|engraved|embroider|monogram/.test(t)) return s2(4);
+    if (/kosher kitchen|appliance/.test(t)) return single('category-shabbos-appliances.webp');
+    if (/learning|educational/.test(t)) return s2(2);
+    // Section-level samples are still labelled as examples, not exact products.
+    if (/shop-flash-cards/.test(path)) return dept(12);
+    if (/jewish-music/.test(path)) return s2(3);
+    if (/jewish-learning/.test(path)) return s2(2);
+    if (/keeping-kosher/.test(path)) return single('category-keeping-kosher.webp');
+    if (/shabbos-appliances/.test(path)) return single('category-shabbos-appliances.webp');
+    if (/maternity-baby/.test(path)) return s2(0);
+    if (/personalized-gifts/.test(path)) return s2(4);
+    if (/jewish-schools/.test(path)) return dept(15);
+    return null;
+  }
+  function addSample(card) {
+    if (card.classList.contains('gift-example-card') || card.querySelector('.category-sample')) return;
+    const title = card.querySelector('h2,h3')?.textContent || '';
+    const link = card.querySelector('a[href^="https://"],a[href^="http://"]');
+    if (!link || !title) return;
+    const sample = select(title);
+    if (!sample) return;
+    const photo = document.createElement('a');
+    photo.className = 'category-sample';
+    photo.href = link.href;
+    photo.target = link.target || '_blank';
+    photo.rel = link.rel || 'external noopener';
+    photo.setAttribute('aria-label', 'Illustrative category sample. View ' + title + ' on the provider website');
+    const visual = document.createElement('span');
+    visual.className = 'category-sample-photo';
+    visual.setAttribute('aria-hidden', 'true');
+    const cells = sample.cells, x = cells === 1 ? 50 : (sample.tile % cells) * 100/(cells-1), y = cells === 1 ? 50 : Math.floor(sample.tile / cells) * 100/(cells-1);
+    visual.style.backgroundImage = 'url(/assets/' + sample.sheet + ')';
+    visual.style.backgroundSize = cells === 1 ? 'cover' : (cells*100)+'% '+(cells*100)+'%';
+    visual.style.backgroundPosition = x+'% '+y+'%';
+    const caption = document.createElement('span');
+    caption.className = 'category-sample-caption';
+    caption.textContent = card.classList.contains('charity-card') ? 'Learning illustration' : 'Illustrative sample • see actual photos at retailer';
+    photo.append(visual,caption);
+    card.prepend(photo);
+  }
+  function enrich(root=document) {
+    root.querySelectorAll('.holiday-item').forEach(addSample);
+    // Only educational resource cards, not named charities or shuls.
+    if (/jewish-listening|tefillah-torah|keeping-kosher|begin-keeping|jewish-learning/.test(path)) {
+      root.querySelectorAll('.charity-card').forEach(card => {
+        const title = card.querySelector('h2')?.textContent || '';
+        const sample = select(title);
+        if (sample) { addSample(card); return; }
+        if (/torah|prayer|siddur|tehillim|shiur|hebrew|mussar/i.test(title)) {
+          // Resource photos are examples of learning, not depictions of the provider.
+          const original = card.querySelector('h2');
+          if (!original || card.querySelector('.category-sample')) return;
+          const frame=document.createElement('div');frame.className='category-sample';
+          const visual=document.createElement('span');visual.className='category-sample-photo';visual.setAttribute('aria-hidden','true');
+          visual.style.backgroundImage='url(/assets/category-tefillah-torah.webp)';visual.style.backgroundSize='cover';visual.style.backgroundPosition='center';
+          const caption=document.createElement('span');caption.className='category-sample-caption';caption.textContent='Learning inspiration';
+          frame.append(visual,caption);card.prepend(frame);
+        }
+      });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    enrich();
+    const search = document.getElementById('gift-search-grid');
+    if (search) new MutationObserver(() => enrich(search)).observe(search,{childList:true});
+  });
+})();
