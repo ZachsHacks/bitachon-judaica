@@ -225,3 +225,19 @@ footer .flogo{color:var(--navy)}footer nav ul{color:#5e6872}.fbtm{color:#68727e;
 .gift-catalog{margin:24px auto 28px;text-align:center}.gift-catalog h3{font:500 clamp(26px,3vw,33px)/1.25 "Playfair Display",Georgia,serif;color:#203F69;margin:0 0 12px}.gift-catalog .holiday-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.gift-catalog .holiday-item{padding:16px;gap:9px;min-height:190px;text-align:left;background:white}.gift-catalog .holiday-item h2{font-size:19px}.gift-catalog .holiday-item p{font-size:15px}.gift-catalog .holiday-item small{font-size:12px}.gift-catalog-count{font-size:16px;font-weight:500;color:#203F69;margin:16px 0 8px}.gift-pagination{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0}.gift-pagination a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px 13px;border:1px solid #b7c6d9;border-radius:7px;font-weight:600;background:white;color:#203F69;font-size:17px}.gift-pagination a[aria-current=page],.gift-pagination a:hover{background:#203F69;color:white}.home-gift-catalog .holiday-disclosure{font-size:15px;line-height:1.55}.home-gift-catalog .holiday-item p{font-size:15px}.home-gift-catalog .gift-catalog-count{font-size:16px}@media(max-width:960px){.gift-catalog .holiday-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.gift-catalog .holiday-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gift-catalog .holiday-item{padding:12px;gap:8px}.gift-catalog .holiday-item h2{font-size:17px}.gift-catalog .holiday-item p{font-size:14px}}@media(max-width:370px){.gift-catalog .holiday-grid{grid-template-columns:1fr}}
 
 .gift-pagination-gap{display:inline-flex;align-items:center;padding:0 6px;color:#526174;font-size:20px}
+
+/* Airier, photo-led retailer cards with clearly labelled category examples. */
+.holiday-grid{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.holiday-item{padding:16px;gap:12px;overflow-wrap:anywhere}
+.holiday-item h2{font-size:21px;line-height:1.3}
+.holiday-item p{font-size:16px;line-height:1.5}
+.holiday-item a.category-sample,.charity-card .category-sample{display:block;min-height:0;margin:0;padding:0;background:#fbf8f0;border:1px solid #e8dfce;border-radius:7px;overflow:hidden;text-decoration:none;color:#5d513d}
+.holiday-item a.category-sample:hover,.holiday-item a.category-sample:focus-visible{background:#fbf8f0;color:#203f69;outline:2px solid #b8923d;outline-offset:1px}
+.category-sample-photo{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;background-color:#f4efe3}
+.category-sample-caption{display:block;padding:6px 8px;text-align:center;font:400 12px/1.35 Jost,Arial,sans-serif;color:#62553f}
+.charity-card .category-sample-photo{aspect-ratio:2/1;background-size:cover!important}
+.gift-catalog .holiday-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gift-catalog .holiday-item{padding:16px;gap:12px}
+.gift-catalog .holiday-item p{line-height:1.5}
+@media(max-width:940px){.holiday-grid,.gift-catalog .holiday-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
+@media(max-width:500px){.holiday-grid,.gift-catalog .holiday-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}.holiday-item,.gift-catalog .holiday-item{padding:15px}}
